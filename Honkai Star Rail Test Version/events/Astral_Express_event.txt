@@ -72,6 +72,14 @@ country_event = {
 						design = "train_planet_fleet_1" # 关键
 						effect = {
 							starbase = {
+								# ★ 默认装上工程舱：方舟出厂即拥有船坞建造能力（可续造星穹列车型方舟），
+								#   不必开局手动装模块。on_finished 会执行 set_ship_construction_type = starbase_shipyard，
+								#   此处再显式设置一次，避免模块瞬时安装时 on_finished 未触发的边缘情况。
+								set_starbase_module = {
+									slot = 1
+									module = Star_Rail_arkship_engineering_bay
+								}
+								set_ship_construction_type = starbase_shipyard
 								set_starbase_building = {
 									slot = 1
 									building = arkship_hsr_base_hub
@@ -2080,6 +2088,38 @@ country_event = {
 			# 对方 → 列车好感（回 prev 作用域加，who=prev 即列车）
 			prev = {
 				add_opinion_modifier = { who = prev modifier = opinion_dot_sr_express_goodwill }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------
+# 星穹列车起源 · 列车型方舟出厂自动补装工程舱
+# 方舟的船坞建造能力来自工程舱的 on_finished = { set_ship_construction_type = starbase_shipyard }。
+# 开局那艘已在 astral_express.1 的 create_ship effect 里装好；
+# 这里兜住“船坞里新造出来的方舟”，避免第二艘及以后出厂的方舟没有船坞。
+# 触发：on_ship_built（Root = Ship, From = Planet）
+# ---------------------------------------------------------------------
+ship_event = {
+	id = astral_express.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ship_size = train_planet_fleet
+	}
+
+	immediate = {
+		starbase = {
+			if = {
+				limit = {
+					NOT = { has_starbase_module = Star_Rail_arkship_engineering_bay }
+				}
+				set_starbase_module = {
+					slot = 1
+					module = Star_Rail_arkship_engineering_bay
+				}
+				set_ship_construction_type = starbase_shipyard
 			}
 		}
 	}

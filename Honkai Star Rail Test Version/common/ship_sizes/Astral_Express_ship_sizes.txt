@@ -158,8 +158,32 @@ train_planet_fleet = {
     collects_stockpile_to_country = yes
     accepts_all_modifiers = yes
     use_shipnames_from = colonizer
-    potential_construction = { always = no }	# 不可在船坞建造（对齐原版方舟）
-    possible_construction = { always = no }
+    # ★ 星穹列车起源专属：方舟装上工程舱（Star_Rail_arkship_engineering_bay → 提供船坞建造能力）后，
+    #   可在方舟船坞建造新的星穹列车型方舟（成本见下方 resources：12000 合金 + 500 影响 + 9000 能量，1620 天）。
+    #   其余 5 艘方舟保持 always = no，仅由事件授予。
+    #   ★ 数量上限：一个文明最多同时拥有 9 艘列车方舟（含开局那艘）；满 9 艘后该设计不再出现在建造列表。
+    potential_construction = {
+        is_scope_type = starbase
+        is_arkship_starbase = yes
+        owner = {
+            has_origin = origin_Astral_Express
+            count_owned_ship = {
+                limit = { is_ship_size = train_planet_fleet }
+                count < 9
+            }
+        }
+    }
+    possible_construction = {
+        is_scope_type = starbase
+        is_arkship_starbase = yes
+        owner = {
+            has_origin = origin_Astral_Express
+            count_owned_ship = {
+                limit = { is_ship_size = train_planet_fleet }
+                count < 9
+            }
+        }
+    }
     on_click_sound = "arkship_civilian_selection"
     icon = ship_size_civilian_arkship_tier_3
     icon_frame = 16
@@ -219,12 +243,14 @@ train_planet_fleet = {
     required_component_set = "thruster_components"
     required_component_set = "sensor_components"
     required_component_set = "combat_computers"			# ★ 方舟按钮全靠它：引擎据此给方舟装 COMPUTER_ARKSHIP（22 个 scripted_action 的宿主）
-    base_buildtime = @arkship_build_time_1080
+    base_buildtime = 1620
     resources = {
         category = starbase_arkships
         cost = {
-            alloys = @arkship_cost_alloys_5000
-            influence = @arkship_cost_influence_250
+            alloys = 3700
+            influence = 370
+            energy = 3700
+            minerals = 3700
         }
         upkeep = {
             alloys = @arkship_upkeep_alloys_4_5
