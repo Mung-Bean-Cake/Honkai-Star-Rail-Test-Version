@@ -1,4 +1,5 @@
 namespace = craze
+#### 0阶事件
 #10次汇聚愿力
 country_event = {
 	id = craze.1
@@ -74,7 +75,7 @@ country_event = {
 		}
 	}
 }
-#————————二阶段
+#幻月秘庭·伪 事件
 country_event = {
 	id = craze.4
 	hide_window = yes
@@ -178,7 +179,7 @@ country_event = {
 		}
 	}
 }
-
+#给予科技
 country_event = {
 	id = craze.7
 	title = craze.7_title
@@ -238,17 +239,70 @@ planet_event = {
 		}
 	}
 }
-#天灾
-#1-2考验
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+########化身天灾 1
+
 country_event = {
 	id = craze.9
 	title = craze.9_title
 	desc = craze.9_desc
 	picture = GFX_craze_9
 	is_triggered_only = yes
-	fire_only_once = yes
+	#fire_only_once = yes
 
 	immediate = {	
+		
+		begin_event_chain = {
+			event_chain = the_erxiangleyuan_crisis_chain
+			target = ROOT
+		}
 	}
 
 	option = {
@@ -257,7 +311,7 @@ country_event = {
 		
 	}
 }
-#舰队逻辑
+#天灾进阶1——2 考验
 country_event = {
 	id = craze.10
 	title = craze.10_title
@@ -272,7 +326,7 @@ country_event = {
 			has_ascension_perk = ap_the_craze_crisis 
 			resource_stockpile_compare = {
 				resource = the_power_of_wish
-				value = 440
+				value >= 440
 			}
 		}
 	}
@@ -325,7 +379,7 @@ country_event = {
 								graphical_culture = humanoid_01
 							}
 						}
-						fleet_event = { id = craze.11 }
+						fleet_event = { id = DDT_FY.4000 }
 						set_location = {
 							target = prev
 							distance = 45
@@ -349,57 +403,8 @@ country_event = {
 	}
 }
 
-fleet_event = {
-    id = craze.11
-    hide_window = yes
-    is_triggered_only = yes
 
-    immediate = {
-        every_country = {
-            limit = {
-                is_ai = no
-                is_country_type = default
-				has_origin = origin_erxiangleyuan
-            }
-            save_global_event_target_as = erxiangleyuan_target_country
-        }
-
-		event_target:NAME_tz_menp_1_test_2 = {
-			set_hostile = event_target:erxiangleyuan_target_country
-		}
-        
-        if = {
-            limit = {
-                event_target:erxiangleyuan_target_country = {
-                    any_owned_fleet = { is_ship_class = shipclass_military }
-                }
-            }
-            event_target:erxiangleyuan_target_country = {
-                random_owned_fleet = {
-                    limit = { is_ship_class = shipclass_military }
-                    save_event_target_as = erxiangleyuan_fleet_target
-                }
-            }
-            auto_follow_fleet = {
-                target = event_target:erxiangleyuan_fleet_target
-                attack_fleet = yes
-            }
-        }
-
-        else = {
-            event_target:erxiangleyuan_target_country = {
-                capital_scope = {
-                    save_event_target_as = erxiangleyuan_capital_planet
-                }
-            }
-            auto_move_to_planet = {
-                target = event_target:erxiangleyuan_capital_planet
-				clear_auto_move_on_arrival = yes	
-            }
-        }
-    }
-}
-#击败后天灾进阶
+#击败后天灾进阶1—2
 country_event = {
     id = craze.12
     hide_window = yes
@@ -415,11 +420,8 @@ country_event = {
 			change_variable = { which = tz_menp_1_test_2_defeated_count value = 1 }
 			if = {
 				limit = { check_variable = { which = tz_menp_1_test_2_defeated_count value >= 3 }  NOT = { has_country_flag = crisis_reward_given_flag } }
-				
-				enable_special_project = {
-					name = tz_menp_1_test_2_project
-					owner = root
-					location = capital_scope
+				country_event = {
+					id = craze.13
 				}
 			}
         }
@@ -434,10 +436,11 @@ country_event = {
     is_triggered_only = yes
 
     option = {
-        name = "craze.13_op_1"        
+        name = "craze.13_op_1"
+		set_country_flag = achieve_menp_1_test_2        
     }
 	option = {
-		set_country_flag = achieve_menp_1_test_2
+		set_country_flag = achieve_menp_1_test_2 #进阶标志1——2
         name = "craze.13_op_2"
 		#enable_special_project = {
 			#name = the_tantao_power_2
@@ -446,14 +449,255 @@ country_event = {
 		#} 
     }
 }
-#天灾
-#2-3考验
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+########化身天灾 2
+#迎战归寂
+country_event = {
+    id = craze.16
+    title = "craze.16_title"
+    desc = "craze.16_desc"
+	picture = GFX_evt_fleet_evil
+    is_triggered_only = yes
+	fire_only_once = yes
+
+
+	trigger = {
+		owner = {
+			has_country_flag = achieve_menp_1_test_2
+			has_ascension_perk = ap_the_craze_crisis 
+			resource_stockpile_compare = {
+				resource = the_power_of_wish
+				value >= 1000
+			}
+		}
+	}
+	immediate = {
+		every_owned_planet = {
+			set_planet_flag = guiji_objective
+		}
+	}
+
+    option = {
+        name = "craze.16_op_1"
+		start_situation = {
+			type = situation_craze_situation_2
+		}       
+    }
+	
+}
+country_event = {
+	id = craze.17
+	title = "craze.17_title"
+	desc = "craze.17_desc"
+	diplomatic = yes
+	picture = GFX_evt_mysterious_signal
+	picture_event_data = {
+		portrait = guiji
+		room = root
+	}
+	is_triggered_only = yes
+
+	option = { 
+		name = craze.17_op_1
+		response_text = craze.17_op_1.response
+		country_event = {id = craze.17 days = 1}
+	}
+
+	option = { 
+		name = craze.17_op_2
+		response_text = craze.17_op_2.response
+		country_event = {id = craze.17 days = 1}
+		
+	}
+
+	option = { 
+		name = craze.17_op_3
+		response_text = craze.17_op_3.response
+		country_event = {id = craze.17 days = 1}
+		
+	}
+  	
+	
+	option = {
+		name = craze.17_op_4
+		default_hide_option = yes
+		set_country_flag = craze_situation_2_patience
+		random_situation = {
+			limit = {is_situation_type = situation_craze_situation_2}
+			add_situation_progress = 1
+		}
+		set_variable = {
+			which = guiji_patient
+			value = 0
+		}
+	}
+}
+#交易
+country_event = {
+    id = craze.18
+    title = "craze.18_title"
+    desc = "craze.18_desc"
+	picture = GFX_craze_the_trade
+    is_triggered_only = yes
+
+
+    option = {
+        name = "craze.18_op_1"
+		set_country_flag = allow_opt  
+    }
+	
+}
+country_event = {
+    id = craze.19
+    title = "craze.19_title"
+    desc = "craze.19_desc"
+	picture = GFX_craze_the_trade
+    is_triggered_only = yes
+
+
+    option = {
+        name = "craze.18_op_1"
+		set_country_flag = allow_opt  
+    }
+	
+}
+country_event = {
+    id = craze.20
+    title = "craze.20_title"
+    desc = "craze.20_desc"
+	picture = GFX_craze_the_trade
+    is_triggered_only = yes
+
+
+    option = {
+        name = "craze.18_op_1"
+		set_country_flag = allow_opt  
+    }
+	
+}
+country_event = {
+    id = craze.21
+    title = "craze.21_title"
+    desc = "craze.21_desc"
+	picture = GFX_craze_the_trade
+    is_triggered_only = yes
+
+
+    option = {
+        name = "craze.18_op_1"
+		set_country_flag = allow_opt  
+    }
+	
+}
+#强制交易事件
+country_event = {
+    id = craze.23
+	title = "craze.23_title"
+	desc = "craze.23_desc"
+	picture = GFX_craze_the_trade
+    is_triggered_only = yes
+    
+	option = {
+        name = "craze.23_op_1"
+		set_country_flag = craze_situation_2_approach_2
+		random_situation = {
+			limit = {is_situation_type = situation_craze_situation_2}
+			set_situation_approach = craze_situation_2_approach_2	
+		}
+    }
+	option = {
+        name = "craze.23_op_2"
+		set_country_flag = craze_situation_2_approach_3
+		random_situation = {
+			limit = {is_situation_type = situation_craze_situation_2}
+			set_situation_approach = craze_situation_2_approach_3	
+		}
+    }
+}
+country_event = {
+	id = craze.24
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = craze_situation_2_patience
+		not = {
+			or = {
+				has_country_flag = situation_craze_situation_2_4_allow
+				has_country_flag = situation_craze_situation_2_4_refuse
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {not = {or = {has_country_flag = craze_situation_2_approach_2 has_country_flag = craze_situation_2_approach_3 check_variable = {which = guiji_patient value = 12}}}}
+			change_variable = {
+			    which = guiji_patient
+			    value = 1
+		    }
+		}
+		else_if = {
+			limit = { check_variable = {which = guiji_patient value = 12}}
+			country_event = {id = craze.23}
+			set_variable = {
+				which = guiji_patient
+				value = 0
+			}
+		}
+	
+	}
+}
+#天灾进阶2——3 考验
 country_event = {
 	id = craze.14
 	title = craze.14_title
 	desc = craze.14_desc
 	picture = GFX_evt_fleet_evil
 	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			has_country_flag = achieve_menp_1_test_2
+			has_ascension_perk = ap_the_craze_crisis 
+			resource_stockpile_compare = {
+				resource = the_power_of_wish
+				value >= 1000
+			}
+		}
+	}
 	
 
 	immediate = {	
@@ -576,7 +820,7 @@ country_event = {
 		}
 		else = {
 			while = {
-			count = 3
+			count = 2
 			random_system = {
 				limit = {
 					distance = {
@@ -689,7 +933,7 @@ country_event = {
 		}
 	}
 }
-#击败后天灾进阶
+#击败后天灾进阶 2——3
 country_event = {
     id = craze.15
     hide_window = yes
@@ -726,227 +970,12 @@ country_event = {
         }
 	}   
 }
-#二阶
-#迎战归寂
-country_event = {
-    id = craze.16
-    title = "craze.16_title"
-    desc = "craze.16_desc"
-	picture = GFX_evt_fleet_evil
-    is_triggered_only = yes
-	fire_only_once = yes
 
 
-	trigger = {
-		owner = {
-			has_ascension_perk = ap_the_craze_crisis 
-			resource_stockpile_compare = {
-				resource = the_power_of_wish
-				value = 1000
-			}
-		}
-	}
-	immediate = {
-		every_owned_planet = {
-			set_planet_flag = guiji_objective
-		}
-	}
-
-    option = {
-        name = "craze.16_op_1"
-		start_situation = {
-			type = situation_craze_situation_2
-		}       
-    }
-	
-}
-country_event = {
-	id = craze.17
-	title = "craze.17_title"
-	desc = "craze.17_desc"
-	diplomatic = yes
-	picture = GFX_evt_mysterious_signal
-	picture_event_data = {
-		portrait = guiji
-		room = root
-	}
-	is_triggered_only = yes
-
-	option = { 
-		name = craze.17_op_1
-		response_text = craze.17_op_1.response
-		country_event = {id = craze.17 days = 1}
-	}
-
-	option = { 
-		name = craze.17_op_2
-		response_text = craze.17_op_2.response
-		country_event = {id = craze.17 days = 1}
-		
-	}
-
-	option = { 
-		name = craze.17_op_3
-		response_text = craze.17_op_3.response
-		country_event = {id = craze.17 days = 1}
-		
-	}
-  	
-	
-	option = {
-		name = craze.17_op_4
-		default_hide_option = yes
-		set_country_flag = craze_situation_2_patience
-		random_situation = {
-			limit = {is_situation_type = situation_craze_situation_2}
-			add_situation_progress = 1
-		}
-		set_variable = {
-			which = guiji_patient
-			value = 0
-		}
-	}
-}
-country_event = {
-    id = craze.18
-    title = "craze.18_title"
-    desc = "craze.18_desc"
-	picture = GFX_craze_the_trade
-    is_triggered_only = yes
 
 
-    option = {
-        name = "craze.18_op_1"
-		set_country_flag = allow_opt  
-    }
-	
-}
-country_event = {
-    id = craze.19
-    title = "craze.19_title"
-    desc = "craze.19_desc"
-	picture = GFX_craze_the_trade
-    is_triggered_only = yes
 
-
-    option = {
-        name = "craze.18_op_1"
-		set_country_flag = allow_opt  
-    }
-	
-}
-country_event = {
-    id = craze.20
-    title = "craze.20_title"
-    desc = "craze.20_desc"
-	picture = GFX_craze_the_trade
-    is_triggered_only = yes
-
-
-    option = {
-        name = "craze.18_op_1"
-		set_country_flag = allow_opt  
-    }
-	
-}
-country_event = {
-    id = craze.21
-    title = "craze.21_title"
-    desc = "craze.21_desc"
-	picture = GFX_craze_the_trade
-    is_triggered_only = yes
-
-
-    option = {
-        name = "craze.18_op_1"
-		set_country_flag = allow_opt  
-    }
-	
-}
-
-country_event = {
-    id = craze.22
-	title = "craze.22_title"
-	desc = "craze.22_desc"
-	picture = GFX_evt_exploding_planet
-    is_triggered_only = yes
-
-    immediate = {
-        every_owned_planet = {
-            if = {
-                limit = { has_planet_flag = situation_craze_situation_2_2_allow }
-				destroy_colony = yes
-            }
-            else_if = {
-                limit = { 
-                    has_building = building_phantasmoon_court_1
-                }
-				add_planet_devastation = 60
-            }
-        }
-    }
-	option = {
-        name = "craze.22_op_1"
-    }
-}
-country_event = {
-    id = craze.23
-	title = "craze.23_title"
-	desc = "craze.23_desc"
-	picture = GFX_craze_the_trade
-    is_triggered_only = yes
-    
-	option = {
-        name = "craze.23_op_1"
-		set_country_flag = craze_situation_2_approach_2
-		random_situation = {
-			limit = {is_situation_type = situation_craze_situation_2}
-			set_situation_approach = craze_situation_2_approach_2	
-		}
-    }
-	option = {
-        name = "craze.23_op_2"
-		set_country_flag = craze_situation_2_approach_3
-		random_situation = {
-			limit = {is_situation_type = situation_craze_situation_2}
-			set_situation_approach = craze_situation_2_approach_3	
-		}
-    }
-}
-country_event = {
-	id = craze.24
-	hide_window = yes
-	is_triggered_only = yes
-	trigger = {
-		has_country_flag = craze_situation_2_patience
-		not = {
-			or = {
-				has_country_flag = situation_craze_situation_2_4_allow
-				has_country_flag = situation_craze_situation_2_4_refuse
-			}
-		}
-	}
-
-	immediate = {
-		if = {
-			limit = {not = {or = {has_country_flag = craze_situation_2_approach_2 has_country_flag = craze_situation_2_approach_3 check_variable = {which = guiji_patient value = 12}}}}
-			change_variable = {
-			    which = guiji_patient
-			    value = 1
-		    }
-		}
-		else_if = {
-			limit = { check_variable = {which = guiji_patient value = 12}}
-			country_event = {id = craze.23}
-			set_variable = {
-				which = guiji_patient
-				value = 0
-			}
-		}
-	
-	}
-}
-#特殊星系
+#特殊星系 奖励
 country_event = {
 	id = craze.25
 	title = craze.25_title
@@ -987,6 +1016,7 @@ country_event = {
 
     }
 }
+#交易结果发生 交易一
 country_event = {
 	id = craze.26
 	title = craze.26_title
@@ -1001,6 +1031,33 @@ country_event = {
 		name = craze.26_op_1
 	}
 }
+#交易结果发生 交易三
+country_event = {
+    id = craze.22
+	title = "craze.22_title"
+	desc = "craze.22_desc"
+	picture = GFX_evt_exploding_planet
+    is_triggered_only = yes
+
+    immediate = {
+        every_owned_planet = {
+            if = {
+                limit = { has_planet_flag = situation_craze_situation_2_2_allow }
+				destroy_colony = yes
+            }
+            else_if = {
+                limit = { 
+                    has_building = building_phantasmoon_court_1
+                }
+				add_planet_devastation = 60
+            }
+        }
+    }
+	option = {
+        name = "craze.22_op_1"
+    }
+}
+#战斗胜利 剧情
 country_event = {
 	id = craze.27
 	title = "craze.27_title"
@@ -1038,7 +1095,7 @@ country_event = {
 		name = craze.27_op_4
 		response_text = craze.27_op_4.response
 		default_hide_option = yes
-		set_country_flag = achieve_menp_2_test_3
+		set_country_flag = achieve_menp_2_test_3 #进阶标志2——3
 		country_event = {
 			id = craze.28
 			days = 1
@@ -1046,7 +1103,32 @@ country_event = {
 		
 	}
 }
-#三阶
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+########化身天灾 3
+#特殊舰船 喰星者
 country_event = {
 	id = craze.28
 	title = craze.28_title
@@ -1064,7 +1146,7 @@ country_event = {
 		name = craze.28_op_1
 	}
 }
-#3-4进阶
+#天灾进阶3——4 考验
 country_event  = {
 	id = craze.31
 	title = craze.31_title
@@ -1075,6 +1157,7 @@ country_event  = {
 
 
 	trigger = {
+		has_country_flag = achieve_menp_2_test_3
 		has_ascension_perk = ap_the_craze_crisis 
 		resource_stockpile_compare = {
 			resource = the_power_of_wish
@@ -1096,6 +1179,7 @@ country_event  = {
 
 			effect = {
 				save_global_event_target_as = NAME_tz_menp_3_test_4
+				set_country_flag = NAME_tz_menp_3_test_4
 			}
 		}
 
@@ -1137,21 +1221,28 @@ country_event  = {
 		name = craze.31_op_1	
 	}	
 }
+#战斗胜利 剧情
 country_event = {
     id = craze.32
-    title = craze.32_title
-	desc = craze.32_desc
-	picture = GFX_evt_astral_rift_crystal_3
+    hide_window = yes
     is_triggered_only = yes
 
     trigger = {    
 		fromfrom = { has_fleet_flag = NAME_tz_menp_3_test_4}
+       
     }
 
-   option = {
-		name = craze.32_op_1
-		country_event = {id = craze.33}
-	} 
+    immediate = {
+		from = {
+			change_variable = { which = tz_menp_3_test_4_defeated_count value = 1 }
+			if = {
+				limit = { check_variable = { which = tz_menp_3_test_4_defeated_count value >= 1 } }
+				country_event = {
+					id = craze.33
+				}
+			}
+        }
+	}   
 }
 country_event = {
     id = craze.33
@@ -1162,10 +1253,48 @@ country_event = {
 
    option = {
 		name = craze.33_op_1
-		set_country_flag = achieve_menp_3_test_4
+		set_country_flag = achieve_menp_3_test_4 #进阶标志 3——4
 		
 	} 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+########化身天灾 4
+#剧情推动
 country_event = {
     id = craze.34
     title = craze.34_title
@@ -1175,10 +1304,11 @@ country_event = {
 	fire_only_once = yes
 
 	trigger = {
-		has_ascension_perk = ap_the_craze_crisis 
+		has_ascension_perk = ap_the_craze_crisis
+		has_country_flag = achieve_menp_3_test_4 
 		resource_stockpile_compare = {
 			resource = the_power_of_wish
-			value >=7000
+			value >= 7000
 		}
 	}
 
@@ -1205,15 +1335,20 @@ country_event = {
         event_target:achieve_menp_4_test_5_tongxie_system = {
             set_star_flag = achieve_menp_4_test_5_tongxie_system
 			random_system_planet = {
+				save_global_event_target_as = achieve_menp_4_test_5_tongxie_star
                 limit = { is_star = yes }
 				planet_event = {id = craze.35}
-				set_owner = event_target:achieve_menp_4_test_5_tongxie
+				#set_owner = event_target:achieve_menp_4_test_5_tongxie
             }
-			random_system_planet = {
-                limit = { is_planet_class = pc_city }
-				set_owner = event_target:achieve_menp_4_test_5_tongxie
-            }
+		
+			
         }
+		create_point_of_interest = {
+			id = point_craze_1.1
+			name = system_exist_tongxie
+			event_chain = the_erxiangleyuan_crisis_chain
+			location = event_target:achieve_menp_4_test_5_tongxie_system
+		}
 		
 		#神秘
 	    # id = craze.36
@@ -1222,6 +1357,7 @@ country_event = {
 			value = 0 
 		}
 		while = {
+			count = 5
 			random_system = {
 				limit = {
 					distance = {
@@ -1248,7 +1384,7 @@ country_event = {
 		name = craze.34_op_1	
 	} 
 }
-
+#同谐
 planet_event = {
 	id = craze.35
 	hide_window = yes
@@ -1282,11 +1418,12 @@ planet_event = {
                 ethic = "ethic_pacifist"
                 ethic = "ethic_spiritualist"
             }
-			type = Hostile_end_crisis_country
+			type = Hostile_end_crisis_country_1
             name_list = "DOT_SR_HUMAN1"
             flag = random
             effect = {
                 save_global_event_target_as = achieve_menp_4_test_5_tongxie
+				set_country_flag = achieve_menp_4_test_5_tongxie
             }
         }
 		create_tongxie_fleet = yes
@@ -1304,6 +1441,12 @@ planet_event = {
 				effect = {
 					set_starbase_flag = achieve_menp_4_test_5_tongxie_starbase
 				}
+			}
+		}
+		event_target:achieve_menp_4_test_5_tongxie = {
+			declare_war = {
+				target = event_target:hsr_erxiangleyuan
+				attacker_war_goal = wg_declared_crisis
 			}
 		}
 	}
@@ -1356,15 +1499,18 @@ country_event = {
 			event_target:achieve_menp_4_test_5_shenmi_system = {
 				set_star_flag = achieve_menp_4_test_5_shenmi_system
 			    random_system_planet = {
+					save_global_event_target_as = achieve_menp_4_test_5_shenmi_star
                     limit = { is_planet_class = pc_black_hole }
 				    planet_event = {id = craze.37}
-				    set_owner = event_target:achieve_menp_4_test_5_shenmi
-                }
-			    random_system_planet = {
-                    limit = { is_planet_class = pc_black_hole }
-				    set_owner = event_target:achieve_menp_4_test_5_shenmi
+				    #set_owner = event_target:achieve_menp_4_test_5_shenmi
                 }
             }
+			create_point_of_interest = {
+				id = point_craze_1.2
+				name = system_exist_shenmi
+				event_chain = the_erxiangleyuan_crisis_chain
+				location = event_target:achieve_menp_4_test_5_shenmi_system
+			} 
 		}
 	}
 }
@@ -1402,11 +1548,12 @@ planet_event = {
                 ethic = "ethic_pacifist"
                 ethic = "ethic_spiritualist"
             }
-			type = Hostile_end_crisis_country
+			type = Hostile_end_crisis_country_1
             name_list = "DOT_SR_HUMAN1"
             flag = random
             effect = {
                 save_global_event_target_as = achieve_menp_4_test_5_shenmi
+				set_country_flag = achieve_menp_4_test_5_shenmi
             }
         }
 		create_shenmi_fleet = yes
@@ -1426,21 +1573,86 @@ planet_event = {
 				}
 			}
 		}
+		event_target:achieve_menp_4_test_5_shenmi = {
+			declare_war = {
+				target = event_target:hsr_erxiangleyuan
+				attacker_war_goal = "wg_declared_crisis"
+				
+			}
+		}
 	}
 }
+#舰队逻辑
+country_event = {
+    id = craze.54
+    hide_window = yes
+    is_triggered_only = yes
+	trigger = {
+		fromfrom = {
+			or = {
+				has_fleet_flag = achieve_menp_4_test_5_tongxie_fleet
+				has_fleet_flag = achieve_menp_4_test_5_shenmi_fleet
+			}
+		}
+	}
+
+    immediate = {
+        if = {
+			limit = {fromfrom = {has_fleet_flag = achieve_menp_4_test_5_tongxie_fleet} 
+			         from = {check_variable = { which = tz_menp_4_test_5_tongxie_fleet_count value < 4 } }}
+			from = {
+				change_variable = {
+					which = tz_menp_4_test_5_tongxie_fleet_count
+					value = 1
+				}
+			}
+		}
+		if = {
+			limit = {fromfrom = {has_fleet_flag = achieve_menp_4_test_5_tongxie_fleet} 
+			         from = {check_variable = { which = tz_menp_4_test_5_tongxie_fleet_count value >= 4 } }}
+			from = {
+				country_event = {id = craze.41}
+			}
+		}
+
+		if = {
+			limit = {fromfrom = {has_fleet_flag = achieve_menp_4_test_5_shenmi_fleet} 
+			         from = {check_variable = { which = tz_menp_4_test_5_shenmi_fleet_count value < 4 } }}
+			from = {
+				change_variable = {
+					which = tz_menp_4_test_5_shenmi_fleet_count
+					value = 1
+				}
+			}
+		}
+		if = {
+			limit = {fromfrom = {has_fleet_flag = achieve_menp_4_test_5_shenmi_fleet} 
+			         from = {check_variable = { which = tz_menp_4_test_5_shenmi_fleet_count value >=4 } }}
+			from = {
+				country_event = {id = craze.41}
+			}
+		}
+		
+    }
+}
+
 #丰饶
 country_event = {
 	id = craze.38
-	title = "craze.38_title"
-	desc = "craze.38_desc"
+	title = craze.38_title
+	desc = craze.38_desc
 	diplomatic = yes
 	picture = GFX_evt_mysterious_signal
 	picture_event_data = {
 		portrait = jingyuan
 		room = root
 	}
-	fire_only_once = yes
 	is_triggered_only = yes
+	trigger = {
+		not ={
+			has_country_flag = seek_for_fengrao_fail
+		}
+	}
 	
 
 	option = { 
@@ -1459,6 +1671,7 @@ country_event = {
 	option = { 
 		name = craze.38_op_3
 		response_text = craze.38_op_3.response
+		set_country_flag = seek_for_fengrao_fail
 		country_event = {id = craze.39 days = 1}
 		
 		
@@ -1468,9 +1681,11 @@ country_event = {
 	option = {
 		name = craze.38_op_4
 		default_hide_option = yes
+		set_country_flag = seek_for_fengrao_fail
 		country_event = {id = craze.39 days = 1}
 	}
 }
+#炸球，此为伏笔剧情
 country_event = {
 	id = craze.39
 	title = craze.39_title
@@ -1491,15 +1706,14 @@ country_event = {
 }
 country_event = {
 	id = craze.40
-	title = "craze.40_title"
-	desc = "craze.40_desc"
+	title = craze.40_title
+	desc = craze.40_desc
 	diplomatic = yes
 	picture = GFX_evt_mysterious_signal
 	picture_event_data = {
 		portrait = jingyuan
 		room = root
 	}
-	fire_only_once = yes
 	is_triggered_only = yes
 
 	option = { 
@@ -1518,69 +1732,120 @@ country_event = {
 	option = { 
 		name = craze.40_op_3
 		response_text = craze.40_op_3.response
-		set_country_flag = eat_fengrao
 		
 	}
 }
-#四个信标
-starbase_event = {
-	id = craze.41
-	title = craze.41_title
-	desc ={trigger = {owner = {not ={has_country_flag = has_tech_mingtu_eater}}}text = craze.41_desc0}
-	desc ={trigger = {owner = {has_country_flag = has_tech_mingtu_eater}       }text = craze.41_desc1}
+#丰饶星系
+country_event = {
+	id = craze.43
+	title = craze.43_title
+	desc ={trigger = {owner = {not ={has_country_flag = has_tech_mingtu_eater}}}text = craze.43_desc0}
+	desc ={trigger = {owner = {has_country_flag = has_tech_mingtu_eater}       }text = craze.43_desc1}
 	picture = GFX_evt_interstellar_assembly
 	is_triggered_only = yes
-	fire_only_once = yes
-
-	trigger = {
-		this = {
-			or = {
-				has_starbase_flag = achieve_menp_4_test_5_tongxie_starbase
-				has_starbase_flag = achieve_menp_4_test_5_shenmi_starbase
-				has_starbase_flag = achieve_menp_4_test_5_zhishi_starbase
-			}
-		}
-	}
 
 	immediate = {
 		if = {
-			limit = {this = {has_starbase_flag = achieve_menp_4_test_5_tongxie_starbase}}
-			 event_target:achieve_menp_4_test_5_tongxie_system = {
-				create_point_of_interest = {
-					id = point.craze.41_1
-					name = system_full_of_tongxie
-					location = event_target:achieve_menp_4_test_5_tongxie_system
-				}
-			 }
-		}
-		if = {
-			limit = {this = {has_starbase_flag = achieve_menp_4_test_5_shenmi_starbase}}
-			 event_target:achieve_menp_4_test_5_tongxie_system = {
-				create_point_of_interest = {
-					id = point.craze.41_2
-					name = system_full_of_shenmi
-					location = event_target:achieve_menp_4_test_5_shenmi_system
-				}
-			 }
-		}
-		if = {
 			limit = {owner = {not = {has_country_flag = has_tech_mingtu_eater}}}
-			owner = {set_country_flag = tech_mingtu_eater} 
-		}
-		from = {
-			owner = {
-				add_tech_progress = {
-				tech = tech_mingtu_eater
-				progress = 0.01
+			owner = {set_country_flag = has_tech_mingtu_eater}
+			from = {
+			    owner = {
+				    add_tech_progress = {
+				        tech = tech_mingtu_eater
+				        progress = 0.01
+			        }
 			    }
-			}
+		    }	 
 		}
+		
+		create_point_of_interest = {
+			id = point_craze_2.3
+			name = system_full_of_fengrao
+			event_chain = the_erxiangleyuan_crisis_chain
+			location = event_target:achieve_menp_4_test_5_fengrao_system
+		}		
 	}
 	option = {
 		name = craze.41_op_1
 	}
 }
 
+#四个信标
+#击毁敌人恒星基地
+country_event = {
+	id = craze.41
+	title = craze.41_title
+	desc ={trigger = {owner = {not ={has_country_flag = has_tech_mingtu_eater}}}text = craze.41_desc0}
+	desc ={trigger = {owner = {has_country_flag = has_tech_mingtu_eater}       }text = craze.41_desc1}
+	picture = GFX_evt_interstellar_assembly
+	is_triggered_only = yes
+
+
+	immediate = {
+		if = {
+			limit = {fromfromfrom.solar_system = {has_star_flag = achieve_menp_4_test_5_tongxie_system}}
+			fromfromfrom.solar_system = {
+				random_starbase_in_system = {
+					limit = {has_starbase_flag = achieve_menp_4_test_5_tongxie_starbase}
+					set_owner = root
+				}
+			}
+			
+				owner = {
+					remove_point_of_interest = point_craze_1.1
+					create_point_of_interest = {
+					    id = point_craze_2.1
+					    name = system_full_of_tongxie
+					    event_chain = the_erxiangleyuan_crisis_chain
+					    location = event_target:achieve_menp_4_test_5_tongxie_system
+				    }
+					if = {
+						limit = {not = {has_country_flag = has_tech_mingtu_eater}}
+						  set_country_flag = has_tech_mingtu_eater
+					      add_tech_progress = {
+				            tech = tech_mingtu_eater
+				            progress = 0.01
+			            }
+					}
+				}
+			
+		}
+		if = {
+			limit = {fromfromfrom.solar_system = {has_star_flag = achieve_menp_4_test_5_shenmi_system}}
+			fromfromfrom.solar_system = {
+				random_starbase_in_system = {
+					limit = {has_starbase_flag = achieve_menp_4_test_5_shenmi_starbase}
+					set_owner = root
+				}
+			}
+			
+				owner = {
+					remove_point_of_interest = point_craze_1.2
+					create_point_of_interest = {
+					    id = point_craze_2.2
+					    name = system_full_of_shenmi
+					    event_chain = the_erxiangleyuan_crisis_chain
+					    location = event_target:achieve_menp_4_test_5_shenmi_system
+				    }
+					if = {
+						limit = {not = {has_country_flag = has_tech_mingtu_eater}}
+						  set_country_flag = has_tech_mingtu_eater
+					      add_tech_progress = {
+				            tech = tech_mingtu_eater
+				            progress = 0.01
+			            }
+					}
+				}
+			
+		}
+		
+		
+	}
+	option = {
+		name = craze.41_op_1
+	}
+}
+#建造巨构 刀与叉 #四根支柱
 country_event = {
 	id = craze.42
 	title = craze.42_title
@@ -1591,36 +1856,32 @@ country_event = {
 	picture = GFX_evt_interstellar_assembly
 	is_triggered_only = yes
 
-	trigger = {
-		from = {
-			is_megastructure_type = mega_mingtu_eater
-		}
-	}
+
 
 	immediate = {
 		if = {
-			limit = { fromfrom = {has_star_flag = achieve_menp_4_test_5_tongxie_system}}
+			limit = { fromfromfrom = {has_megastructure_flag = mega_mingtu_eater_tongxie}}
 			set_country_flag = eat_tongxie
 			set_country_flag = achieve_menp_4_test_5_tongxie
-			remove_point_of_interest = point.craze.41_1
+			remove_point_of_interest = point_craze_2.1
 		}
 		if = {
-			limit = { fromfrom = {has_star_flag = achieve_menp_4_test_5_shenmi_system}}
+			limit = { fromfromfrom = {has_megastructure_flag = mega_mingtu_eater_shenmi}}
 			set_country_flag = eat_shenmi
 			set_country_flag = achieve_menp_4_test_5_shenmi
-			remove_point_of_interest = point.craze.41_2
+			remove_point_of_interest = point_craze_2.2
 		}
 		if = {
-			limit = { fromfrom = {has_star_flag = achieve_menp_4_test_5_fengrao_system}}
+			limit = { fromfromfrom = {has_megastructure_flag = mega_mingtu_eater_fengrao}}
 			set_country_flag = eat_fengrao
 			set_country_flag = achieve_menp_4_test_5_fengrao
-			remove_point_of_interest = point.craze.41_3
+			remove_point_of_interest = point_craze_2.3
 		}
 		if = {
-			limit = { fromfrom = {has_star_flag = achieve_menp_4_test_5_zhishi_system}}
+			limit = { fromfromfrom = {has_megastructure_flag = mega_mingtu_eater_zhishi}}
 			set_country_flag = eat_zhishi
 			set_country_flag = achieve_menp_4_test_5_zhishi
-			remove_point_of_interest = point.craze.41_4
+			remove_point_of_interest = point_craze_2.4
 		}
 		
 	}
@@ -1630,40 +1891,6 @@ country_event = {
 		remove_country_flag = eat_shenmi
 		remove_country_flag = eat_zhishi
 		remove_country_flag = eat_fengrao
-	}
-}
-
-country_event = {
-	id = craze.43
-	title = craze.43_title
-	desc ={trigger = {owner = {not ={has_country_flag = has_tech_mingtu_eater}}}text = craze.43_desc0}
-	desc ={trigger = {owner = {has_country_flag = has_tech_mingtu_eater}       }text = craze.43_desc1}
-	is_triggered_only = yes
-
-	immediate = {
-		if = {
-			limit = {owner = {not = {has_country_flag = has_tech_mingtu_eater}}}
-			owner = {set_country_flag = tech_mingtu_eater} 
-		}
-		from = {
-			owner = {
-				add_tech_progress = {
-				tech = tech_mingtu_eater
-				progress = 0.01
-			    }
-			}
-		}
-		event_target:achieve_menp_4_test_5_fengrao_system = {
-			create_point_of_interest = {
-				id = point.craze.41_3
-				name = system_full_of_fengrao
-				location = event_target:achieve_menp_4_test_5_fengrao_system
-			}
-		}
-		
-	}
-	option = {
-		name = craze.41_op_1
 	}
 }
 
@@ -1679,6 +1906,9 @@ country_event  = {
 
 	trigger = {
 		has_ascension_perk = ap_the_craze_crisis 
+		has_country_flag = achieve_menp_4_test_5_tongxie
+		has_country_flag = achieve_menp_4_test_5_shenmi
+		has_country_flag = achieve_menp_4_test_5_fengrao
 		resource_stockpile_compare = {
 			resource = the_power_of_wish
 			value >=10000
@@ -1702,24 +1932,352 @@ country_event  = {
 			        }
 				}			
 		    }
-			event_target:achieve_menp_4_test_5_zhishi_system = {
-				set_star_flag = achieve_menp_4_test_5_zhishi_system
-            }
-			event_target:achieve_menp_4_test_5_zhishi_system = {
-				create_point_of_interest = {
-					id = point.craze.41_4
-					name = system_full_of_zhishi
-					location = event_target:achieve_menp_4_test_5_zhishi_system
-				}
-			 }
+		event_target:achieve_menp_4_test_5_zhishi_system = {
+			random_system_planet = {
+				set_planet_flag = achieve_menp_4_test_5_zhishi_system
+			}
+			
+        }
+		owner = {
+			create_point_of_interest = {
+				id = point_craze_2.4
+				name = system_full_of_zhishi
+				event_chain = the_erxiangleyuan_crisis_chain
+				location = event_target:achieve_menp_4_test_5_zhishi_system
+			}
+		}
 	}
 
 	option = {
 		name = craze.31_op_1	
 	}	
 }
+#黎明战争
+#局势，胜利条件,生成国家
+country_event = {
+    id = craze.53
+    title = craze.53_title
+    desc = craze.53_desc
+	picture = GFX_evt_exhibition_grand_archive
+    is_triggered_only = yes
+	fire_only_once = yes
 
-#最终阶段
+
+	trigger = {
+		owner = {
+			nor = {
+				has_ascension_perk = ap_max_craze_crisis
+				has_ascension_perk = ap_no_craze_crisis
+			}
+			has_country_flag = achieve_menp_4_test_5_tongxie
+			has_country_flag = achieve_menp_4_test_5_shenmi
+			has_country_flag = achieve_menp_4_test_5_fengrao
+			has_country_flag = achieve_menp_4_test_5_zhishi
+		}
+	}
+
+	immediate = {
+		country_event = {id = craze.46 days = 10}
+		country_event = {id = craze.48 days = 15}
+		country_event = {id = craze.50 days = 20}
+		set_variable = {
+			which = dawn_countrys_level
+			value = 0
+		}
+		
+	}
+
+    option = {
+        name = "craze.53_op_1"
+		start_situation = {
+			type = situation_craze_situation_3
+		}       
+		set_country_flag = erxiangleyuan_dawn_war_start
+    }
+	
+}
+
+#仙舟
+country_event = {
+    id = craze.46
+    is_triggered_only = yes
+    hide_window = yes
+
+
+    immediate = {
+        random_system = {
+            limit = {
+               distance = {
+					source = event_target:erxiangleyuan_system
+					min_jumps = 11
+					max_jumps = 12
+				}
+            }
+            spawn_system = {
+                initializer = DOT_SR_system_ss5
+                effect = {
+                    set_name = "achieve_menp_5_xianzhou_system"
+                    save_global_event_target_as = achieve_menp_5_xianzhou_system
+                }
+            }
+            add_hyperlane = {
+                from = event_target:achieve_menp_5_xianzhou_system
+                to = This
+            }
+        }
+		event_target:achieve_menp_5_xianzhou_system = {
+			set_owner = event_target:achieve_menp_5_xianzhou
+			random_system_planet = {
+				limit = {is_planet_class = pc_black_hole}
+				set_planet_flag = achieve_menp_5_xianzhou_system
+				planet_event = {id = craze.47}
+			}
+		}
+    }
+}
+
+planet_event = {
+	id = craze.47
+	is_triggered_only = yes
+
+	immediate = {
+		create_species = {
+            name = "xianzhou"
+            class = "ANTIMATTER"
+            namelist = "DOT_SR_HUMAN1"
+            traits = {
+                trait = "trait_The_Destruction_special"
+            }
+            effect = { save_global_event_target_as = achieve_menp_5_xianzhou_pop }
+        }
+        create_species = {
+            name = xianzhou
+            class = "HUIMIE"
+            traits = {
+                trait = "trait_The_Destruction_special"
+            }
+            effect = { save_global_event_target_as = achieve_menp_5_xianzhou_ruler }
+        }
+		create_country = {
+            name = "unite_xianzhou"
+            species = from
+            authority = auth_oligarchic
+            #origin = origin_Penacony
+            ethos = {
+                ethic = "ethic_xenophile"
+                ethic = "ethic_pacifist"
+                ethic = "ethic_spiritualist"
+            }
+			type = Hostile_end_crisis_country_1
+            name_list = "DOT_SR_HUMAN1"
+            flag = random
+            effect = {
+                save_global_event_target_as = achieve_menp_5_xianzhou
+            }
+        }
+		create_xianzhou_fleet_1 = yes
+		create_xianzhou_fleet_1 = yes
+		planet_event = {id = craze.1004}
+		
+		solar_system = {
+			create_starbase = {
+				size = starbase_citadel
+				owner = event_target:achieve_menp_5_xianzhou
+				effect = {
+					set_starbase_flag = achieve_menp_5_xianzhou_starbase
+				}
+			}
+		}
+	}
+}
+#公司
+country_event = {
+    id = craze.48
+    is_triggered_only = yes
+    hide_window = yes
+
+
+    immediate = {
+        random_system = {
+            limit = {
+               distance = {
+					source = event_target:erxiangleyuan_system
+					min_jumps = 12
+					max_jumps = 13 
+				}
+            }
+            
+            spawn_system = {
+                initializer = DOT_SR_system_ss51
+                effect = {
+                    set_name = "achieve_menp_5_gongsi_system"
+                    save_global_event_target_as = achieve_menp_5_gongsi_system
+                }
+            }
+           
+            add_hyperlane = {
+                from = event_target:achieve_menp_5_gongsi_system
+                to = This
+            }
+        }
+		event_target:achieve_menp_5_gongsi_system = {
+			set_owner = event_target:achieve_menp_5_gongsi
+			random_system_planet = {
+				limit = {is_planet_class = pc_black_hole}
+				set_planet_flag = achieve_menp_5_gongsi_system
+				planet_event = {id = craze.49}
+			}
+		}
+    }
+}
+
+planet_event = {
+	id = craze.49
+	is_triggered_only = yes
+
+	immediate = {
+		create_species = {
+            name = "gongsi"
+            class = "ANTIMATTER"
+            namelist = "DOT_SR_HUMAN1"
+            traits = {
+                trait = "trait_The_Destruction_special"
+            }
+            effect = { save_global_event_target_as = achieve_menp_5_gongsi_pop }
+        }
+        create_species = {
+            name = gongsi
+            class = "HUIMIE"
+            traits = {
+                trait = "trait_The_Destruction_special"
+            }
+            effect = { save_global_event_target_as = achieve_menp_5_gongsi_ruler }
+        }
+		create_country = {
+            name = "unite_gongsi"
+            species = from
+            authority = auth_oligarchic
+            #origin = origin_Penacony
+            ethos = {
+                ethic = "ethic_xenophile"
+                ethic = "ethic_pacifist"
+                ethic = "ethic_spiritualist"
+            }
+			type = Hostile_end_crisis_country_1
+            name_list = "DOT_SR_HUMAN1"
+            flag = random
+            effect = {
+                save_global_event_target_as = achieve_menp_5_gongsi
+            }
+        }
+		create_gongsi_fleet_1 = yes
+		create_gongsi_fleet_1 = yes
+		planet_event = {id = craze.1004}
+		
+		solar_system = {
+			create_starbase = {
+				size = starbase_citadel
+				owner = event_target:achieve_menp_5_gongsi
+				effect = {
+					set_starbase_flag = achieve_menp_5_gongsi_starbase
+				}
+			}
+		}
+	}
+}
+#黑塔
+country_event = {
+    id = craze.50
+    is_triggered_only = yes
+    hide_window = yes
+
+
+    immediate = {
+        random_system = {
+            limit = {
+               distance = {
+					source = event_target:erxiangleyuan_system
+					min_jumps = 14
+					max_jumps = 15
+				}
+            }
+            spawn_system = {
+                initializer = DOT_SR_system_ss52
+                effect = {
+                    set_name = "achieve_menp_5_heita_system"
+                    save_global_event_target_as = achieve_menp_5_heita_system
+                }
+            }
+            add_hyperlane = {
+                from = event_target:achieve_menp_5_heita_system
+                to = This
+            }
+        }
+		event_target:achieve_menp_5_heita_system = {
+			set_owner = event_target:achieve_menp_5_heita
+			random_system_planet = {
+				limit = {is_planet_class = pc_black_hole}
+				set_planet_flag = achieve_menp_5_heita_system
+				planet_event = {id = craze.51}
+			}
+		}
+    }
+}
+
+planet_event = {
+	id = craze.51
+	is_triggered_only = yes
+
+	immediate = {
+		create_species = {
+            name = "heita"
+            class = "ANTIMATTER"
+            namelist = "DOT_SR_HUMAN1"
+            traits = {
+                trait = "trait_The_Destruction_special"
+            }
+            effect = { save_global_event_target_as = achieve_menp_5_heita_pop }
+        }
+        create_species = {
+            name = heita
+            class = "HUIMIE"
+            traits = {
+                trait = "trait_The_Destruction_special"
+            }
+            effect = { save_global_event_target_as = achieve_menp_5_heita_ruler }
+        }
+		create_country = {
+            name = "unite_heita"
+            species = from
+            authority = auth_oligarchic
+            #origin = origin_Penacony
+            ethos = {
+                ethic = "ethic_xenophile"
+                ethic = "ethic_pacifist"
+                ethic = "ethic_spiritualist"
+            }
+			type = Hostile_end_crisis_country_1
+            name_list = "DOT_SR_HUMAN1"
+            flag = random
+            effect = {
+                save_global_event_target_as = achieve_menp_5_heita
+            }
+        }
+		planet_event = {id = craze.1004}
+	
+		
+		solar_system = {
+			create_starbase = {
+				size = starbase_citadel
+				owner = event_target:achieve_menp_5_heita
+				effect = {
+					set_starbase_flag = achieve_menp_5_heita_starbase
+				}
+			}
+		}
+	}
+}
+#开战，
 country_event = {
 	id = craze.45
 	title = craze.45_title
@@ -1746,126 +2304,40 @@ country_event = {
 	}
 	option = {
 		name = craze.45_op_1
-		country_event = {
-			id = craze.46
-			days = 360
+		country_event = {id = craze.52}
+		random_situation = {
+			limit = {is_situation_type = situation_craze_situation_3}
+			add_situation_progress = 1
 		}
 	}
 }
-#公司与仙舟
 country_event = {
-    id = craze.46
-    title = craze.34_title
-	desc = craze.34_desc
-	picture = GFX_evt_fallen_empire_awakes
-    is_triggered_only = yes
-	fire_only_once = yes
+	id = craze.52
+	hide_window = yes
+	is_triggered_only = yes
 
 	immediate = {
-		#仙舟舰队
-		random_system = {
-			limit = {
-				distance = {
-					source = event_target:erxiangleyuan_system
-					min_jumps = 10
-				}
+		event_target:achieve_menp_5_xianzhou = {
+			join_alliance = {
+				who = event_target:achieve_menp_5_gongsi
+				override_requirements = yes
 			}
-			spawn_system = {
-				initializer = DOT_SR_system_ss5
-				hyperlane = yes
-			    direction = rimwards
-				effect = {
-				    save_global_event_target_as = achieve_menp_4_test_5_xianzhou_1
-					set_name = "achieve_menp_4_test_5_xianzhou_1"
-			    }
-			}		
 		}
-		#公司舰队
-		random_system = {
-			limit = {
-				distance = {
-					source = event_target:erxiangleyuan_system
-					min_jumps = 10
-				}
+		event_target:achieve_menp_5_heita = {
+			join_alliance = {
+				who = event_target:achieve_menp_5_gongsi
+				override_requirements = yes
 			}
-			spawn_system = {
-				initializer = DOT_SR_system_ss5
-				hyperlane = yes
-			    direction = rimwards
-				effect = {
-				    save_global_event_target_as = achieve_menp_4_test_5_gongsi_1
-					set_name = "achieve_menp_4_test_5_gongsi_1"
-			    }
-			}		
 		}
-		#黑塔舰队
-		random_system = {
-			limit = {
-				distance = {
-					source = event_target:erxiangleyuan_system
-					min_jumps = 10
-				}
+		every_country = {
+			declare_war = {
+				target = root
+				attacker_war_goal = wg_declared_crisis
 			}
-			spawn_system = {
-				initializer = DOT_SR_system_ss5
-				hyperlane = yes
-			    direction = rimwards
-				effect = {
-				    save_global_event_target_as = achieve_menp_4_test_5_heita_1
-					set_name = "achieve_menp_4_test_5_heita_1"
-			    }
-			}		
 		}
-		set_spawn_system_batch = begin
-		no_scope = {
-			spawn_system = {
-				initializer = DOT_SR_system_ss5
-				hyperlane = yes
-			    direction = rimwards
-				effect = {
-				    save_global_event_target_as = achieve_menp_4_test_5_xianzhou_2
-					set_name = "achieve_menp_4_test_5_xianzhou_2"
-			    }
-			}			
-		}
-		no_scope = {
-			spawn_system = {
-				initializer = DOT_SR_system_ss5
-				hyperlane = yes
-			    direction = rimwards
-				effect = {
-				    save_global_event_target_as = achieve_menp_4_test_5_gongsi_2
-					set_name = "achieve_menp_4_test_5_gongsi_2"
-			    }
-			}			
-		}
-		no_scope = {
-			spawn_system = {
-				initializer = DOT_SR_system_ss5
-				hyperlane = yes
-			    direction = rimwards
-				effect = {
-				    save_global_event_target_as = achieve_menp_4_test_5_heita_2
-					set_name = "achieve_menp_4_test_5_heita_2"
-			    }
-			}			
-		}
-		event_target:achieve_menp_4_test_5_xianzhou_1 ={
-			link_wormholes = event_target:achieve_menp_4_test_5_xianzhou_2
-			isolate_system = yes
-		}
-		event_target:achieve_menp_4_test_5_gongsi_1 ={
-			link_wormholes = event_target:achieve_menp_4_test_5_gongsi_2
-			isolate_system = yes
-		}
-		event_target:achieve_menp_4_test_5_heita_1 ={
-			link_wormholes = event_target:achieve_menp_4_test_5_heita_2
-			isolate_system = yes
-		}
-		set_spawn_system_batch = end
-		
+
 	}
-		
+	
 }
 
 
@@ -1878,9 +2350,7 @@ country_event = {
 
 
 
-
-
-
+ 
 
 
 
@@ -1894,7 +2364,7 @@ country_event = {
 #——————————天灾目标
 #建造节点
 planet_event = {
-	id = craze.1000
+	id = craze.
 	hide_window = yes
 	is_triggered_only = yes
 
@@ -1916,7 +2386,7 @@ planet_event = {
 }
 #举办宴会
 country_event = {
-	id = craze.1001
+	id = craze.1000
 	hide_window = yes
 	is_triggered_only = yes
 
@@ -1944,7 +2414,7 @@ country_event = {
 }
 #击毁船
 country_event = {
-    id = craze.1002
+    id = craze.1001
     hide_window = yes
     is_triggered_only = yes
 
@@ -1996,7 +2466,7 @@ country_event = {
 }
 #喰星者
 planet_event = {
-	id = craze.1003
+	id = craze.1002
 	hide_window = yes
 	is_triggered_only = yes
 
@@ -2103,4 +2573,239 @@ planet_event = {
         
     }
 }
+#敌方补充兵力
+planet_event = {
+	id = craze.1004
+	hide_window = yes
+	is_triggered_only = yes
 
+	immediate = {
+		if = {
+			limit = {or = {has_planet_flag = achieve_menp_5_xianzhou_system has_planet_flag = achieve_menp_5_xianzhou_system_1}}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 1}}}
+				create_xianzhou_fleet_1 = yes
+				create_xianzhou_fleet_1 = yes
+			}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 2}}}
+				create_xianzhou_fleet_2 = yes
+				create_xianzhou_fleet_2 = yes
+			}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 3}}}
+				create_xianzhou_fleet_3 = yes
+				create_xianzhou_fleet_2 = yes
+				create_xianzhou_fleet_2 = yes
+			}
+		}
+		if = {
+			limit = {or = {has_planet_flag = achieve_menp_5_gongsi_system has_planet_flag = achieve_menp_5_gongsi_system_1}}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 1}}}
+				create_gongsi_fleet_1 = yes
+				create_gongsi_fleet_1 = yes
+			}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 2}}}
+				create_gongsi_fleet_2 = yes
+				create_gongsi_fleet_2 = yes
+			}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 3}}}
+				create_gongsi_fleet_3 = yes
+				create_gongsi_fleet_2 = yes
+				create_gongsi_fleet_2 = yes	
+			}
+		}
+		if = {
+			limit = {or = {has_planet_flag = achieve_menp_5_heita_system}}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 1}not = {has_country_flag = heita_attack_1}}}
+				event_target:hsr_erxiangleyuan = {
+					set_country_flag = heita_attack_1
+				}
+			}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 2}not = {has_country_flag = heita_attack_2}}}
+				event_target:hsr_erxiangleyuan = {
+					set_country_flag = heita_attack_2
+				}
+				
+			}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 3}not = {has_country_flag = heita_attack_3}}}
+				create_heita_fleet_1 = yes
+				create_gongsi_fleet_2 = yes
+				create_xianzhou_fleet_2 = yes
+				event_target:hsr_erxiangleyuan = {
+					set_country_flag = heita_attack_2
+				}
+				
+			}
+			if = {
+				limit = {event_target:hsr_erxiangleyuan = {check_variable = {which = dawn_countrys_level value = 3} has_country_flag = heita_attack_3}}	
+				create_gongsi_fleet_3 = yes
+				create_xianzhou_fleet_3 = yes
+				
+			}
+		}
+		planet_event = {
+			id = craze.1004
+			days = 360
+		}
+	}
+
+
+}
+
+
+country_event = {
+	id= craze.1006
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {has_country_flag= erxiangleyuan_dawn_war_start}
+	}
+
+	immediate = {
+		random_system = {
+            limit = {
+               distance = {
+					source = event_target:achieve_menp_5_xianzhou_system
+					min_jumps = 2
+					max_jumps = 2
+				}
+            }
+            spawn_system = {
+                initializer = DOT_SR_system_ss61
+                effect = {
+                    set_name = "achieve_menp_5_xianzhou_system"
+                    save_global_event_target_as = achieve_menp_5_xianzhou_system_1
+                }
+            }
+            add_hyperlane = {
+                from = event_target:achieve_menp_5_xianzhou_system_1
+                to = This
+            }
+        }
+		event_target:achieve_menp_5_xianzhou_system_1 = {
+			random_system_planet = {
+				limit = {is_planet_class = pc_black_hole}
+				set_planet_flag = achieve_menp_5_xianzhou_system_1
+				create_starbase = {
+					size = starbase_citadel
+					owner = event_target:achieve_menp_5_xianzhou
+					effect = {
+					    set_starbase_flag = achieve_menp_5_xianzhou_starbase
+				    }
+				}
+			}
+		}
+		random_system = {
+            limit = {
+               distance = {
+					source = event_target:achieve_menp_5_gongsi_system
+					min_jumps = 2
+					max_jumps = 2
+				}
+            }
+            spawn_system = {
+                initializer = DOT_SR_system_ss62
+                effect = {
+                    set_name = "achieve_menp_5_gongsi_system"
+                    save_global_event_target_as = achieve_menp_5_gongsi_system_1
+                }
+            }
+            add_hyperlane = {
+                from = event_target:achieve_menp_5_gongsi_system_1
+                to = This
+            }
+        }
+		event_target:achieve_menp_5_gongsi_system_1 = {
+			random_system_planet = {
+				limit = {is_planet_class = pc_black_hole}
+				set_planet_flag = achieve_menp_5_gongsi_system_1
+				create_starbase = {
+					size = starbase_citadel
+					owner = event_target:achieve_menp_5_gongsi
+					effect = {
+					    set_starbase_flag = achieve_menp_5_gongsi_starbase
+				    }
+				}
+			}
+		}
+	}
+}
+#兵种切换提示
+country_event = {
+	id= craze.1007
+	title = craze.1007_title
+	desc ={trigger = {owner = {check_variable ={which = dawn_countrys_level value = 1}}}text = craze.1007_desc1}
+	desc ={trigger = {owner = {check_variable ={which = dawn_countrys_level value = 2}}}text = craze.1007_desc2}
+	desc ={trigger = {owner = {check_variable ={which = dawn_countrys_level value = 3}}}text = craze.1007_desc3}
+	picture = GFX_evt_exhibition_grand_archive
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {has_country_flag= erxiangleyuan_dawn_war_start}
+	}
+
+	immediate = {
+	}
+	option = {
+		name = craze.1007_op_1
+	}
+}
+#胜利
+country_event = {
+	id= craze.2000
+	title = craze.2000_title
+	desc = craze.2000_desc
+	picture = GFX_craze_2000
+	is_triggered_only = yes
+
+	trigger = {
+		
+	}
+
+	immediate = {
+	}
+	option = {
+		name = craze.2000_op_1
+		country_event = {
+			id = craze.2001
+		}
+	}
+}
+country_event = {
+	id= craze.2001
+	title = craze.2001_title
+	desc = craze.2001_desc
+	is_triggered_only = yes
+
+	trigger = {
+		
+	}
+
+	immediate = {
+	}
+	option = {
+		name = craze.2001_op_1
+		country_event = {
+			id = craze.2002
+		}
+	}
+}
+country_event = {
+	id = craze.2002
+	hide_window = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+
+
+	immediate = {
+		win = yes
+	}
+}
