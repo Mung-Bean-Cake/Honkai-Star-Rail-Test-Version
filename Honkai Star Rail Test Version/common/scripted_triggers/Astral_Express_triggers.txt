@@ -7,3 +7,105 @@ dot_sr_has_met_astral_express = {
 		has_communications = root
 	}
 }
+
+# ---------------------------------------------------------------------------
+# ★ 方舟白名单覆盖（2026-12-03 v2）
+# 背景：原版 is_arkship_ship / is_arkship_starbase / is_civilian_arkship /
+#       is_arkship_tier_1 等触发器是硬编码 ship_size 名单，只认 9 艘原版方舟。
+#       本 MOD 的 6 艘自定义方舟（星穹列车 / 仙舟·苍城 / 死兆星号 /
+#       黑塔空间站 / 罗刹星球 / 仙舟）不在名单内，导致：
+#       - 方舟专属按钮 / 游牧经济局势不认自家方舟
+#       - end_nomad_festival_effect 等原版效果无法作用于它们
+# 做法：完整复制原版定义并追加自定义方舟（原版条目一个不少，对原版方舟无影响）。
+# 注意：同名 scripted_trigger 后加载者覆盖先加载者；zz_ 前缀确保本文件最后加载。
+#       is_arkship_fleet 基于 is_arkship_ship 逐船判定，无需单独覆盖。
+# ---------------------------------------------------------------------------
+
+is_arkship_ship = {
+	OR = {
+		is_ship_size = civilian_arkship_tier_1
+		is_ship_size = civilian_arkship_tier_2
+		is_ship_size = civilian_arkship_tier_3
+		is_ship_size = science_arkship_tier_1
+		is_ship_size = science_arkship_tier_2
+		is_ship_size = science_arkship_tier_3
+		is_ship_size = military_arkship_tier_1
+		is_ship_size = military_arkship_tier_2
+		is_ship_size = military_arkship_tier_3
+		is_ship_size = military_arkship_champions_forge
+		# ---- DOT_SR 自定义方舟 ----
+		is_ship_size = train_planet_fleet
+		is_ship_size = XIANZHOU_AE_Ship
+		is_ship_size = Alcor
+		is_ship_size = herta_station_fleet
+		is_ship_size = luosi_planet_fleet
+		is_ship_size = xianzhou_planet_fleet
+	}
+}
+
+is_arkship_starbase = {
+	OR = {
+		has_starbase_size = civilian_arkship_tier_1
+		has_starbase_size = civilian_arkship_tier_2
+		has_starbase_size = civilian_arkship_tier_3
+		has_starbase_size = science_arkship_tier_1
+		has_starbase_size = science_arkship_tier_2
+		has_starbase_size = science_arkship_tier_3
+		has_starbase_size = military_arkship_tier_1
+		has_starbase_size = military_arkship_tier_2
+		has_starbase_size = military_arkship_tier_3
+		has_starbase_size = military_arkship_champions_forge
+		# ---- DOT_SR 自定义方舟 ----
+		has_starbase_size = train_planet_fleet
+		has_starbase_size = XIANZHOU_AE_Ship
+		has_starbase_size = Alcor
+		has_starbase_size = herta_station_fleet
+		has_starbase_size = luosi_planet_fleet
+		has_starbase_size = xianzhou_planet_fleet
+	}
+}
+
+is_civilian_arkship = {
+	OR = {
+		is_ship_size = civilian_arkship_tier_1
+		is_ship_size = civilian_arkship_tier_2
+		is_ship_size = civilian_arkship_tier_3
+		# ---- DOT_SR 自定义方舟（均为民用方舟） ----
+		is_ship_size = train_planet_fleet
+		is_ship_size = XIANZHOU_AE_Ship
+		is_ship_size = Alcor
+		is_ship_size = herta_station_fleet
+		is_ship_size = luosi_planet_fleet
+		is_ship_size = xianzhou_planet_fleet
+	}
+}
+
+is_civilian_arkship_starbase = {
+	OR = {
+		has_starbase_size = civilian_arkship_tier_1
+		has_starbase_size = civilian_arkship_tier_2
+		has_starbase_size = civilian_arkship_tier_3
+		# ---- DOT_SR 自定义方舟 ----
+		has_starbase_size = train_planet_fleet
+		has_starbase_size = XIANZHOU_AE_Ship
+		has_starbase_size = Alcor
+		has_starbase_size = herta_station_fleet
+		has_starbase_size = luosi_planet_fleet
+		has_starbase_size = xianzhou_planet_fleet
+	}
+}
+
+is_arkship_tier_1 = {
+	OR = {
+		is_ship_size = civilian_arkship_tier_1
+		is_ship_size = science_arkship_tier_1
+		is_ship_size = military_arkship_tier_1
+		# ---- DOT_SR 自定义方舟（全部按起始方舟/tier1 处理，配合 is_starting_arkship = yes） ----
+		is_ship_size = train_planet_fleet
+		is_ship_size = XIANZHOU_AE_Ship
+		is_ship_size = Alcor
+		is_ship_size = herta_station_fleet
+		is_ship_size = luosi_planet_fleet
+		is_ship_size = xianzhou_planet_fleet
+	}
+}

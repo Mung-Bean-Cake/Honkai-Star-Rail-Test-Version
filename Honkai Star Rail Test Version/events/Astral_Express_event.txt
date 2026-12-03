@@ -100,6 +100,17 @@ country_event = {
 							}
 						}
 					}
+					# 方舟必须配领袖：勘测/深扫等方舟指令的 possible 都要求舰队领袖（原版方舟自带领袖）
+					# create_leader 在国家 scope；set_leader 只支持 fleet scope（不能放 create_ship.effect 里）
+					root = {
+						create_leader = {
+							class = commander
+							species = root.main_species
+							name = random
+							skill = 3
+						}
+					}
+					set_leader = last_created_leader
 					set_fleet_stance = evasive
 					set_fleet_flag = train_fleet
 					set_location = {

@@ -134,6 +134,7 @@ Xingcha_Ship = {
 }
 
 train_planet_fleet = {
+    is_starting_arkship = yes			# 引擎据此认定起始方舟（方舟UI/游牧转换都靠它）
     carries_colony = pc_train   # 关键 携带殖民地
     entity = Astral_Express_fleet_entity    # 关键 模型
     preserve_movement_animation_progress = yes
@@ -142,7 +143,6 @@ train_planet_fleet = {
         hero_ship_fleet_background = "GFX_arkship_fleetview_civilian"
         custom_class_text_color = H
     }
-    base_ship_size = "civilian_arkship_tier_1"
     class = shipclass_starbase
     display_attack_neutral_fleet_button = no
     automation_icon = GFX_fleet_order_auto_explore_arkship
@@ -158,6 +158,8 @@ train_planet_fleet = {
     collects_stockpile_to_country = yes
     accepts_all_modifiers = yes
     use_shipnames_from = colonizer
+    potential_construction = { always = no }	# 不可在船坞建造（对齐原版方舟）
+    possible_construction = { always = no }
     on_click_sound = "arkship_civilian_selection"
     icon = ship_size_civilian_arkship_tier_3
     icon_frame = 16
@@ -210,14 +212,13 @@ train_planet_fleet = {
     components_add_to_cost = no
     available_to_everyone = yes
     enable_default_design = yes
-    prerequisites = { "tech_arkship_tier_3" }
     combat_disengage_chance = @arkship_disengage_chance_2
     construction_type = starbase_shipyard
     required_component_set = "power_core"
     required_component_set = "ftl_components"
     required_component_set = "thruster_components"
     required_component_set = "sensor_components"
-    required_component_set = "combat_computers"
+    required_component_set = "combat_computers"			# ★ 方舟按钮全靠它：引擎据此给方舟装 COMPUTER_ARKSHIP（22 个 scripted_action 的宿主）
     base_buildtime = @arkship_build_time_1080
     resources = {
         category = starbase_arkships
@@ -241,6 +242,7 @@ train_planet_fleet = {
 }
 
 XIANZHOU_AE_Ship = {
+    is_starting_arkship = yes			# 引擎据此认定起始方舟（方舟UI/游牧转换都靠它）
     carries_colony = pc_xianzhou   # 关键
     entity = Xingcha_Ship_entity    # 关键
     preserve_movement_animation_progress = yes
@@ -249,7 +251,6 @@ XIANZHOU_AE_Ship = {
         hero_ship_fleet_background = "GFX_arkship_fleetview_civilian"
         custom_class_text_color = H
     }
-    base_ship_size = "civilian_arkship_tier_1"
     class = shipclass_starbase
     display_attack_neutral_fleet_button = no
     automation_icon = GFX_fleet_order_auto_explore_arkship
@@ -265,6 +266,8 @@ XIANZHOU_AE_Ship = {
     collects_stockpile_to_country = yes
     accepts_all_modifiers = yes
     use_shipnames_from = colonizer
+    potential_construction = { always = no }	# 不可在船坞建造（对齐原版方舟）
+    possible_construction = { always = no }
     on_click_sound = "arkship_civilian_selection"
     icon = ship_size_civilian_arkship_tier_3
     icon_frame = 16
@@ -316,14 +319,13 @@ XIANZHOU_AE_Ship = {
     components_add_to_cost = no
     available_to_everyone = yes
     enable_default_design = yes
-    prerequisites = { "tech_arkship_tier_3" }
     combat_disengage_chance = @arkship_disengage_chance_2
     construction_type = starbase_shipyard
     required_component_set = "power_core"
     required_component_set = "ftl_components"
     required_component_set = "thruster_components"
     required_component_set = "sensor_components"
-    required_component_set = "combat_computers"
+    required_component_set = "combat_computers"			# ★ 方舟按钮全靠它：引擎据此给方舟装 COMPUTER_ARKSHIP（22 个 scripted_action 的宿主）
     base_buildtime = @arkship_build_time_1080
     resources = {
         category = starbase_arkships
@@ -546,8 +548,8 @@ Alcor = {
         hero_ship_fleet_background = "GFX_arkship_fleetview_civilian"
         custom_class_text_color = H
     }
-    base_ship_size = "civilian_arkship_tier_1"
     class = shipclass_starbase			# 星舰基地类：可挂星基模块与建筑（方舟效果核心）
+    is_starting_arkship = yes			# 引擎据此认定起始方舟（方舟UI/游牧转换都靠它）
     carries_colony = pc_alcor			# 舰体殖民地（方舟自定义人口界面），星球类见 Astral_Express_planet_class.txt
     display_attack_neutral_fleet_button = no
     automation_icon = GFX_fleet_order_auto_explore_arkship
@@ -563,6 +565,7 @@ Alcor = {
     collects_stockpile_to_country = yes
     accepts_all_modifiers = yes
     use_shipnames_from = colonizer
+    potential_construction = { always = no }	# 不可在船坞建造（对齐原版方舟）
     on_click_sound = "arkship_civilian_selection"
     icon = ship_size_civilian_arkship_tier_3
     icon_frame = 16
@@ -614,15 +617,14 @@ Alcor = {
     components_add_to_cost = no
     available_to_everyone = yes
     enable_default_design = yes
-    prerequisites = { "tech_arkship_tier_3" }
     combat_disengage_chance = @arkship_disengage_chance_2
     construction_type = starbase_shipyard
-    possible_construction = { always = no }	# 专属船：只能由事件授予，不可建造
     required_component_set = "power_core"
     required_component_set = "ftl_components"
     required_component_set = "thruster_components"
     required_component_set = "sensor_components"
-    required_component_set = "combat_computers"
+    required_component_set = "combat_computers"			# ★ 方舟按钮全靠它：引擎据此给方舟装 COMPUTER_ARKSHIP（22 个 scripted_action 的宿主）
+    possible_construction = { always = no }	# 专属船：只能由事件授予，不可建造
     base_buildtime = @arkship_build_time_1080
     resources = {
         category = starbase_arkships

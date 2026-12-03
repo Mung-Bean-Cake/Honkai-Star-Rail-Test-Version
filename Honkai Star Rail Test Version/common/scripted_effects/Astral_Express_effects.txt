@@ -267,6 +267,17 @@ DOTGI_grant_alcor_ark = {
 						}
 					}
 				}
+				# 方舟必须配领袖：勘测/深扫等方舟指令要求舰队领袖（与 astral_express.1 列车一致）
+				# create_leader 在国家 scope；set_leader 只支持 fleet scope
+				event_target:DOTGI_teyvat_country = {
+					create_leader = {
+						class = commander
+						species = event_target:DOTGI_teyvat_country.main_species
+						name = random
+						skill = 3
+					}
+				}
+				set_leader = last_created_leader
 				set_fleet_stance = evasive
 				set_fleet_flag = DOTGI_alcor_fleet
 				if = {
