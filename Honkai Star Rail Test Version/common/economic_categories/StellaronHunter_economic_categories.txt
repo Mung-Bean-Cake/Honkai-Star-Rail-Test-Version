@@ -1,6 +1,25 @@
+# ============================================================================
+# 星核猎手 / 星穹列车 岗位经济类别
+#
+# 【2026-12-05 修复说明】
+#   原先本文件在 planet_StellaronHunter_job 块里写了 11 段
+#     inline_script 段（script = economic_categories/StellaronHunter_economic_categories，
+#     并传入 StellaronHunter_job = planet_farmers 等参数）
+#   它引用的是 common/inline_scripts/economic_categories/ 下的一个内联脚本，
+#   但该脚本从未随 MOD 发布（该目录根本不存在），所以引擎每次启动都会报 11 条
+#     Unknown inline_script "economic_categories/StellaronHunter_economic_categories"
+#   这些内联脚本的意图只是把原版岗位类别（planet_farmers / planet_miners ...）
+#   挂成「子类别」，但全 MOD 搜索 planet_StellaronHunter_* 无任何命中，
+#   岗位真正引用的是下面这个 planet_StellaronHunter_job 主类别本身，
+#   子类别没有任何消费者。因此移除这 11 段无效引用，功能由主类别完整承担。
+#
+#   另外 modifier_category = pop_job 不是合法值（原版只有 colony / country /
+#   economic_unit 等），已改为 colony，否则本类别下的
+#   generate_mult_modifiers 一条都不会生成，岗位产出加成全部失效。
+# ============================================================================
 planet_StellaronHunter_job =  {
 	parent = planet_jobs_productive
-	modifier_category = pop_job
+	modifier_category = colony
 	generate_mult_modifiers = {
 		produces
 		upkeep
@@ -10,58 +29,4 @@ planet_StellaronHunter_job =  {
 		upkeep
 	}
 
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_farmers
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_miners
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_technician
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_metallurgists
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_artisans
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_researchers
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_soldiers
-	}
-	
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_roboticists
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_traders
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_unity_jobs
-	}
-
-	inline_script = {
-		script = economic_categories/StellaronHunter_economic_categories
-		StellaronHunter_job =  planet_entertainers
-	}
 }

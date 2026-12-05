@@ -848,3 +848,45 @@ country_event = {
         name = luosi.102.a
     }
 }
+
+# ---------------------------------------------------------------------
+# 算力变量兜底（2026-12-05）
+# 背景：common/districts/herta_luosi_districts.txt 里用 `mult = luosi_planet_hashrate`，
+#       而这两个变量此前只在起源初始化事件 luosi.1 里赋值。其它途径产生的 pc_luosi
+#       殖民地（AI、赫塔权威、二次殖民）没有它们，引擎每月都会报
+#       `Variable luosi_planet_hashrate is not set for scoped colony ...`。
+# 做法：每月给缺变量的本国 pc_luosi 殖民地补默认值（数值与 luosi.1 保持一致）。
+# ---------------------------------------------------------------------
+country_event = {
+    id = luosi.900
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        any_owned_planet = {
+            is_planet_class = pc_luosi
+            NOT = { is_variable_set = luosi_planet_hashrate }
+        }
+    }
+
+    immediate = {
+        every_owned_planet = {
+            limit = {
+                is_planet_class = pc_luosi
+                NOT = { is_variable_set = luosi_planet_hashrate }
+            }
+            set_variable = {
+                which = luosi_planet_hashrate
+                value = 0
+            }
+            set_variable = {
+                which = luosi_planet_hashrate_max
+                value = 5
+            }
+            set_variable = {
+                which = function_unuse
+                value = 3
+            }
+        }
+    }
+}

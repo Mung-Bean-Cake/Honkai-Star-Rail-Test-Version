@@ -90,8 +90,11 @@ country_event = {
 	}
 
 	immediate = {
-		if = {
-			limit = { random = { chance = 60 } }
+		# ★ 2026-12-05 修复：random 在群星里是【效果块】（原版 central_crystal_events.txt 同写法），
+		#   写成 limit = { random = { chance = 60 } } 会被判为「Scripted Trigger random is invalid」，
+		#   导致本事件不掷骰、.101 永不触发。
+		random = {
+			chance = 60
 			country_event = { id = DOTGI_teyvat.101 }
 		}
 	}
@@ -113,8 +116,9 @@ country_event = {
 	}
 
 	immediate = {
-		if = {
-			limit = { random = { chance = 40 } }
+		# ★ 2026-12-05 修复：同上，random 必须当效果块用。
+		random = {
+			chance = 40
 			country_event = { id = DOTGI_teyvat.101 }
 		}
 	}
@@ -404,6 +408,20 @@ country_event = {
 	}
 
 	immediate = {
+		# ★ 2026-12-05：本事件由 on_astral_rift_exploration_complete 在「玩家点击尾环选项」
+		#   的同一 tick 触发。此处若立刻 destroy_astral_rift，裂隙窗口可能还没完全关闭，
+		#   容易变成悬空引用（点什么都崩）。改为推迟 3 天，等界面收干净再坍缩。
+		country_event = { id = DOTGI_teyvat.191 days = 3 }
+	}
+}
+
+# 裂隙坍缩的执行体（由 .190 延迟 3 天调用）
+country_event = {
+	id = DOTGI_teyvat.191
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
 		DOTGI_open_teyvat_wormhole = yes
 		DOTGI_complete_distress_signal = yes
 		country_event = { id = DOTGI_teyvat.195 days = 5 }
@@ -437,9 +455,11 @@ ship_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		# ★ 2026-12-05 修复：exists 不是国家作用域触发器（日志报 checking against an undefined scope），
+		#   国家是否存在要在舰船作用域用 exists = owner 判断。
+		exists = owner
 		from = { has_star_flag = DOTGI_teyvat }
 		owner = {
-			exists = yes
 			is_ai = no
 			NOT = { has_country_flag = DOTGI_abyss_discovered }
 		}
@@ -551,7 +571,14 @@ country_event = {
 					set_country_flag = DOTGI_teyvat_awakened
 					remove_country_flag = machine_age
 					remove_country_flag = early_space_age
-					achieve_ftl_effect = yes
+					# ★ 2026-12-05 修复：原版 achieve_ftl_effect 是**带参数**的脚本效果
+					#   （pre_ftl_scripted_effects.txt:3087，内部用 $OWNER$ / $PRE_FTL$）。
+					#   写成 achieve_ftl_effect = yes 会让 scopes = { from = $PRE_FTL$ } 拿到空作用域，
+					#   日志已报 has undefined target，运行时是空指针崩溃点。
+					achieve_ftl_effect = {
+						PRE_FTL = event_target:DOTGI_teyvat_country
+						OWNER = root
+					}
 					# achieve_ftl_effect 会把国名、物种肖像文化与旗帜全部随机化，这里逐项改回「提瓦特」
 					set_name = "DOTGI_teyvat_country_name"
 					# 旗帜必须在这里重设一次：achieve_ftl_effect 内部含 change_country_flag = random

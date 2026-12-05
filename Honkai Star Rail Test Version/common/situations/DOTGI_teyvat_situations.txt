@@ -22,8 +22,20 @@ DOTGI_distress_signal_situation = {
 	on_progress_complete = {
 		custom_tooltip = DOTGI_distress_signal_outcome
 		hidden_effect = {
-			owner = { DOTGI_open_teyvat_wormhole = yes }
-			destroy_situation = this
+			# ★ 2026-12-05 修复：裂隙还在被探索时**绝不能**完成（否则会把玩家正在查看的裂隙销毁，
+			#   窗口变成悬空引用，点任意选项即 CTD）。此时把进度压回 99，等裂隙链尾环 .4 →
+			#   .190 里调用 DOTGI_open_teyvat_wormhole 正常坍缩。
+			if = {
+				limit = {
+					exists = event_target:DOTGI_teyvat_rift_system
+					event_target:DOTGI_teyvat_rift_system = { has_astral_rift = yes }
+				}
+				set_situation_progress = 99
+			}
+			else = {
+				owner = { DOTGI_open_teyvat_wormhole = yes }
+				destroy_situation = this
+			}
 		}
 	}
 
@@ -57,14 +69,21 @@ DOTGI_distress_signal_situation = {
 		}
 	}
 
-	# 进度主要由裂隙探索事件推进；列车起源文明对信号格外执着（AI 高意愿兜底）：
-	# 每月额外 +0.5（满进度 100，纯被动约 200 个月完成；裂隙远征事件每步 +25/+30 可大幅加速）。
+	# 进度【只】由裂隙探索事件推进（.1 +25 / .2 +30 / .3 +30，尾环 .4 收束）。
+	# ★ 2026-12-05 修复：原本给列车起源挂了 +0.5/月 的被动兜底，会在玩家还在裂隙事件链里
+	#   的时候把局势推到 100，进而走 on_progress_complete 把「正开着窗口的那道裂隙」销毁，
+	#   玩家再点选项就崩（不点也会在局势完成的那个月崩）。
+	#   现在被动只在「裂隙已经不存在（坍缩/被毁）」时才允许生效，裂隙还在就绝不推进。
 	monthly_progress = {
 		base = 0
 		modifier = {
 			desc = DOTGI_distress_express_eagerness
 			add = 0.5
 			owner = { has_origin = origin_Astral_Express }
+			NOT = {
+				exists = event_target:DOTGI_teyvat_rift_system
+				event_target:DOTGI_teyvat_rift_system = { has_astral_rift = yes }
+			}
 		}
 	}
 
