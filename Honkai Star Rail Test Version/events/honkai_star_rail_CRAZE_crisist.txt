@@ -6,11 +6,10 @@ country_event = {
 	hide_window = yes
 	is_triggered_only = yes
 
-	trigger = {
-		
+	trigger = {	
 		check_variable = {
 			which = the_craze_variable
-			value >=10
+			value >= 3
 		}
 	}
 
@@ -118,6 +117,7 @@ country_event = {
 	}
 }
 #craze_planet_0 = craze_planet_1
+#生成保底星球
 country_event = {
 	id = craze.5
 	title = craze.5_title
@@ -288,7 +288,7 @@ planet_event = {
 
 
 ########化身天灾 1
-
+#解除限制
 country_event = {
 	id = craze.9
 	title = craze.9_title
@@ -396,6 +396,11 @@ country_event = {
 
 	option = {
 		name = craze.10_op_1
+		create_point_of_interest = {
+			id = point_craze_1.1
+			name = NAME_tz_menp_1_test_2
+			location = root
+		}
 		set_variable = { 
 			which = tz_menp_1_test_2_defeated_count 
 			value = 0 
@@ -418,6 +423,11 @@ country_event = {
     immediate = {
 		from = {
 			change_variable = { which = tz_menp_1_test_2_defeated_count value = 1 }
+			add_event_chain_counter = {
+				event_chain = "the_erxiangleyuan_crisis_chain"
+				counter = "tz_menp_1_test_2_defeated_count"
+				amount = 1
+			}
 			if = {
 				limit = { check_variable = { which = tz_menp_1_test_2_defeated_count value >= 3 }  NOT = { has_country_flag = crisis_reward_given_flag } }
 				country_event = {
@@ -434,6 +444,10 @@ country_event = {
     desc = "craze.13_desc"
 	picture = GFX_evt_mysterious_signal
     is_triggered_only = yes
+	
+	immediate = {
+		remove_point_of_interest = point_craze_1.1
+	}
 
     option = {
         name = "craze.13_op_1"
@@ -449,6 +463,15 @@ country_event = {
 		#} 
     }
 }
+
+
+
+
+
+
+
+
+
 
 
 
@@ -931,6 +954,11 @@ country_event = {
 			which = tz_menp_1_test_2_defeated_count 
 			value = 0 
 		}
+		create_point_of_interest = {
+			id = point_craze_2.1
+			name = NAME_tz_menp_2_test_3
+			location = root
+		}
 	}
 }
 #击败后天灾进阶 2——3
@@ -1073,20 +1101,20 @@ country_event = {
 	option = { 
 		name = craze.27_op_1
 		response_text = craze.27_op_1.response
-		country_event = {id = craze.27 days = 1}
+		is_dialog_only = yes
 	}
 
 	option = { 
 		name = craze.27_op_2
 		response_text = craze.27_op_2.response
-		country_event = {id = craze.27 days = 1}
+		is_dialog_only = yes
 		
 	}
 
 	option = { 
 		name = craze.27_op_3
 		response_text = craze.27_op_3.response
-		country_event = {id = craze.27 days = 1}
+		is_dialog_only = yes
 		
 	}
   	
@@ -1096,6 +1124,7 @@ country_event = {
 		response_text = craze.27_op_4.response
 		default_hide_option = yes
 		set_country_flag = achieve_menp_2_test_3 #进阶标志2——3
+		remove_point_of_interest = point_craze_2.1
 		country_event = {
 			id = craze.28
 			days = 1
@@ -1141,10 +1170,40 @@ country_event = {
 			tech = tech_achieve_menp_2_test_3
 			progress = 0.1
 		}
+		create_point_of_interest = {
+			id = point_craze_3.1
+			name = point_tech_achieve_menp_2_test_3
+			location = root
+		}
 	}
 	option = {
 		name = craze.28_op_1
 	}
+}
+country_event = {
+	id = craze.29
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		or = {
+			last_increased_tech = tech_achieve_menp_2_test_3
+			last_increased_tech = tech_mingtu_eater
+		}
+		
+	}
+
+	immediate = {
+		if = {
+			limit = { last_increased_tech = tech_achieve_menp_2_test_3 }
+			remove_point_of_interest = point_craze_3.1
+		}
+		if = {
+			limit = { last_increased_tech = tech_mingtu_eater }
+			remove_point_of_interest = point_craze_4.5
+		}
+	}
+
 }
 #天灾进阶3——4 考验
 country_event  = {
@@ -1218,7 +1277,12 @@ country_event  = {
 	}
 
 	option = {
-		name = craze.31_op_1	
+		name = craze.31_op_1
+		create_point_of_interest = {
+			id = point_craze_3.2
+			name = NAME_tz_menp_3_test_4
+			location = root
+		}	
 	}	
 }
 #战斗胜利 剧情
@@ -1254,7 +1318,7 @@ country_event = {
    option = {
 		name = craze.33_op_1
 		set_country_flag = achieve_menp_3_test_4 #进阶标志 3——4
-		
+		remove_point_of_interest = point_craze_3.2
 	} 
 }
 
@@ -1343,8 +1407,9 @@ country_event = {
 		
 			
         }
+		#兴趣点——同谐星系
 		create_point_of_interest = {
-			id = point_craze_1.1
+			id = point_craze_4.1
 			name = system_exist_tongxie
 			event_chain = the_erxiangleyuan_crisis_chain
 			location = event_target:achieve_menp_4_test_5_tongxie_system
@@ -1505,8 +1570,9 @@ country_event = {
 				    #set_owner = event_target:achieve_menp_4_test_5_shenmi
                 }
             }
+			#兴趣点——神秘
 			create_point_of_interest = {
-				id = point_craze_1.2
+				id = point_craze_4.2
 				name = system_exist_shenmi
 				event_chain = the_erxiangleyuan_crisis_chain
 				location = event_target:achieve_menp_4_test_5_shenmi_system
@@ -1757,9 +1823,9 @@ country_event = {
 			    }
 		    }	 
 		}
-		
+		#兴趣点——丰饶
 		create_point_of_interest = {
-			id = point_craze_2.3
+			id = point_craze_4.3
 			name = system_full_of_fengrao
 			event_chain = the_erxiangleyuan_crisis_chain
 			location = event_target:achieve_menp_4_test_5_fengrao_system
@@ -1791,23 +1857,21 @@ country_event = {
 				}
 			}
 			
-				owner = {
-					remove_point_of_interest = point_craze_1.1
-					create_point_of_interest = {
-					    id = point_craze_2.1
-					    name = system_full_of_tongxie
-					    event_chain = the_erxiangleyuan_crisis_chain
-					    location = event_target:achieve_menp_4_test_5_tongxie_system
-				    }
+				owner = {		
 					if = {
 						limit = {not = {has_country_flag = has_tech_mingtu_eater}}
-						  set_country_flag = has_tech_mingtu_eater
-					      add_tech_progress = {
-				            tech = tech_mingtu_eater
-				            progress = 0.01
-			            }
-					}
-				}
+						    set_country_flag = has_tech_mingtu_eater
+					        add_tech_progress = {
+				                tech = tech_mingtu_eater
+				                progress = 0.01
+			                }
+							create_point_of_interest = {
+								id = point_craze_4.5
+								name = point_tech_mingtu_eater
+								location = THIS
+							}
+					    }
+				    }
 			
 		}
 		if = {
@@ -1819,23 +1883,21 @@ country_event = {
 				}
 			}
 			
-				owner = {
-					remove_point_of_interest = point_craze_1.2
-					create_point_of_interest = {
-					    id = point_craze_2.2
-					    name = system_full_of_shenmi
-					    event_chain = the_erxiangleyuan_crisis_chain
-					    location = event_target:achieve_menp_4_test_5_shenmi_system
-				    }
+				owner = {		
 					if = {
 						limit = {not = {has_country_flag = has_tech_mingtu_eater}}
-						  set_country_flag = has_tech_mingtu_eater
-					      add_tech_progress = {
-				            tech = tech_mingtu_eater
-				            progress = 0.01
-			            }
-					}
-				}
+						    set_country_flag = has_tech_mingtu_eater
+					        add_tech_progress = {
+				                tech = tech_mingtu_eater
+				                progress = 0.01
+			                }
+							create_point_of_interest = {
+								id = point_craze_4.5
+								name = point_tech_mingtu_eater
+								location = THIS
+							}
+					    }
+				    }
 			
 		}
 		
@@ -1863,25 +1925,49 @@ country_event = {
 			limit = { fromfromfrom = {has_megastructure_flag = mega_mingtu_eater_tongxie}}
 			set_country_flag = eat_tongxie
 			set_country_flag = achieve_menp_4_test_5_tongxie
-			remove_point_of_interest = point_craze_2.1
+			remove_point_of_interest = point_craze_4.1
+			create_point_of_interest = {
+				id = point_craze_4.11
+				name = system_full_of_tongxie
+				event_chain = the_erxiangleyuan_crisis_chain
+				location = event_target:achieve_menp_4_test_5_tongxie_system
+			}
 		}
 		if = {
 			limit = { fromfromfrom = {has_megastructure_flag = mega_mingtu_eater_shenmi}}
 			set_country_flag = eat_shenmi
 			set_country_flag = achieve_menp_4_test_5_shenmi
-			remove_point_of_interest = point_craze_2.2
+			remove_point_of_interest = point_craze_4.2
+			create_point_of_interest = {
+				id = point_craze_4.22
+				name = system_full_of_shenmi
+				event_chain = the_erxiangleyuan_crisis_chain
+				location = event_target:achieve_menp_4_test_5_shenmi_system
+			}
 		}
 		if = {
 			limit = { fromfromfrom = {has_megastructure_flag = mega_mingtu_eater_fengrao}}
 			set_country_flag = eat_fengrao
 			set_country_flag = achieve_menp_4_test_5_fengrao
-			remove_point_of_interest = point_craze_2.3
+			remove_point_of_interest = point_craze_4.3
+			create_point_of_interest = {
+				id = point_craze_4.33
+				name = system_full_of_fengrao
+				event_chain = the_erxiangleyuan_crisis_chain
+				location = event_target:achieve_menp_4_test_5_fengrao_system
+			}
 		}
 		if = {
 			limit = { fromfromfrom = {has_megastructure_flag = mega_mingtu_eater_zhishi}}
 			set_country_flag = eat_zhishi
 			set_country_flag = achieve_menp_4_test_5_zhishi
-			remove_point_of_interest = point_craze_2.4
+			remove_point_of_interest = point_craze_4.4
+			create_point_of_interest = {
+				id = point_craze_4.44
+				name = system_full_of_zhishi
+				event_chain = the_erxiangleyuan_crisis_chain
+				location = event_target:achieve_menp_4_test_5_zhishi_system
+			}
 		}
 		
 	}
@@ -1939,8 +2025,9 @@ country_event  = {
 			
         }
 		owner = {
+			#兴趣点——智识
 			create_point_of_interest = {
-				id = point_craze_2.4
+				id = point_craze_4.4
 				name = system_full_of_zhishi
 				event_chain = the_erxiangleyuan_crisis_chain
 				location = event_target:achieve_menp_4_test_5_zhishi_system
@@ -2301,6 +2388,12 @@ country_event = {
 	immediate = {
 		remove_ascension_perk = ap_the_craze_crisis
 		add_ascension_perk = ap_max_craze_crisis
+		create_point_of_interest = {
+			id = point_craze_5.1
+			name = the_dawn_war
+			event_chain = the_erxiangleyuan_crisis_chain
+			location = root
+	    }
 	}
 	option = {
 		name = craze.45_op_1
@@ -2790,6 +2883,37 @@ country_event = {
 	}
 
 	immediate = {
+		create_country = {
+			name = "story_after_erxiangleyuan"
+			type = gray
+			flag = {
+				icon= {
+					category = "special"
+					file = "gray_goo.dds"
+				}
+				background= {
+					category = "backgrounds"
+					file = "sinus.dds"
+				}
+				colors={
+					"grey"
+					"dark_grey"
+					"null"
+					"null"
+				}
+			}
+		}
+		last_created_country = {
+			establish_communications_no_message = root
+			save_global_event_target_as = daheita_help_country
+			set_country_flag = daheita_ai_system
+		}
+		owner = {
+			set_variable = {
+				which = daheita_haogan
+				value = 0
+			}
+		}
 	}
 	option = {
 		name = craze.2001_op_1
@@ -2808,4 +2932,266 @@ country_event = {
 	immediate = {
 		win = yes
 	}
+}
+#后记
+country_event = {
+	id = craze.2003
+	title = "craze.2003_title"
+	desc = "craze.2003_desc"
+
+	diplomatic = yes
+	picture = GFX_evt_mysterious_signal
+	picture_event_data = {
+		portrait = jiyi
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	trigger = {
+		or = {
+			from = { 
+			    is_country_type = gray
+			    has_country_flag = daheita_ai_system
+		    }
+			has_country_flag = daheita_ai_system_1
+		}
+	}
+
+	immediate = {
+		remove_country_flag = daheita_ai_system_1
+	}
+
+	option = { 
+		name = craze.2003.1
+		#response_text = daheita.500.a.response
+	}
+	option = { 
+		name = craze.2003.a
+		#response_text = daheita.500.a.response
+		
+		root = {
+			country_event = {
+			id = craze.2004
+		}
+		}
+	}
+	option = { 
+		name = craze.2003.b
+		#response_text = daheita.500.a.response
+		
+		root = {
+			country_event = {
+			id = craze.2005
+		}
+		}
+	}
+	option = { 
+		name = craze.2003.c
+		#response_text = daheita.500.a.response
+		
+		root = {
+			country_event = {
+			id = craze.2006
+		}
+		}
+	}
+}
+#反【疯狂】联盟
+country_event = {
+	id = craze.2004
+	title = "craze.2004_title"
+	desc = "craze.2004_desc"
+
+	diplomatic = yes
+	picture = GFX_evt_mysterious_signal
+	picture_event_data = {
+		portrait = jiyi
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = daheita_ai_system_1
+	}
+
+	
+	option = { 
+		name = craze.2003.0
+		root = {
+			country_event = {
+			id = craze.2003
+		}
+		}
+		
+		
+	}
+	option = { 
+		name = craze.2004.a
+		is_dialog_only = yes
+		response_text = craze.2004.a.response
+		
+	}
+	option = { 
+		name = craze.2004.b
+		is_dialog_only = yes
+		response_text = craze.2004.b.response
+		
+	}
+	option = { 
+		name = craze.2004.c
+		is_dialog_only = yes
+		response_text = craze.2004.c.response
+		
+	}
+	option = { 
+		name = craze.2004.d
+		is_dialog_only = yes
+		response_text = craze.2004.d.response
+		
+	}
+	option = { 
+		name = craze.2004.e
+		is_dialog_only = yes
+		response_text = craze.2004.e.response
+		
+	}
+	option = { 
+		name = craze.2004.f 
+		is_dialog_only = yes
+		response_text = craze.2004.f.response
+		
+	}
+	option = { 
+		name = craze.2004.g
+		is_dialog_only = yes
+		response_text = craze.2004.g.response
+		
+	}
+	option = { 
+		name = craze.2004.h
+		is_dialog_only = yes
+		response_text = craze.2004.h.response
+		
+	}
+	option = { 
+		name = craze.2004.i
+		is_dialog_only = yes
+		response_text = craze.2004.i.response
+		
+	}
+	
+	
+}
+#黎明战争
+country_event = {
+	id = craze.2005
+	title = "craze.2005_title"
+	desc = "craze.2005_desc"
+
+	diplomatic = yes
+	picture = GFX_evt_mysterious_signal
+	picture_event_data = {
+		portrait = jiyi
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = daheita_ai_system_1
+	}
+	option = { 
+		name = craze.2003.0
+		root = {
+			country_event = {
+			id = craze.2003
+		}
+		}
+		
+		
+	}
+	option = { 
+		name = craze.2005.a
+		is_dialog_only = yes
+		response_text = craze.2005.a.response
+		
+	}
+	option = { 
+		name = craze.2005.b
+		is_dialog_only = yes
+		response_text = craze.2005.b.response
+		
+	}
+	option = { 
+		name = craze.2005.c
+		is_dialog_only = yes
+		response_text = craze.2005.c.response
+		
+	}
+	option = { 
+		name = craze.2005.d
+		is_dialog_only = yes
+		response_text = craze.2005.d.response
+		
+	}
+
+	
+}
+#银河
+country_event = {
+	id = craze.2006
+	title = "craze.2006_title"
+	desc = "craze.2006_desc"
+
+	diplomatic = yes
+	picture = GFX_evt_mysterious_signal
+	picture_event_data = {
+		portrait = jiyi
+		room = root
+	}
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = daheita_ai_system_1
+	}
+	option = { 
+		name = craze.2003.0
+		root = {
+			country_event = {
+			id = craze.2003
+		}
+		}
+		
+		
+	}
+	option = { 
+		name = craze.2006.a
+		is_dialog_only = yes
+		response_text = craze.2006.a.response
+		
+	}
+	option = { 
+		name = craze.2006.b
+		is_dialog_only = yes
+		response_text = craze.2006.b.response
+		
+	}
+	option = { 
+		name = craze.2006.c
+		is_dialog_only = yes
+		response_text = craze.2006.c.response
+		
+	}
+	option = { 
+		name = craze.2006.d
+		is_dialog_only = yes
+		response_text = craze.2006.d.response
+		
+	}
+	
+
+	
 }

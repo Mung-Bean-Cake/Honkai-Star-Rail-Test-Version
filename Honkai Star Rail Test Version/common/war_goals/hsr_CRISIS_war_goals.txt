@@ -2,6 +2,7 @@
 wg_the_war_for_future = {
     casus_belli = cb_the_war_for_future
 
+
 	total_war = yes
 	defeat_nomad_on_all_arkships_lost = yes
 
@@ -27,40 +28,38 @@ wg_the_war_for_future = {
 		weight = 100
 	}
 }
-wg_the_craze_crisis_for_us = {
-    casus_belli = cb_for_us
-    hide = no_cb
-    surrender_acceptance = -100
-    total_war = yes
-    threat_multiplier = 2.0
-    hide_if_no_cb = yes
-    cede_claims = yes
-    surrender_acceptance = -1000000
-    war_exhaustion = -1.0 
 
-    set_defender_wargoal = wg_declared_crisis
-    defeat_nomad_on_all_arkships_lost = yes
-  
-    possible = {
-        has_country_flag = achieve_menp_for_us
-    }
-   
-    on_accept = {
-       
-    }
-    on_status_quo = {
-       
-    }
-    ai_weight = {
-        weight = 0
-    }
+wg_the_craze_crisis_for_us = {
+	casus_belli = cb_for_us   
+	hide = no_cb
+	total_war = yes
+	destroy_starbases = yes
+	set_defender_wargoal = wg_end_threat_crisis
+	defeat_nomad_on_all_arkships_lost = yes
+
+	galactic_empire_joins_defender = {
+		from = { is_galactic_emperor = yes }
+		imperial_authority >= 100
+	}
+
+	forbidden_peace_offers = {
+		demand_surrender = ""
+		surrender = ""
+	}
+
+	surrender_acceptance = -1000
+
+	war_exhaustion = 0.5
+
+	potential = {
+		always = yes
+	}
+
+	possible = {
+		always = yes
+	}
+
+	ai_weight = {
+		weight = 100
+	}
 }
-declare_war = {
-			target = event_target:new_crisis
-			name = {
-				key = "NAME_Declared_Crisis_War"
-				variable_string = "\\[This.MainDefender.GetAdj\\]"
-			}
-			attacker_war_goal = "wg_declared_crisis"
-			effect = { save_event_target_as = crisis_war }
-		}
