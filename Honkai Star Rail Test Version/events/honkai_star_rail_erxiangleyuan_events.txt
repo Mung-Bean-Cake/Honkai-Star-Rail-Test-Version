@@ -85,9 +85,6 @@ planet_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		# ★ 2026-12-05：星球没有所属国（未殖民 / 刚被清空）时，切到 owner 会报
-		#   `Invalid context switch [owner] from ... [planet]`，先确认有主。
-		exists = owner
 		owner = {
 			has_origin = origin_erxiangleyuan
 		}
@@ -227,17 +224,14 @@ country_event = {
 	desc  ={trigger = {has_country_flag = situation_craze_situation_2_3_allow} text = xiaoqiaosi.1008_desc0}
 	#desc  ={trigger = {has_country_flag = check_xiaodian_1} text = xiaoqiaosi.1008_desc1}
 	is_triggered_only = yes
-	# 2026-12-05：本事件只有 immediate 转发、没有 option，必须 hide_window，
-	# 否则引擎报 "has no options" 并弹出空窗口（原版同类转发事件均如此写）。
-	hide_window = yes
 
 	immediate = {
 		if = {
 			limit = {owner = {has_country_flag = situation_craze_situation_2_3_allow not = {has_country_flag = situation_craze_situation_2_3_achieve}}}
-			country_event = {
-				id = xiaoqiaosi.1009
-				days = 1
-			}
+			#country_event = {
+				# id = xiaoqiaosi.1009
+				#days = 1
+			#}
 			set_country_flag = situation_craze_situation_2_3_achieve
 		}
 		else_if = {
@@ -287,15 +281,16 @@ country_event = {
 		}
 		set_country_flag = allow_show_time
 		hidden_effect = {
-			country_event = {
-				id = xiaoqiaosi.1000
-				days = 10
-			}
+			#country_event = {
+				# id = xiaoqiaosi.1000
+				#days = 10
+			#}
 		}
 	}
 }
 #————————————————————————————————————————————————————————————角色技能1——999
-#欢愉主
+#欢愉女
+#leader_huanyunv_t3
 country_event = {
 	id = xiaoqiaosi.1
 	is_triggered_only = yes
@@ -309,296 +304,243 @@ country_event = {
 	}
 
 	immediate = {
-		change_variable = {
-			which = xiaodian
-			value = 5
+		every_owned_leader = {
+			add_experience = 200
+		}
+	}
+}
+
+#不死途
+#leader_busitu_t1
+country_event = {
+    id = xiaoqiaosi.2
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        fromfromfrom = {
+			or = {
+				and = {
+					exists = leader
+                    leader = {has_leader_flag = busitu}
+				}
+				has_fleet_flag = busitu_fleet
+			}
+        }   
+    }
+    immediate = {
+        from = {		
+			change_variable = { which = num_leader_busitu_t1 value = 1 }
+        }
+    }
+}
+#leader_busitu_t2
+country_event = {
+    id = xiaoqiaosi.3
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        fromfrom = { 
+            exists = leader
+            leader = {
+                has_leader_flag = busitu
+            }
+        }
+    }
+
+    immediate = {
+        this = {
+            # 如果婪酣 >= 10
+            if = {
+                limit = { check_variable = { which = num_leader_busitu_t1 value >= 10 } }
+                change_variable = { which = num_leader_busitu_t1 value = -10 }
+                change_variable = { which = num_leader_busitu_t2 value = 10 }
+            }
+            # 如果婪酣 < 10，全部转化
+            else_if = {
+                limit = { check_variable = { which = num_leader_busitu_t1 value > 0 } }
+                # 把婪酣的值赋给临时变量
+                set_variable = { which = temp_convert value = num_leader_busitu_t1 }
+                # 加给回甘
+                change_variable = { which = num_leader_busitu_t2 value = temp_convert }
+                # 清空婪酣
+                set_variable = { which = num_leader_busitu_t1 value = 0 }
+                clear_variable = temp_convert
+            }
+			if = {
+			limit = {any_owned_leader = {has_leader_flag = busitu}}
+			if = {
+				limit = {check_variable = {which = num_leader_busitu_t2 value >= num_leader_busitu_t2_12}}
+				change_variable = {which = num_leader_busitu_t2_11 value = 1}
+				change_variable = {which = num_leader_busitu_t2_12 value = 20}
+			}
+			if = {
+				limit = {check_variable = {which = num_leader_busitu_t2 value < num_leader_busitu_t2_12}}
+				change_variable = {which = num_leader_busitu_t2_11 value = -1}
+				change_variable = {which = num_leader_busitu_t2_12 value = -20}
+			}
+			if = {
+				limit = {check_variable = {which = num_leader_busitu_t2 value >= num_leader_busitu_t2_22}}
+				change_variable = {which = num_leader_busitu_t2_21 value = 1}
+				change_variable = {which = num_leader_busitu_t2_22 value = 50}
+			}
+			if = {
+				limit = {check_variable = {which = num_leader_busitu_t2 value < num_leader_busitu_t2_22}}
+				change_variable = {which = num_leader_busitu_t2_21 value = -1}
+				change_variable = {which = num_leader_busitu_t2_22 value = -50}
+			}
+		}
+			
+        }
+    }
+}
+#leader_busitu_t3
+country_event = {
+    id = xiaoqiaosi.4
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        OR = {
+            fromfrom = {
+                exists = leader
+                leader = {
+                    has_leader_flag = busitu
+                }         
+            }
+            fromfromfrom = {
+                exists = leader
+                leader = {
+                    has_leader_flag = busitu
+                }
+            }
+        }
+		not = {has_country_flag = busitu_fleet}
+    }
+
+	immediate = {
+		set_country_flag = busitu_fleet
+		 if = {
+            limit = {
+                fromfrom = {
+                    exists = leader
+                    leader = {
+                        has_leader_flag = busitu
+                    }
+                }
+            }
+            fromfrom = {
+                if = {
+                    limit = {
+                        leader = {
+                            has_leader_flag = busitu
+                        }
+                    }
+					fleet_event = {
+						id = xiaoqiaosi.5
+					}
+                }
+            }
+        }
+        else_if = {
+            limit = {
+                fromfromfrom = {
+                    exists = leader
+                    leader = {
+                        has_leader_flag = busitu
+                    }
+                }
+            }
+            fromfromfrom = {
+                if = {
+                    limit = {
+                        leader = {
+                            has_leader_flag = busitu
+                        }
+                    }
+					fleet_event = {
+						id = xiaoqiaosi.5
+					}
+                }
+            }
+        }
+	}
+}
+fleet_event = {
+    id = xiaoqiaosi.5
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+       OR = {
+            this = {
+                exists = leader
+                leader = {
+                    has_leader_flag = busitu            
+                }
+            }
+            from = {
+                exists = leader
+                leader = {
+                    has_leader_flag = busitu 
+                }
+            }
+        }
+    }
+
+    immediate = {
+		if = {
+			limit = {
+				this = {
+                    exists = leader
+                    leader = {
+                        has_leader_flag = busitu            
+                    }
+                }
+			}
+			this.solar_system = {
+			    random_system_planet = { planet_event = {id = xiaoqiaosi.6}}
+		    }   
 		}
 		if = {
-			limit = {any_owned_leader = {has_leader_flag = flag_huanyu_leader_huanyunv_t6} }
-			change_variable = {
-			which = xiaodian
-			value = this.owner.num_leader_huanyunv_t6
+			limit = {
+				from = {
+                    exists = leader
+                    leader = {
+                        has_leader_flag = busitu            
+                    }
+                }
+			}
+			from.solar_system = {
+			    random_system_planet = { planet_event = {id = xiaoqiaosi.6}}
+		    }   
 		}
-		}		
-	}
+		
+    }
 }
-#不死途叠层——【婪酣】
-country_event = {
-	id = xiaoqiaosi.2
-	is_triggered_only = yes
-	hide_window = yes
-
-	trigger = {
-		is_ai = no
-		any_owned_leader = {
-			has_leader_flag = busitu
-		}
-	}
-
-	immediate = {
-		change_variable = {
-			which = num_leader_busitu_t1
-			value = 1
-		}		
-	}
-}
-
-
-#千冶刃——转换技
-country_event = {
-	id = xiaoqiaosi.3
-	is_triggered_only = yes
-	hide_window = yes
-
-	trigger = {
-		any_owned_leader = {
-			leader_class = commander
-			has_trait = leader_qianyeren_t1	
-			exists = planet
-		}
-	}
-
-	immediate = {
-		owner = {
-			change_variable = {
-			which = num_leader_qianyeren_t1
-			value = 1
-		}	
-
-		}
-			
-	}
-}
-
-country_event = {
-	id = xiaoqiaosi.4
-	is_triggered_only = yes
-	hide_window = yes
-
-	trigger = {
-		any_owned_leader = {
-			has_leader_flag = qianyeren
-		}
-		check_variable = {
-			which = num_leader_qianyeren_t1
-			value >= 15
-		}
-		check_variable = {
-			which = num_leader_qianyeren_t2
-			value < 1
-		}
-	}
-
-	immediate = {
-		change_variable = {
-			which = num_leader_qianyeren_t2
-			value = 1
-		}
-		change_variable = {
-			which = num_leader_qianyeren_t1
-			value = -15
-		}
-		country_event = {
-			id = xiaoqiaosi.5
-			days = 360
-		}		
-	}
-}
-
-country_event = {
-	id = xiaoqiaosi.5
-	is_triggered_only = yes
-	hide_window = yes
-
-	trigger = {
-		any_owned_leader = {
-			has_leader_flag = qianyeren
-		}
-		check_variable = {
-			which = num_leader_qianyeren_t2
-			value = 1
-		}
-	}
-
-	immediate = {
-		change_variable = {
-			which = num_leader_qianyeren_t2
-			value = -1
-		}
-			
-	}
-}
-#爻光——霓裳铁羽，六爻皆吉
-country_event = {
+planet_event = {
 	id = xiaoqiaosi.6
-	is_triggered_only = yes
-	hide_window = yes
-
-	trigger = {
-		any_owned_leader = {
-			has_leader_flag = yaoguang
-		}
-		
-	}
-
-	immediate = {
-		change_variable = {
-			which = show_times
-			value = -1
-		}
-			
-	}
-}
-#不会写哈哈
-leader_event = {
-	id = xiaoqiaosi.7
 	hide_window = yes
 	is_triggered_only = yes
-
-	trigger = {
-		exists = planet
-		has_leader_flag = flag_leader_huohua_t6_add
-	}
-	#buhuixie
-}
-
-#狼尊——转换技
-country_event = {
-	id = xiaoqiaosi.8
-	hide_window = yes
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	trigger = {
-		check_variable = {
-			which = num_leader_langzun_t2
-			value >=999
-		}
-		check_variable = {
-			which = num_leader_langzun_t999
-			value < 1
-		}
-	}
-
-	immediate = {
-		change_variable = {
-			which = num_leader_langzun_t999
-			value = 1
-		}
-	}
-	
-}
-
-#姬子·启行——专属技
-country_event = {
-	id = xiaoqiaosi.9
-	hide_window = yes
-	is_triggered_only = yes
-
-	trigger = {
-		any_owned_leader = {
-			has_trait = leader_jiziqixing_t1
-		}
-	}
-
-	immediate = {
-		if = {
-			limit = {check_variable = {which = num_leader_jiziqixing_t1 value < 1}}
-			random_owned_fleet = {
-				limit = {
-					is_ship_size = Pathfinder_ship
-				}
-				fleet_event = {id = xiaoqiaosi.10}
-			}
-		}
-		else_if = {
-			limit = {check_variable = {which = num_leader_jiziqixing_t1 value = 1}}
-			random_owned_fleet = {
-				limit = {
-					is_ship_size = Pathfinder_ship
-				}
-				fleet_event = {id = xiaoqiaosi.11}
-			}
-
-		}
-	}
-}
-
-fleet_event = {
-	id = xiaoqiaosi.10
-	hide_window = yes
-	is_triggered_only = yes
-
-	trigger = {
-		is_ship_size = Pathfinder_ship
-		exists = leader
-		leader = {
-			has_trait = leader_jiziqixing_t1
-		}
-	}
-
-	immediate = {
-		owner= {
-			change_variable = {
-			which = num_leader_jiziqixing_t1
-			value = 1
-		}
-	}
-	
-}
-}
-
-fleet_event = {
-	id = xiaoqiaosi.11
-	hide_window = yes
-	is_triggered_only = yes
-
-	trigger = {
-		is_ship_size = Pathfinder_ship
-		or = {
-			not = {exists = leader}
-			and = {
-				exists = leader
-				leader = {
-					not = {has_trait = leader_jiziqixing_t1}
-				}
-			}
-		}
-		
-	}
-
-	immediate = {
-		owner= {
-			change_variable = {
-			which = num_leader_jiziqixing_t1
-			value = -1
-		}
-	}
-}
-}
-country_event = {
-	id = xiaoqiaosi.12
-	hide_window = yes
-	fire_only_once = yes
-	is_triggered_only = yes
-
-	trigger = {
-		any_owned_leader = {
-			has_trait = leader_jiziqixing_t1
-		}
-	}
 
 	immediate = {
 		create_fleet = {
-				name = "Pathfinder_ship"
-				effect = {
-					set_owner = root
+			name = "busitu_fleet"
+			effect = {
+				
+				set_owner = event_target:hsr_erxiangleyuan
+				set_fleet_flag = busitu_fleet
+				add_modifier = {
+					modifier= busitu_fleet_modifier
+				}
+				while = {
+					count = event_target:hsr_erxiangleyuan.num_leader_busitu_t2_11
 					create_ship = {
-						name =  "Pathfinder_ship"
-					    design = "Pathfinder_ship_design" 
+					    design = "craze_xianzhou_battleship_design" 
 					}
 					set_location = {
-						target = ROOT.capital_scope
+						target = root
 		 			    distance = 50
 					    angle = random
 		 			    direction = in_system
@@ -606,75 +548,338 @@ country_event = {
 					}
 				}
 			}
+		}
+		create_fleet = {
+			name = "busitu_fleet"
+			effect = {
+				
+				set_owner = event_target:hsr_erxiangleyuan
+				set_fleet_flag = busitu_fleet
+				add_modifier = {
+					modifier= busitu_fleet_modifier
+				}
+				while = {
+					count = event_target:hsr_erxiangleyuan.num_leader_busitu_t2_21
+					create_ship = {
+					    design = "craze_xianzhou_mothership_design" 
+					}
+					set_location = {
+						target = root
+		 			    distance = 50
+					    angle = random
+		 			    direction = in_system
+
+					}
+				}
+			}
+		}
+	}
+}
+country_event = {
+    id = xiaoqiaosi.7
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        OR = {
+            fromfrom = {
+                exists = leader
+                leader = {
+                    has_leader_flag = busitu
+                }         
+            }
+            fromfromfrom = {
+                exists = leader
+                leader = {
+                    has_leader_flag = busitu
+                }
+            }
+        }
+    }
+
+	immediate = {
+		remove_country_flag = busitu_fleet
+		every_owned_fleet = {
+			limit = {has_fleet_flag = busitu_fleet}
+			destroy_fleet = this
+		}
+		
 	}
 }
 
-#水鸟
-country_event = {
-	id = xiaoqiaosi.13
-	hide_window = yes
+
+#绯英
+#leader_feiying_t3
+ship_event = {
+	id = xiaoqiaosi.8
 	is_triggered_only = yes
+	hide_window = yes
 
 	trigger = {
+		owner= {
+			is_ai = no
+		    any_owned_leader = {
+			    has_leader_flag = feiying
+		    }
+		}
+		
+	}
+
+	immediate = {
+		random_list = {
+			95 = {}
+			5 = {owner = {country_event = {id = xiaoqiaosi.2003}}}
+		}
+	}
+}
+#sp刃
+#leader_qianyeren_t1
+country_event = {
+	id = xiaoqiaosi.9
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+	    is_ai = no
 		any_owned_leader = {
-			has_trait = leader_zhigengniaoqingge_t1
+			has_leader_flag = qianyeren
 		}
 	}
 
 	immediate = {
-		set_variable = {
-			which = num_leader_zhigengniaoqingge_t1_1
-			value = Fever_energy
-		}
-		export_resource_stockpile_to_variable = {
-			resource = Fever_energy
-			variable = Fever_energy
-		}
 		if = {
-			limit = {check_variable = {which = Fever_energy value >= 12} owner = {not = {has_country_flag = leader_zhigengniaoqingge_t1_allow}}}
+			limit = {
+				check_variable  = {which = num_leader_qianyeren_t1_1 value < 1}
+				any_owned_planet = {
+					exists = leader
+					leader = {has_leader_flag = qianyeren}
+				}
+		    }
 			change_variable = {
-				which = num_leader_zhigengniaoqingge_t1
+				which = num_leader_qianyeren_t1
 				value = 1
 			}
-			set_country_flag = leader_zhigengniaoqingge_t1_allow
 		}
 		if = {
-			limit = {check_variable = {which = Fever_energy value >= 12} owner =  {has_country_flag = leader_zhigengniaoqingge_t1_allow}}
-			change_variable = {
-				which = Fever_energy
-				value = -6
+			limit = {
+				check_variable  = {which = num_leader_qianyeren_t1_1 value = 1}
+		    }
+			if = {
+				limit = {any_owned_fleet = {exists = leader leader = {has_leader_flag = qianyeren}}}
+				change_variable = {
+				    which = num_leader_qianyeren_t1
+				    value = -1
+			    }
 			}
-			change_variable = {
-				which = num_leader_zhigengniaoqingge_t2
-				value = 6
+			if = {
+				limit = {check_variable  = {which = num_leader_qianyeren_t1 value <= 0}}
+				set_variable = {
+				    which = num_leader_qianyeren_t1_1
+				    value = 0
+			    }
 			}
 		}
 		if = {
-			limit = {check_variable = {which = Fever_energy value < 12} }
+			limit = {
+				check_variable  = {which = num_leader_qianyeren_t1_1 value = 1}
+				
+		    }
+			if = {
+				limit = {
+					any_owned_planet = {exists = leader leader = {has_leader_flag = qianyeren}}
+					check_variable  = {which = num_leader_qianyeren_t1 value >= 0}
+				}
+				set_variable = {
+				    which = num_leader_qianyeren_t1_1
+				    value = 0
+			    }
+			}
+			if = {
+				limit = {
+					not = {any_owned_planet = {exists = leader leader = {has_leader_flag = qianyeren}}}
+					check_variable  = {which = num_leader_qianyeren_t1 value >= 0}
+				}
+				set_variable = {
+				    which = num_leader_qianyeren_t1_1
+				    value = 1
+			    }
+			}
+		}
+		
+	}
+}
+country_event = {
+	id = xiaoqiaosi.10
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+	    is_ai = no
+		any_owned_leader = {
+			has_leader_flag = qianyeren
+		}
+		check_variable  = {which = num_leader_qianyeren_t1 value >= 15}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_owned_fleet = {
+					exists = leader
+					leader = {has_leader_flag = qianyeren}
+				}
+		    }
 			set_variable = {
-				which = num_leader_zhigengniaoqingge_t1
-				value = 0
-			}
-			remove_country_flag = leader_zhigengniaoqingge_t1_allow
-		}
-		if = {
-			limit = {check_variable = {which = Fever_energy value < 0} }
-			set_variable = {
-				which = Fever_energy
-				value = 0
+				which = num_leader_qianyeren_t1_1
+				value = 1
 			}
 		}
 	}
 }
 
+#姬子·启行——专属技
 country_event = {
-	id = xiaoqiaosi.14
+	id = xiaoqiaosi.11
 	hide_window = yes
 	is_triggered_only = yes
 
 	trigger = {
+		is_ai = no
 		any_owned_leader = {
-			has_trait = leader_zhigengniaoqingge_t1
+			has_leader_flag = jiziqixing
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {not = {has_country_flag = set_Pathfinder}}
+			set_country_flag = set_Pathfinder
+			create_fleet = {
+				name = "Pathfinder_ship"
+				effect = {
+					set_owner = root
+					create_ship = {
+						name = "Pathfinder_ship"
+					    design = "Pathfinder_ship_design"
+					}
+					set_location = {
+						target = ROOT.capital_scope
+						#target = event_target:Wengfaluosi_2_syste
+		 			    distance = 50
+					    angle = random
+		 			    direction = in_system
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {which = num_leader_jiziqixing_t1 value < 1}
+				any_owned_fleet = {
+					is_ship_size = Pathfinder_ship
+					exists = leader
+					leader = {has_leader_flag = jiziqixing}   
+			    }
+		    }
+			set_variable = {
+				which = num_leader_jiziqixing_t1
+				value = 1
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {which = num_leader_jiziqixing_t1 value = 1}
+				any_owned_fleet = {
+					is_ship_size = Pathfinder_ship
+					nor = {
+						exists = leader
+					    leader = {has_leader_flag = jiziqixing}
+					}
+			    }
+		    }
+			
+			set_variable = {
+				which = num_leader_jiziqixing_t1
+				value = 0
+			}
+		}
+	}
+}
+country_event = {
+	id = xiaoqiaosi.14
+	hide_window = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = haimeixiewan
+	}
+
+	immediate = {
+	}
+}
+#水鸟
+#leader_zhigengniaoqingge_t2
+country_event = {
+	id = xiaoqiaosi.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		any_owned_leader = {
+			has_leader_flag = zhigengniaoqingge
+		}
+	}
+
+	immediate = {
+		export_resource_stockpile_to_variable = {
+			resource = Fever_energy
+			variable = Fever_energy
+		}
+		set_variable = {
+			which = num_leader_zhigengniaoqingge_t1_1
+			value = Fever_energy
+		}
+		if = {
+			limit = {check_variable = {which = Fever_energy value >= 12}}
+			set_variable = {
+				which = num_leader_zhigengniaoqingge_t1
+				value = 1
+			}
+		}
+		if = {
+			limit = {check_variable = {which = Fever_energy value < 12}}
+			set_variable = {
+				which = num_leader_zhigengniaoqingge_t1
+				value = 0
+			}
+		}
+
+		if = {
+			limit = {check_variable = {which = num_leader_zhigengniaoqingge_t1 value = 1}}
+			change_variable = {
+				which = num_leader_zhigengniaoqingge_t1_1
+				value = -12
+			}
+			set_variable = {
+				which = num_leader_zhigengniaoqingge_t1_2
+				value = num_leader_zhigengniaoqingge_t1_1
+			}
+		}
+
+	}	
+}
+#leader_zhigengniaoqingge_t2
+country_event = {
+	id = xiaoqiaosi.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		any_owned_leader = {
+			has_leader_flag = zhigengniaoqingge
 		}
 		check_variable = {
 			which = Fever_energy
@@ -684,26 +889,26 @@ country_event = {
 
 	immediate = {
 		
-		change_variable = {
-			which = num_leader_zhigengniaoqingge_t1_1
-			value = -6
+		add_resource = {
+			Fever_energy = -6
 		}
 		set_variable = {
-			which = num_leader_zhigengniaoqingge_t1_2
-			value = num_leader_zhigengniaoqingge_t1_1
-		}
-	}
+			which = num_leader_zhigengniaoqingge_t2
+			value = 6
+	    }
+   }
 }
-
 #水砂金
+#leader_shuishajin_t2
 country_event = {
-	id = xiaoqiaosi.15
+	id = xiaoqiaosi.17
 	hide_window = yes
 	is_triggered_only = yes
 
 	trigger = {
+		is_ai = no
 		any_owned_leader = {
-			has_trait = leader_shuishajin_t1
+			has_leader_flag = shuishajin
 		}
 	}
 	immediate = {
@@ -713,137 +918,11 @@ country_event = {
 		}
 	}
 }
-country_event = {
-	id = xiaoqiaosi.16
-	hide_window = yes
-	is_triggered_only = yes
-
-	immediate = {
-		if = {
-			limit = {check_variable = {which = num_leader_shuishajin_t0 value = 20} check_variable = {which = num_leader_shuishajin_t00 value = 0}}
-			change_variable = {
-				which = num_leader_shuishajin_t0
-				value = -20
-			}
-			set_variable = {
-				which = num_leader_shuishajin_t00
-				value = 1
-			}
-			while = {
-				count = 6
-				random_list = {
-					10 = {change_variable = {which = num_leader_shuishajin_t1 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t2 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t3 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t4 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t5 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t6 value = 1}}
-				}
-			}
-		}
-		if = {
-			limit = {owner = {has_country_flag = normal_shajin}}
-			remove_country_flag = normal_shajin
-			while = {
-				count = 6
-				random_list = {
-					10 = {change_variable = {which = num_leader_shuishajin_t1 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t2 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t3 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t4 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t5 value = 1}}
-					10 = {change_variable = {which = num_leader_shuishajin_t6 value = 1}}
-				}
-			}
-			country_event = {
-			id = xiaoqiaosi.3000
-		}
-		}
-	}
-}
 #真珠
 #如果美术底本为欢愉主
-    
-country_event = {
-	id = xiaoqiaosi.17
-	hide_window = yes
-	is_triggered_only = yes
+  
 
-	trigger = {
-		 
-	}
-
-	immediate = {
-		
-	if = {
-        limit = { has_country_flag = xiaoqiaosi.2006_op_0}
-		remove_country_flag = is_huanyu_time
-        set_country_flag = is_show_time_huanyunv
-    }
-    if= {
-         limit = { has_country_flag = xiaoqiaosi.2006_op_1}
-		 remove_country_flag = is_huanyu_time
-        country_event = { id = xiaoqiaosi.2001 days = 5}
-    }
-    if= {
-         limit = { has_country_flag = xiaoqiaosi.2006_op_2}
-		 remove_country_flag = is_huanyu_time
-        country_event = { id = xiaoqiaosi.2002 days = 5}
-    }
-    if= {
-         limit = { has_country_flag = xiaoqiaosi.2006_op_3}
-		 remove_country_flag = is_huanyu_time
-        country_event = { id = xiaoqiaosi.2003 days = 5}
-    }
-    if= {
-         limit = { has_country_flag = xiaoqiaosi.2006_op_4}
-		 remove_country_flag = is_huanyu_time
-        country_event = { id = xiaoqiaosi.2004 days = 5}
-    }
-    if= {
-        limit = { has_country_flag = xiaoqiaosi.2006_op_5}
-		remove_country_flag = is_huanyu_time
-        country_event = { id = xiaoqiaosi.2005 days = 5}
-    }
-	}
-}
-#————————————————————————————————————————————————————————————阿哈年度奖10000
-country_event = {
-	id = xiaoqiaosi.10000
-	hide_window = yes
-	is_triggered_only = yes
-
-	trigger = {
-		has_country_flag = allow_show_time
-	}
-
-	immediate = {
-		
-
-		#check_xiaodian_1
-		if = {
-			limit = {has_country_flag = check_xiaodian_1}
-			random_list = {
-				10 = {country_event = {id = xiaoqiaosi.2000 days = 10}}
-				10 = {country_event = {id = xiaoqiaosi.2001 days = 10}}
-				10 = {country_event = {id = xiaoqiaosi.2002 days = 10}}
-				10 = {country_event = {id = xiaoqiaosi.2003 days = 10}}
-				10 = {country_event = {id = xiaoqiaosi.2004 days = 10}}
-
-			}
-			set_country_flag = check_xiaodian_1
-			add_resource = {
-				xiaodian = -99999999
-			}
-			set_variable = {
-				which = check_xiaodian
-				value = 0
-			}
-			
-		}
-	}
-}
-#————————————————————————————————————————————————————————————啊哈时刻1000  欢愉技2000-2999
+#————————————————————————————————————————————————————————————
 #啊哈时刻
 country_event = {
 	id = xiaoqiaosi.1000
@@ -859,38 +938,71 @@ country_event = {
 	}
 
 	immediate = {
-		#————————————————————————-————————————————————
-		if = {
-			limit = {check_variable = {which = check_xiaodian value <200}}
-			set_country_flag = check_xiaodian_0
-	    }
-		if = {
-			limit = {check_variable = {which = check_xiaodian value >=200}}
-			set_country_flag = check_xiaodian_1
-	    }
-		country_event = {
-			id = xiaoqiaosi.10000
-			days = 10
+		set_variable = {
+			which = show_times
+			value = 0
 		}
 
+		#————————————————————————-————————————————————
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 100} }
+			add_resource = {
+				xiaodian = -99999999999
+			}
+			set_country_flag = is_show_time_huohua_1
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value < 100} }
+			add_resource = {
+				xiaodian = -99999999999
+			}
+        }
 
 
 		remove_country_flag = check_xiaodian_1
 		#年终奖
 		#————————————————————————————————————————————————————————————
 		#出演
+		#爻光 leader_yaoguang_t2
 		if = {
-			limit = {check_variable = {which = show_times value = 1}}
+			limit  = {any_owned_leader = {has_leader_flag = yaoguang}}
 			change_variable = {which = show_times value = -1}
 		}
-		if = {
-			limit = {any_owned_leader = {has_leader_flag = yaoguang} }
-			country_event = {id = xiaoqiaosi.6}
+		#真珠
+		if ={
+			limit = {any_owned_leader = {has_leader_flag = zhenzhu}}
+			if = {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_0}
+                set_country_flag = is_show_time_huanyunv
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_1}
+                country_event = { id = xiaoqiaosi.2001 days = 5}
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_2}
+                country_event = { id = xiaoqiaosi.2002 days = 5}
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_3}
+                country_event = { id = xiaoqiaosi.2003 days = 5}
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_4}
+                country_event = { id = xiaoqiaosi.2004 days = 5}
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_5}
+                country_event = { id = xiaoqiaosi.2005 days = 5}
+            }
+			#inline_script = {script = trait/leader_zhenzhu_t2_effect}
 		}
+		
 		
 
 
-		remove_country_flag = is_huanyu_time
+		
+		#remove_country_flag = is_show_time_huanyunv
 		remove_country_flag = is_show_time_yaoguang
 		remove_country_flag = is_show_time_huohua
 		remove_country_flag = is_show_time_feiying
@@ -902,285 +1014,252 @@ country_event = {
 	#欢愉主
 	option = {
 		trigger = {any_owned_leader = {has_leader_flag = huanyunv}}
+		change_variable = {which = show_times value  = 1}
+
 		allow = {
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.xiemu #本地化
-				check_variable = {
-					which = show_times
-					value < 1
-				}
+				check_variable = {which = show_times value < 1} #出演次数 
 			}
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.not #本地化
-				not = {owner = {has_country_flag = is_show_time_huanyunv}}
+				not = {owner = {has_country_flag = is_show_time_huanyunv}} #已出演
 			}
 		}
-		change_variable = {
-			which = show_times
-			value  = 1
-		}
+		
 		name = rep.1000_0
 		is_dialog_only = yes
 		response_text = xiaoqiaosi.1000_huanyunv_op
 		set_country_flag = is_show_time_huanyunv
+		country_event = {id = xiaoqiaosi.2000}
+		
+		remove_country_flag = xiaoqiaosi.2000_yaoguang
+		remove_country_flag = xiaoqiaosi.2000_huohua
+		remove_country_flag = xiaoqiaosi.2000_feiying
+		remove_country_flag = xiaoqiaosi.2000_langzun
+		remove_country_flag = xiaoqiaosi.2000_shuishajin
+		#remove_country_flag = xiaoqiaosi.2000_zhenzhu
+				
 	}
 	#爻光
 	option = {
 		trigger = {any_owned_leader = {has_leader_flag = yaoguang}}
+		change_variable = {which = show_times value  = 1}
+		set_country_flag = is_show_time
+
 		allow = {
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.xiemu #本地化
-				check_variable = {
-					which = show_times
-					value < 1
-				}
+				check_variable = {which = show_times value < 1} #出演次数 
 			}
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.not #本地化
-				not = {owner = {has_country_flag = is_show_time_yaoguang}}
+				not = {owner = {has_country_flag = is_show_time_yaoguang}} #已出演
 			}
 		}
-		set_country_flag = is_huanyu_time
-		change_variable = {
-			which = show_times
-			value  = 1
-		}
+		
 		name = rep.1000_1
 		is_dialog_only = yes
-		response_text = xiaoqiaosi.1000_yaoyang_op
-		country_event = {
-			id = xiaoqiaosi.2001
-		}
+		response_text = xiaoqiaosi.1000_yaoguang_op
+		country_event = {id = xiaoqiaosi.2001}		
 	}
 	#火花
 	option = {
 		trigger = {any_owned_leader = {has_leader_flag = huohua}}
+		change_variable = {which = show_times value  = 1}
+		set_country_flag = is_show_time
+
 		allow = {
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.xiemu #本地化
-				check_variable = {
-					which = show_times
-					value < 1
-				}
+				check_variable = {which = show_times value < 1} #出演次数 
 			}
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.not #本地化
-				not = {owner = {has_country_flag = is_show_time_huohua}}
+				not = {owner = {has_country_flag = is_show_time_huohua}} #已出演
 			}
 		}
-		set_country_flag = is_huanyu_time
-		change_variable = {
-			which = show_times
-			value  = 1
-		}
+		
 		name = rep.1000_2
 		is_dialog_only = yes
 		response_text = xiaoqiaosi.1000_huohua_op
-		country_event = {
-			id = xiaoqiaosi.2002
-		}
+		country_event = {id = xiaoqiaosi.2002}		
 	}
 	#绯英
 	option = {
 		trigger = {any_owned_leader = {has_leader_flag = feiying}}
+		change_variable = {which = show_times value  = 1}
+		set_country_flag = is_show_time
+
 		allow = {
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.xiemu #本地化
-				check_variable = {
-					which = show_times
-					value < 1
-				}
+				check_variable = {which = show_times value < 1} #出演次数 
 			}
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.not #本地化
-				not = {owner = {has_country_flag = is_show_time_feiying}}
+				not = {owner = {has_country_flag = is_show_time_feiying}} #已出演
 			}
 		}
-		set_country_flag = is_huanyu_time
-		change_variable = {
-			which = show_times
-			value  = 1
-		}
+		
 		name = rep.1000_3
 		is_dialog_only = yes
 		response_text = xiaoqiaosi.1000_feiying_op
-		country_event = {
-			id = xiaoqiaosi.2003
-		}
+		country_event = {id = xiaoqiaosi.2003}		
 	}
 	#狼尊
 	option = {
 		trigger = {any_owned_leader = {has_leader_flag = langzun}}
+		change_variable = {which = show_times value  = 1}
+		set_country_flag = is_show_time
+
 		allow = {
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.xiemu #本地化
-				check_variable = {
-					which = show_times
-					value < 1
-				}
+				check_variable = {which = show_times value < 1} #出演次数 
 			}
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.not #本地化
-				not = {owner = {has_country_flag = is_show_time_langzun}}
+				not = {owner = {has_country_flag = is_show_time_langzun}} #已出演
 			}
 		}
-		set_country_flag = is_huanyu_time
-		change_variable = {
-			which = show_times
-			value  = 1
-		}
+		
 		name = rep.1000_4
 		is_dialog_only = yes
 		response_text = xiaoqiaosi.1000_langzun_op
-		country_event = {
-			id = xiaoqiaosi.2004
-		}
+		country_event = {id = xiaoqiaosi.2004}		
 	}
-	#水砂金——普通
+	#水砂金
 	option = {
-		trigger = {any_owned_leader = {has_leader_flag = shuishajin} check_variable = {which = num_leader_shuishajin_t00 value = 0}}
+		trigger = {any_owned_leader = {has_leader_flag = shuishajin} check_variable = {which = num_leader_shuishajin_t0 value < 20}}
+		change_variable = {which = show_times value  = 1}
+		set_country_flag = is_show_time
+
 		allow = {
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.xiemu #本地化
-				check_variable = {
-					which = show_times
-					value < 1
-				}
+				check_variable = {which = show_times value < 1} #出演次数 
 			}
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.not #本地化
-				not = {owner = {has_country_flag = is_show_time_shuishajin}}
+				not = {owner = {has_country_flag = is_show_time_shuishajin}} #已出演
 			}
 		}
-		set_country_flag = is_huanyu_time
-		set_country_flag = normal_shajin
-		change_variable = {
-			which = show_times
-			value  = 1
-		}
+		
 		name = rep.1000_5
 		is_dialog_only = yes
 		response_text = xiaoqiaosi.1000_shuishajin_op
-		country_event = {
-			id = xiaoqiaosi.16
-		}
+		country_event = {id = xiaoqiaosi.2005}		
 	}
-	#水砂金——all in
 	option = {
-		trigger = {any_owned_leader = {has_leader_flag = shuishajin} check_variable = {which = num_leader_shuishajin_t00 value = 1}}
+		trigger = {any_owned_leader = {has_leader_flag = shuishajin} check_variable = {which = num_leader_shuishajin_t0 value >= 20}}
+		change_variable = {which = show_times value  = 1}
+		set_country_flag = is_show_time
+
 		allow = {
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.xiemu #本地化
-				check_variable = {
-					which = show_times
-					value < 1
-				}
+				check_variable = {which = show_times value < 1} #出演次数 
 			}
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.not #本地化
-				not = {owner = {has_country_flag = is_show_time_shuishajin}}
+				not = {owner = {has_country_flag = is_show_time_shuishajin}} #已出演
 			}
 		}
-		set_country_flag = is_huanyu_time
-		set_country_flag = normal_shajin
-		change_variable = {
-			which = show_times
-			value  = 1
-		}
+		
 		name = rep.1000_5_1
 		is_dialog_only = yes
 		response_text = xiaoqiaosi.1000_shuishajin_op
-		country_event = {
-			id = xiaoqiaosi.2005
-		}
+		country_event = {id = xiaoqiaosi.2005}		
 	}
 	#真珠
 	option = {
 		trigger = {any_owned_leader = {has_leader_flag = zhenzhu}}
+		change_variable = {which = show_times value  = 1}
+		set_country_flag = is_show_time
+
 		allow = {
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.xiemu #本地化
-				check_variable = {
-					which = show_times
-					value < 1
-				}
+				check_variable = {which = show_times value < 1} #出演次数 
 			}
 			custom_tooltip = {
 				fail_text = xiaoqiaosi.op.not #本地化
-				not = {owner = {has_country_flag = is_show_time_zhenzhu}}
+				not = {owner = {has_country_flag = is_show_time_zhenzhu}} #已出演
 			}
 		}
-		set_country_flag = is_huanyu_time
-		change_variable = {
-			which = show_times
-			value  = 1
-		}
+		
 		name = rep.1000_6
 		is_dialog_only = yes
 		response_text = xiaoqiaosi.1000_zhenzhu_op
-		country_event = {
-			id = xiaoqiaosi.2006
-		}
+		country_event = {id = xiaoqiaosi.2006}		
 	}
+	
 }
-
+#————————————————————————————————————————————————————————————
 #主动效果
 #欢愉主
 country_event = {
 	id = xiaoqiaosi.2000
 	title = xiaoqiaosi.2000_title
-	desc = xiaoqiaosi.2000_desc
+	desc  ={trigger = {has_country_flag = is_show_time_huanyunv} text = xiaoqiaosi.2000_desc0}
+	desc  ={trigger = {has_country_flag = xiaoqiaosi.2000_yaoguang} text = xiaoqiaosi.2000_desc1}
+	desc  ={trigger = {has_country_flag = xiaoqiaosi.2000_huohua} text = xiaoqiaosi.2000_desc2}
+	desc  ={trigger = {has_country_flag = xiaoqiaosi.2000_feiying} text = xiaoqiaosi.2000_desc3}
+	desc  ={trigger = {has_country_flag = xiaoqiaosi.2000_langzun} text = xiaoqiaosi.2000_desc4}
+	desc  ={trigger = {has_country_flag = xiaoqiaosi.2000_shuishajin} text = xiaoqiaosi.2000_desc5}
 	picture = GFX_xiaoqiaosi_2000
 	is_triggered_only = yes
-	# 2026-12-05：本事件只有 immediate 转发、没有 option，必须 hide_window，
-	# 否则引擎报 "has no options" 并弹出空窗口（原版同类转发事件均如此写）。
-	hide_window = yes
 
 
 	immediate = {
+		
 		if = {
-			limit = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_yaoguang }
-			country_event = {
-				id = xiaoqiaosi.2001
-				days = 5
-			}
-			remove_country_flag = is_show_time_huanyunv
+			limit = {
+				has_country_flag = is_show_time_huanyunv
+				nor = {
+					has_country_flag = is_show_time_yaoguang
+					has_country_flag = is_show_time_huohua
+					has_country_flag = is_show_time_feiying
+					has_country_flag = is_show_time_langzun
+					has_country_flag = is_show_time_shuishajin
+				}
+		    }
+			country_event = {id = xiaoqiaosi.3000}	
 		}
 		if = {
-			limit = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_huohua }
-			country_event = {
-				id = xiaoqiaosi.2002
-				days = 5
-			}
+			limit = {owner = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_yaoguang}}
 			remove_country_flag = is_show_time_huanyunv
+			set_country_flag = xiaoqiaosi.2000_yaoguang
+			country_event = {id = xiaoqiaosi.2001}
 		}
 		if = {
-			limit = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_feiying }
-			country_event = {
-				id = xiaoqiaosi.2003
-				days = 5
-			}
+			limit = {owner = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_huohua}}
 			remove_country_flag = is_show_time_huanyunv
+			set_country_flag = xiaoqiaosi.2000_huohua
+			country_event = {id = xiaoqiaosi.2002}
 		}
 		if = {
-			limit = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_langzun }
-			country_event = {
-				id = xiaoqiaosi.2004
-				days = 5
-			}
+			limit = {owner = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_feiying}}
 			remove_country_flag = is_show_time_huanyunv
+			set_country_flag = xiaoqiaosi.2000_feiying
+			country_event = {id = xiaoqiaosi.2003}
 		}
 		if = {
-			limit = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_shuishajin }
-			country_event = {
-				id = xiaoqiaosi.2005
-				days = 5
-			}
+			limit = {owner = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_langzun}}
 			remove_country_flag = is_show_time_huanyunv
+			set_country_flag = xiaoqiaosi.2000_langzun
+			country_event = {id = xiaoqiaosi.2004}
 		}
-		#不会让你选真珠的哈哈
+		if = {
+			limit = {owner = {has_country_flag = is_show_time_huanyunv has_country_flag = is_show_time_shuishajin}}
+			remove_country_flag = is_show_time_huanyunv
+			set_country_flag = xiaoqiaosi.2000_shuishajin
+			country_event = {id = xiaoqiaosi.2005}
+		}
 	}
 }
+
 #爻光
 country_event = {
 	id = xiaoqiaosi.2001
@@ -1188,45 +1267,28 @@ country_event = {
 	desc = xiaoqiaosi.2001_desc
 	picture = GFX_xiaoqiaosi_2001
 	is_triggered_only = yes
-	# 2026-12-05：本事件只有 immediate 转发、没有 option，必须 hide_window，
-	# 否则引擎报 "has no options" 并弹出空窗口（原版同类转发事件均如此写）。
-	hide_window = yes
 
 	immediate = {
-		
 		set_country_flag = is_show_time_yaoguang
-		locked_random_list = {
+
+		random_list = {
 			10 = {
-				add_random_research_option = {
-					add_progress = 1.0
-					area = engineering
-					ignore_prereqs = no
-					
-				}
+				add_random_research_option = {add_progress = 1.0 area = engineering ignore_prereqs = no}
 			}
 			10 = {
-				add_random_research_option = {
-					add_progress = 1.0
-					area = physics
-					ignore_prereqs = no
-					
-				}
+				add_random_research_option = {add_progress = 1.0 area = physics ignore_prereqs = no}
 			}
 			10 = {
-				add_random_research_option = {
-					add_progress = 1.0
-					area = society
-					ignore_prereqs = no
-					
-				}
+				add_random_research_option = {add_progress = 1.0 area = society ignore_prereqs = no}
 			}
 		}
-		change_variable = {which = num_leader_yaoguang_t1 value = 1}
-		country_event = {
-			id = xiaoqiaosi.3000
-		}
+
+		change_variable = {which = num_leader_yaoguang_t1 value = 1} #leader_yaoguang_t1_add
+		country_event = {id = xiaoqiaosi.3000}
+		
 	}
 }
+
 #火花
 country_event = {
 	id = xiaoqiaosi.2002
@@ -1234,14 +1296,20 @@ country_event = {
 	desc = xiaoqiaosi.2002_desc
 	picture = GFX_xiaoqiaosi_2002
 	is_triggered_only = yes
-	# 2026-12-05：本事件只有 immediate 转发、没有 option，必须 hide_window，
-	# 否则引擎报 "has no options" 并弹出空窗口（原版同类转发事件均如此写）。
-	hide_window = yes
 
 	immediate = {
-		
 		set_country_flag = is_show_time_huohua
-		locked_random_list = {
+
+		remove_country_flag = xiaoqiaosi.2002_1_flag
+		remove_country_flag = xiaoqiaosi.2002_2_flag
+		remove_country_flag = xiaoqiaosi.2002_3_flag
+		remove_country_flag = xiaoqiaosi.2002_4_flag
+		remove_country_flag = xiaoqiaosi.2002_5_flag
+		remove_country_flag = xiaoqiaosi.2002_6_flag
+		remove_country_flag = xiaoqiaosi.2002_7_flag
+		remove_country_flag = xiaoqiaosi.2002_8_flag
+
+		random_list = {
 			10 = {add_resource = {energy = 5000 consumer_goods = 5000 food = 5000} set_country_flag = xiaoqiaosi.2002_1_flag}
 			10 = {add_resource = {minerals = 5000 alloys = 2000} set_country_flag = xiaoqiaosi.2002_2_flag}
 			10 = {add_resource = {exotic_gases = 1000 rare_crystals = 1000 volatile_motes = 1000} set_country_flag = xiaoqiaosi.2002_3_flag}
@@ -1251,22 +1319,22 @@ country_event = {
 			10 = {hidden_effect = {random_rare_curiosity_get = yes} set_country_flag = xiaoqiaosi.2002_7_flag}
 			10 = {hidden_effect = {random_epic_curiosity_get = yes} set_country_flag = xiaoqiaosi.2002_8_flag}
 		}
-		country_event = {
-			id = xiaoqiaosi.3000
-		}
+		
+
+		change_variable = {which = num_leader_huohua_t2 value = 1} #num_leader_huohua_t2_add
+		country_event = {id = xiaoqiaosi.3000}
 		
 	}
-	option= {name = xiaoqiaosi.2002.op_1 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_1_flag}} remove_country_flag = xiaoqiaosi.2002_1_flag}
-	option= {name = xiaoqiaosi.2002.op_2 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_2_flag}} remove_country_flag = xiaoqiaosi.2002_2_flag}
-	option= {name = xiaoqiaosi.2002.op_3 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_3_flag}} remove_country_flag = xiaoqiaosi.2002_3_flag}
-	option= {name = xiaoqiaosi.2002.op_4 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_4_flag}} remove_country_flag = xiaoqiaosi.2002_4_flag}
-	option= {name = xiaoqiaosi.2002.op_5 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_5_flag}} remove_country_flag = xiaoqiaosi.2002_5_flag}
-	option= {name = xiaoqiaosi.2002.op_6 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_6_flag}} remove_country_flag = xiaoqiaosi.2002_6_flag}
-	option= {name = xiaoqiaosi.2002.op_7 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_7_flag}} remove_country_flag = xiaoqiaosi.2002_7_flag}
-	option= {name = xiaoqiaosi.2002.op_8 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_8_flag}} remove_country_flag = xiaoqiaosi.2002_8_flag}
+	option= {name = xiaoqiaosi.2002.op_1 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_1_flag}} }
+	option= {name = xiaoqiaosi.2002.op_2 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_2_flag}} }
+	option= {name = xiaoqiaosi.2002.op_3 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_3_flag}} }
+	option= {name = xiaoqiaosi.2002.op_4 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_4_flag}} }
+	option= {name = xiaoqiaosi.2002.op_5 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_5_flag}} }
+	option= {name = xiaoqiaosi.2002.op_6 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_6_flag}} }
+	option= {name = xiaoqiaosi.2002.op_7 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_7_flag}} }
+	option= {name = xiaoqiaosi.2002.op_8 trigger= {owner= {has_country_flag = xiaoqiaosi.2002_8_flag}} }
 		
 }
-
 #绯英
 country_event = {
 	id = xiaoqiaosi.2003
@@ -1274,15 +1342,12 @@ country_event = {
 	desc = xiaoqiaosi.2003_desc
 	picture = GFX_xiaoqiaosi_2003
 	is_triggered_only = yes
-	# 2026-12-05：本事件只有 immediate 转发、没有 option，必须 hide_window，
-	# 否则引擎报 "has no options" 并弹出空窗口（原版同类转发事件均如此写）。
-	hide_window = yes
 
 	immediate = {
-		
 		set_country_flag = is_show_time_feiying
+
 		random_list = {
-			85 = {
+			70 = {
 				create_fleet = {
 				name = "feiying_ship"
 				effect = {
@@ -1297,7 +1362,6 @@ country_event = {
 		 			    distance = 50
 					    angle = random
 		 			    direction = in_system
-
 					}
 				}
 			}
@@ -1317,7 +1381,6 @@ country_event = {
 		 			    distance = 50
 					    angle = random
 		 			    direction = in_system
-
 					}
 				}
 			}
@@ -1337,17 +1400,15 @@ country_event = {
 		 			    distance = 50
 					    angle = random
 		 			    direction = in_system
-
 					}
 				}
 			}
 			}
 		}
-		country_event = {
-			id = xiaoqiaosi.3000
-		}
-	}
-	
+
+		change_variable = {which = num_leader_feiying_t2 value = 1} #num_leader_huohua_t2_add	
+		country_event = {id = xiaoqiaosi.3000}
+	}	
 }
 #狼尊
 country_event = {
@@ -1356,16 +1417,13 @@ country_event = {
 	desc = xiaoqiaosi.2004_desc
 	picture = GFX_xiaoqiaosi_2004
 	is_triggered_only = yes
-	# 2026-12-05：本事件只有 immediate 转发、没有 option，必须 hide_window，
-	# 否则引擎报 "has no options" 并弹出空窗口（原版同类转发事件均如此写）。
-	hide_window = yes
 
-	immediate = {
-		 
+	immediate = {	 
 		set_country_flag = is_show_time_langzun
+
 		change_variable = {
 			which = num_leader_langzun_t1
-			value = 2
+			value = 1
 		}
 		change_variable = {
 			which = xiaodian
@@ -1375,9 +1433,8 @@ country_event = {
 			which = num_leader_langzun_t2
 			value = this.owner.num_leader_langzun_t1
 		}
-		country_event = {
-			id = xiaoqiaosi.3000
-		}
+
+	    country_event = {id = xiaoqiaosi.3000}
 	}
 	
 }
@@ -1390,62 +1447,77 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		 
 		set_country_flag = is_show_time_shuishajin
-		set_variable = {
-			which = num_leader_shuishajin_t00
-			value = 0
+
+		if = {
+			limit = {check_variable = {which = num_leader_shuishajin_t0 value <20}}
+			while = {
+				count = 6
+				random_list = {
+					10 = {change_variable = {which = num_leader_shuishajin_t1 value = 1}}
+					10 = {change_variable = {which = num_leader_shuishajin_t2 value = 1}}
+					10 = {change_variable = {which = num_leader_shuishajin_t3 value = 1}}
+					10 = {change_variable = {which = num_leader_shuishajin_t4 value = 1}}
+					10 = {change_variable = {which = num_leader_shuishajin_t5 value = 1}}
+					10 = {change_variable = {which = num_leader_shuishajin_t6 value = 1}}
+				}
+			}
+			country_event = {id = xiaoqiaosi.3000}
+			change_variable = {which = num_leader_shuishajin_t0 value = 1} #num_leader_shuishajin_t1_add
 		}
+		if = {
+			limit = {check_variable = {which = num_leader_shuishajin_t0 value >= 20}}
+			set_country_flag = shuishajin_allin
+			set_variable = {
+				which = num_leader_shuishajin_t0
+				value = 0
+			}
+		}		
+	}
+
+	
+	option = {
+		name = xiaoqiaosi.2005_op_1
+		set_country_flag = xiaoqiaosi.2005_op_1
+		country_event = {id = xiaoqiaosi.20050}
+		trigger = {has_country_flag = shuishajin_allin}
 	}
 	option = {
-			name = xiaoqiaosi.2005_op_1
-			set_country_flag = xiaoqiaosi.2005_op_1
-			country_event = {
-				id = xiaoqiaosi.20050
-			}
-		}
+		name = xiaoqiaosi.2005_op_2
+		set_country_flag = xiaoqiaosi.2005_op_2
+		country_event = {id = xiaoqiaosi.20050}
+		trigger = {has_country_flag = shuishajin_allin}
+	}
 	option = {
-			name = xiaoqiaosi.2005_op_2
-			set_country_flag = xiaoqiaosi.2005_op_2
-			country_event = {
-				id = xiaoqiaosi.20050
-			}
-		}
+		name = xiaoqiaosi.2005_op_3
+		set_country_flag = xiaoqiaosi.2005_op_3
+		country_event = {id = xiaoqiaosi.20050}
+		trigger = {has_country_flag = shuishajin_allin}
+	}
 	option = {
-			name = xiaoqiaosi.2005_op_3
-			set_country_flag = xiaoqiaosi.2005_op_3
-			country_event = {
-				id = xiaoqiaosi.20050
-			}
-		}
+		name = xiaoqiaosi.2005_op_4
+		set_country_flag = xiaoqiaosi.2005_op_4
+		country_event = {id = xiaoqiaosi.20050}
+		trigger = {has_country_flag = shuishajin_allin}
+	}
 	option = {
-			name = xiaoqiaosi.2005_op_4
-			set_country_flag = xiaoqiaosi.2005_op_4
-			country_event = {
-				id = xiaoqiaosi.20050
-			}
-		}
+		name = xiaoqiaosi.2005_op_5
+		set_country_flag = xiaoqiaosi.2005_op_5
+		country_event = {id = xiaoqiaosi.20050}
+		trigger = {has_country_flag = shuishajin_allin}
+	}
 	option = {
-			name = xiaoqiaosi.2005_op_5
-			set_country_flag = xiaoqiaosi.2005_op_5
-			country_event = {
-				id = xiaoqiaosi.20050
-			}
-		}
+		name = xiaoqiaosi.2005_op_6
+		set_country_flag = xiaoqiaosi.2005_op_6
+		country_event = {id = xiaoqiaosi.20050}
+		trigger = {has_country_flag = shuishajin_allin}
+	}
 	option = {
-			name = xiaoqiaosi.2005_op_6
-			set_country_flag = xiaoqiaosi.2005_op_6
-			country_event = {
-				id = xiaoqiaosi.20050
-			}
-		}
-	option = {
-			name = xiaoqiaosi.2005_op_7
-			set_country_flag = xiaoqiaosi.2005_op_7
-			country_event = {
-				id = xiaoqiaosi.20050
-			}
-		}
+		name = xiaoqiaosi.2005_op_7
+		set_country_flag = xiaoqiaosi.2005_op_7
+		country_event = {id = xiaoqiaosi.20050}
+		trigger = {has_country_flag = shuishajin_allin}
+	}
 	
 }
 country_event = {
@@ -1455,13 +1527,16 @@ country_event = {
 	picture = GFX_xiaoqiaosi_2005
 	is_triggered_only = yes
 
-	
-
 	immediate = {
+		remove_country_flag = xiaoqiaosi.20050_op_1
+		remove_country_flag = xiaoqiaosi.20050_op_2
+		remove_country_flag = xiaoqiaosi.20050_op_3
+		remove_country_flag = xiaoqiaosi.20050_op_4
+		remove_country_flag = xiaoqiaosi.20050_op_5
+		remove_country_flag = xiaoqiaosi.20050_op_6
 		if = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_1}}
 			remove_country_flag = xiaoqiaosi.2005_op_1
-			
 				random_list = {
 					10 = {change_variable = {which = num_leader_shuishajin_t1 value = num_leader_shuishajin_t1} set_country_flag= xiaoqiaosi.20050_op_1}
 					10 = {change_variable = {which = num_leader_shuishajin_t1 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
@@ -1470,15 +1545,11 @@ country_event = {
 					10 = {change_variable = {which = num_leader_shuishajin_t1 value = -5} set_country_flag= xiaoqiaosi.20050_op_5}
 					10 = {set_variable = {which = num_leader_shuishajin_t1 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
 				}
-			
-			country_event = {
-			id = xiaoqiaosi.3000
-		}
+			country_event = {id = xiaoqiaosi.3000}
 		}
 		if = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_2}}
 			remove_country_flag = xiaoqiaosi.2005_op_2
-			
 				random_list = {
 					10 = {change_variable = {which = num_leader_shuishajin_t2 value = num_leader_shuishajin_t2} set_country_flag= xiaoqiaosi.20050_op_1}
 					10 = {change_variable = {which = num_leader_shuishajin_t2 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
@@ -1488,14 +1559,11 @@ country_event = {
 					10 = {set_variable = {which = num_leader_shuishajin_t2 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
 				}
 			
-			country_event = {
-			id = xiaoqiaosi.3000
-		}
+			country_event = {id = xiaoqiaosi.3000}
 		}
 		if = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_3}}
 			remove_country_flag = xiaoqiaosi.2005_op_3
-			
 				random_list = {
 					10 = {change_variable = {which = num_leader_shuishajin_t3 value = num_leader_shuishajin_t3} set_country_flag= xiaoqiaosi.20050_op_1}
 					10 = {change_variable = {which = num_leader_shuishajin_t3 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
@@ -1505,14 +1573,11 @@ country_event = {
 					10 = {set_variable = {which = num_leader_shuishajin_t3 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
 				}
 			
-			country_event = {
-			id = xiaoqiaosi.3000
-		}
+			country_event = {id = xiaoqiaosi.3000}
 		}
 		if = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_4}}
 			remove_country_flag = xiaoqiaosi.2005_op_4
-			
 				random_list = {
 					10 = {change_variable = {which = num_leader_shuishajin_t4 value = num_leader_shuishajin_t4} set_country_flag= xiaoqiaosi.20050_op_1}
 					10 = {change_variable = {which = num_leader_shuishajin_t4 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
@@ -1522,14 +1587,11 @@ country_event = {
 					10 = {set_variable = {which = num_leader_shuishajin_t4 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
 				}
 			
-			country_event = {
-			id = xiaoqiaosi.3000
-		}
+			country_event = {id = xiaoqiaosi.3000}
 		}
 		if = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_5}}
 			remove_country_flag = xiaoqiaosi.2005_op_5
-			
 				random_list = {
 					10 = {change_variable = {which = num_leader_shuishajin_t5 value = num_leader_shuishajin_t5} set_country_flag= xiaoqiaosi.20050_op_1}
 					10 = {change_variable = {which = num_leader_shuishajin_t5 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
@@ -1539,14 +1601,11 @@ country_event = {
 					10 = {set_variable = {which = num_leader_shuishajin_t5 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
 				}
 			
-			country_event = {
-			id = xiaoqiaosi.3000
-		}
+			country_event = {id = xiaoqiaosi.3000}
 		}
 		if = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_6}}
 			remove_country_flag = xiaoqiaosi.2005_op_6
-			
 				random_list = {
 					10 = {change_variable = {which = num_leader_shuishajin_t6 value = num_leader_shuishajin_t6} set_country_flag= xiaoqiaosi.20050_op_1}
 					10 = {change_variable = {which = num_leader_shuishajin_t6 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
@@ -1556,14 +1615,11 @@ country_event = {
 					10 = {set_variable = {which = num_leader_shuishajin_t6 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
 				}
 			
-			country_event = {
-			id = xiaoqiaosi.3000
-		}
+			country_event = {id = xiaoqiaosi.3000}
 		}
 		if = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_7}}
 			remove_country_flag = xiaoqiaosi.2005_op_7
-			
 				random_list = {
 					10 = {
 						change_variable = {which = num_leader_shuishajin_t1 value = num_leader_shuishajin_t1}
@@ -1621,9 +1677,7 @@ country_event = {
 					}
 				}
 			
-			country_event = {
-			id = xiaoqiaosi.3000
-		}
+			country_event = {id = xiaoqiaosi.3000}
 		}
 		
 	}
@@ -1633,7 +1687,7 @@ country_event = {
 		trigger = {
 			owner = {has_country_flag = xiaoqiaosi.20050_op_1}
 		}
-		remove_country_flag = xiaoqiaosi.20050_op_1
+		
 	}
 	option = {
 		name = xiaoqiaosi.20050_op_2
@@ -1641,7 +1695,7 @@ country_event = {
 		trigger = {
 			owner = {has_country_flag = xiaoqiaosi.20050_op_2}
 		}
-		remove_country_flag = xiaoqiaosi.20050_op_2
+		
 	}
 	option = {
 		name = xiaoqiaosi.20050_op_3
@@ -1649,7 +1703,7 @@ country_event = {
 		trigger = {
 			owner = {has_country_flag = xiaoqiaosi.20050_op_3}
 		}
-		remove_country_flag = xiaoqiaosi.20050_op_3
+		
 	}
 	option = {
 		name = xiaoqiaosi.20050_op_4
@@ -1657,7 +1711,7 @@ country_event = {
 		trigger = {
 			owner = {has_country_flag = xiaoqiaosi.20050_op_4}
 		}
-		remove_country_flag = xiaoqiaosi.20050_op_4
+		
 	}
 	option = {
 		name = xiaoqiaosi.20050_op_5
@@ -1665,7 +1719,7 @@ country_event = {
 		trigger = {
 			owner = {has_country_flag = xiaoqiaosi.20050_op_5}
 		}
-		remove_country_flag = xiaoqiaosi.20050_op_5
+		
 	}
 	option = {
 		name = xiaoqiaosi.20050_op_6
@@ -1673,10 +1727,9 @@ country_event = {
 		trigger = {
 			owner = {has_country_flag = xiaoqiaosi.20050_op_6}
 		}
-		remove_country_flag = xiaoqiaosi.20050_op_6
+		
 	}
 	
-
 }
 country_event = {
 	id = xiaoqiaosi.2006
@@ -1686,8 +1739,8 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		 
 		set_country_flag = is_show_time_zhenzhu
+
 		remove_country_flag = xiaoqiaosi.2006_op_0
         remove_country_flag = xiaoqiaosi.2006_op_1
         remove_country_flag = xiaoqiaosi.2006_op_2
@@ -1746,9 +1799,6 @@ country_event = {
 			script = trait/leader_zhenzhu_t1_effect
 		}
 	}
-		 
-	
-	
 }
 #————————————————————————————————————————————————————————————
 #被动效果
@@ -1758,13 +1808,11 @@ country_event = {
 	#title = xiaoqiaosi.3000_title
 	#desc = xiaoqiaosi.3000_desc
 	is_triggered_only = yes
-	
 
 	trigger = {
-		has_country_flag = is_huanyu_time
-		
+		has_country_flag = is_show_time
 	}
-
+	
 	immediate = {
 		#测试用，输入event xiaoqiaosi.3001
 		if = {
@@ -1772,108 +1820,89 @@ country_event = {
 			owner = {
 				country_event = {id = xiaoqiaosi.3002}
 			}
-			
 		}
-		#欢愉主
-		#leader_huanyunv_t1
+		#————————————————————————————————————————————————————————
+		#欢愉女
 		if = {
-			limit = {any_owned_leader = {has_leader_flag = huanyunv} has_country_flag = is_show_time_huanyunv }
-			owner = {
-				country_event = {id = xiaoqiaosi.2000}
-			}
-			
+			limit = {
+				has_country_flag = is_show_time_huanyunv
+				or = {
+					has_country_flag = is_show_time_yaoguang
+					has_country_flag = is_show_time_huohua
+					has_country_flag = is_show_time_feiying
+					has_country_flag = is_show_time_langzun
+					has_country_flag = is_show_time_shuishajin
+				}
+		    }
+			country_event = {id = xiaoqiaosi.2000}	
 		}
-		#leader_huanyunv_t4
-		if = {
-			limit = {any_owned_leader = {has_leader_flag = flag_leader_huanyunv_t4}}
-			add_modifier = {
-				modifier = huanyu_leader_huanyunv_t4
-				days = 180
-			}
-		}
-		#leader_huanyunv_t5
-		if = {
-			limit = {any_owned_leader = {has_leader_flag = flag_leader_huanyunv_t5}}
-			add_modifier = {
-				modifier = huanyu_leader_huanyunv_t5
-				days = 90
-			}
-		}
-		#leader_huanyunv_t6
-		if = {
-			limit = {any_owned_leader = {has_leader_flag = flag_leader_huanyunv_t6} has_country_flag = is_huanyu_time}
-			change_variable = {
-				which = num_leader_huanyunv_t6
-				value = 1
-			}
-		}
+		#爻光
+		#写完了xiaoqiaosi.1000
 		#火花
-		#leader_huohua_t2
 		if = {
-			limit = {any_owned_leader = {has_leader_flag = huohua} has_country_flag = is_huanyu_time}
-			change_variable = {
-				which = num_leader_huohua_t2
-				value = 1
-			}
-		}
-		#leader_huohua_t5
-		if = {
-			limit = {any_owned_leader = {has_leader_flag = flag_leader_huohua_t5} has_country_flag = is_huanyu_time}
-			change_variable = {
-				which = xiaodian
-				value = 10
-			}
+			limit = {has_country_flag = is_show_time_huohua has_country_flag = is_show_time_huohua_1}
+			add_resource = {
+				xiaodian = 100
+			}		
 		}
 		#绯英
-		#leader_feiying_t2
 		if = {
-			limit = {any_owned_leader = {has_leader_flag = feiying} has_country_flag = is_show_time_feiying}
-			change_variable = {
-				which = num_leader_feiying_t2
-				value = 1
-			}
+			limit = {has_country_flag = is_show_time_feiying}
+			change_variable = {which = num_leader_feiying_t2 value = 1} #num_leader_feiying_t2_add
 		}
-		#leader_feiying_t4
+		#银狼
 		if = {
-			limit = {any_owned_leader = {has_leader_flag = feiying} has_country_flag = is_huanyu_time}
-			add_modifier = {
-				modifier = huanyu_leader_feiying_t4
-				days = 180
-			}
+			limit = {has_country_flag = is_show_time}
+			change_variable = {
+			    which = xiaodian
+			    value = this.owner.num_leader_langzun_t1
+		    }
+			change_variable = {
+			    which = num_leader_langzun_t2
+			    value = this.owner.num_leader_langzun_t1
+		    }
+			if= {
+			    limit = {
+					    or = {
+					        has_country_flag = is_show_time_yaoguang
+					        has_country_flag = is_show_time_huohua
+							has_country_flag = is_show_time_feiying
+					        #has_country_flag = is_show_time_langzun
+				        }
+				    }
+	            change_variable = {which = num_leader_langzun_t1 value = 2} #num_leader_langzun_t2_add
+		    }
 		}
-		#狼尊
-		#leader_langzun_t1
-		#回复笑点
 		if = {
-			limit = {any_owned_leader = {has_leader_flag = langzun}}
-			change_variable = {
-				which = xiaodian
-				value = this.owner.num_leader_langzun_t1
-			}
-			change_variable = {
-				which = num_leader_langzun_t2
-				value = this.owner.num_leader_langzun_t1
-			}
+			limit = {check_variable = {which = num_leader_langzun_t2 value >=999} check_variable = {which = num_leader_langzun_t999 value < 1}}
+			change_variable = {which = num_leader_langzun_t999 value = 1} #num_leader_langzun_t2
 		}
-		#被动叠层
-		if = {
-			limit = {any_owned_leader = {has_leader_flag = langzun} has_country_flag = is_huanyu_time not = {has_country_flag = is_show_time_langzun}}
-			change_variable = {
-				which = num_leader_langzun_t1
-				value = 5
-			}
-		}	
 		#真珠
 		#leader_zhenzhu_t2
-		if ={
-			limit = {any_owned_leader = {has_leader_flag = zhenzhu} has_country_flag = is_huanyu_time }
-			country_event = {id = xiaoqiaosi.17}
-			#inline_script = {script = trait/leader_zhenzhu_t2_effect}
+		
+
+
+
+
+
+
+		if = {
+			limit = {
+				or = {
+					has_country_flag = is_show_time_yaoguang
+					has_country_flag = is_show_time_huohua
+					has_country_flag = is_show_time_feiying
+					has_country_flag = is_show_time_langzun
+					has_country_flag = is_show_time_shuishajin
+					has_country_flag = is_show_time_zhenzhu
+				}
+		    }
+			remove_country_flag = is_show_time
 		}
-	}
+	}	
 	
 }
-#————————————————————————————————————————————————————————————
+#——————————————————————————————————————————————————————
 country_event = {
 	id = xiaoqiaosi.3001
 	title = xiaoqiaosi.3001_title
@@ -1885,7 +1914,10 @@ country_event = {
 			limit = {is_situation_type = situation_craze_situation_3}
 			add_situation_progress = 500
 		}
-		
+		set_variable = {
+			which = num_leader_busitu_t2
+			value = 5000
+		}
 		remove_country_flag = perhaps_gift
 		set_country_flag = haimeixiewan
 		add_resource = {huanyu_pleasure = 50000000}
