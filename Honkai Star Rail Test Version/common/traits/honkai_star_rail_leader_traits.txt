@@ -1945,6 +1945,7 @@ leader_zhigengniao_t2 = {
     }
     planet_modifier = {
 		planet_politicians_produces_mult = 0.2
+	    planet_politicians_produces_mult = 0.2
     }
     leader_class = { official }
     initial = no
@@ -1977,8 +1978,12 @@ leader_zhigengniao_t4 = {
         TIER = 1
     }
     planet_modifier = {
+<<<<<<< HEAD
 		planet_pop_assembly_mult = 0.10
 		planet_crime_mult = -0.2
+=======
+	    planet_pop_assembly_mult = 0.10
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		planet_pop_assemblers_upkeep_mult = -0.05
     }
     self_modifier = {
@@ -1999,8 +2004,12 @@ leader_zhigengniao_t5 = {
     }
     councilor_modifier = {
         planet_engineers_unity_produces_add = 5
+<<<<<<< HEAD
 		planet_miners_minerals_produces_mult = 0.2
 		country_councilor_influence_produces_add = 3
+=======
+	    country_councilor_influence_produces_add = 3
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
     }
     leader_class = { official }
     initial = no
@@ -2950,6 +2959,8 @@ leader_huanyunv_t2 = {
 		ARMY_DAMAGE_TAKEN_MULT = -0.1
 		SHIP_DAMAGE_REDUCTION_mult = 0.1
 	} 
+
+    custom_tooltip_with_modifiers = leader_huanyunv_t2_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -2971,6 +2982,7 @@ leader_huanyunv_t3 = {
 		
     }
 	
+    custom_tooltip_with_modifiers = leader_huanyunv_t3_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -2985,18 +2997,17 @@ leader_huanyunv_t4 = {
         COUNCIL = no
         TIER = 1
     }
-	on_gained_effect = {
-		set_leader_flag = flag_leader_huanyunv_t4
-	}
+	
 	councilor_modifier = {
 		SHIP_STARTING_EXPERIENCE_ADD = 300
 	}
+	councilor_modifier = {
+		SHIP_FIRE_RATE_MULT = 0
+	} 
     triggered_councilor_modifier = {
 		SHIP_FIRE_RATE_MULT = 0.02
-		mult = this.owner.num_huanyunv_other_skill
-		
+		mult = this.owner.num_huanyunv_other_skill	
 	} 
-   custom_tooltip_with_modifiers = leader_huanyunv_t4_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -3011,17 +3022,18 @@ leader_huanyunv_t5 = {
         COUNCIL = no
         TIER = 1
     }
-	on_gained_effect = {
-		set_leader_flag = flag_leader_huanyunv_t5
-	}
+	
 	councilor_modifier = {
 		STARBASE_SHIPYARD_BUILD_SPEED_MULT = 0.1
 	}
+	councilor_modifier = {
+		STARBASE_SHIPYARD_BUILD_SPEED_MULT = 0.00
+		
+    }
     triggered_councilor_modifier = {
 		STARBASE_SHIPYARD_BUILD_SPEED_MULT = 0.01
 		mult = this.owner.num_huanyunv_other_skill
     }
-	custom_tooltip_with_modifiers = leader_huanyunv_t5_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -3036,25 +3048,16 @@ leader_huanyunv_t6 = {
         COUNCIL = no
         TIER = 1
     }
-	triggered_self_modifier = {
-		job_dieceng_add = 1
-		mult = this.owner.num_huanyunv_t6
-	}
-	on_gained_effect = {
-		set_variable = {
-			which = num_huanyunv_t6
-			value = 0
-		}
-		set_leader_flag = flag_leader_huanyunv_t6
-	}
 	councilor_modifier = {
 		country_naval_cap_mult = 0.1
 	}
+	councilor_modifier = {
+		country_naval_cap_mult = 0.0
+    }
     triggered_councilor_modifier = {
 		country_naval_cap_mult = 0.01
 		mult = this.owner.num_huanyunv_other_skill
     }
-	custom_tooltip_with_modifiers = leader_huanyunv_t6_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -3087,16 +3090,18 @@ leader_busitu_t1 = {
         COUNCIL = no
         TIER = 1
     }
+    #num_leader_busitu_t1
 	triggered_self_modifier = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_busitu_t1
 	}
+
 	fleet_modifier = {
 		SHIP_WEAPON_DAMAGE = 0.2
 		SHIP_FIRE_RATE_MULT = 0.2
 	}
 	triggered_fleet_modifier = {
-		ship_hull_mult = 0.01
+		SHIP_WEAPON_DAMAGE = 0.01
 		mult = this.owner.num_leader_busitu_t1
     }
 	
@@ -3115,11 +3120,22 @@ leader_busitu_t2 = {
         COUNCIL = no
         TIER = 1
     }
-    fleet_modifier = {
-		SHIP_ENGAGEMENT_RANGE_MULT = 5.0
-		SHIP_SPEED_MULT = 0.1
-	} 
+    #num_leader_busitu_t2
+	triggered_self_modifier = {
+		job_dieceng_add = 1
+		mult = this.owner.num_leader_busitu_t2
+	}
 
+	fleet_modifier = {
+		ship_hull_mult = 0.01
+		
+    }
+    triggered_fleet_modifier = {
+		ship_hull_mult = 0.01
+		mult = this.owner.num_leader_busitu_t2
+    }
+
+	custom_tooltip_with_modifiers = leader_busitu_t2_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -3137,6 +3153,8 @@ leader_busitu_t3 = {
     fleet_modifier = {
 		SHIP_TARGET_WEIGHT_MULT = 100.0
     }
+
+	custom_tooltip_with_modifiers = leader_busitu_t3_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -3151,15 +3169,16 @@ leader_busitu_t4 = {
         COUNCIL = no
         TIER = 1
     }
-	triggered_self_modifier = {
-		job_dieceng_add = 1
-		mult = this.owner.num_leader_busitu_t1
-	}
+	fleet_modifier = {
+		SHIP_WEAPON_DAMAGE = 0.0
+		ship_fire_rate_mult = 0.0
+		
+    }
 	triggered_fleet_modifier = {
 		SHIP_WEAPON_DAMAGE = 0.01
-		mult = this.owner.num_leader_busitu_t1
+		ship_fire_rate_mult = 0.01
+		mult = this.owner.num_busitu_other_skill
     }
-	custom_tooltip_with_modifiers = leader_busitu_t4_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -3175,7 +3194,7 @@ leader_busitu_t5 = {
         TIER = 1
     }
 	system_modifier = {
-		ship_friendly_territory_fire_rate_mult = 0.01
+		ship_friendly_territory_fire_rate_mult = 0.0
 	}
     triggered_fleet_modifier = {
 		ship_friendly_territory_fire_rate_mult = 0.01
@@ -3196,9 +3215,12 @@ leader_busitu_t6 = {
         TIER = 1
     }
 	fleet_modifier = {
-		SHIP_ARMOR_REGEN_ADD_PERC = 0.2
-	}
+		SHIP_ARMOR_REGEN_ADD_PERC = 0.0
+		SHIP_SHIELD_REGEN_ADD_PERC = 0.0
+	
+    }
     triggered_fleet_modifier = {
+		SHIP_ARMOR_REGEN_ADD_PERC = 0.01
 		SHIP_SHIELD_REGEN_ADD_PERC = 0.01
 		mult = this.owner.num_busitu_other_skill
     }
@@ -3218,9 +3240,14 @@ leader_yaoguang_t1 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_yaoguang_t1
 	triggered_self_modifier = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_yaoguang_t1
+	}
+
+	councilor_modifier = {
+		all_technology_research_speed = 0.01
 	}
 	triggered_councilor_modifier = {
 		all_technology_research_speed = 0.01
@@ -3246,6 +3273,7 @@ leader_yaoguang_t2 = {
 		all_technology_research_speed= 0.1
         rare_tech_research_speed_mult = 0.1	
     }
+
 	custom_tooltip_with_modifiers = leader_yaoguang_t2_add
     leader_class = { scientist }
     initial = no
@@ -3268,6 +3296,7 @@ leader_yaoguang_t3 = {
 		ship_science_speed_mult = 0.2
 	}
 	
+	custom_tooltip_with_modifiers = leader_yaoguang_t3_add
     leader_class = { scientist }
     initial = no
     randomized = no
@@ -3369,9 +3398,14 @@ leader_huohua_t1 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_huohua_t2
 	triggered_self_modifier = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_huohua_t2
+	}
+
+	planet_modifier = {
+		job_Sparxie_fans_add = 100
 	}
 	triggered_planet_modifier = {
 		job_Sparxie_fans_add = 100
@@ -3422,7 +3456,7 @@ leader_huohua_t3 = {
 		planet_districts_upkeep_mult = -0.3		
 	}
 	
-	
+	custom_tooltip_with_modifiers = leader_huohua_t3_add
     leader_class = { official }
     initial = no
     randomized = no
@@ -3458,14 +3492,15 @@ leader_huohua_t5 = {
         COUNCIL = no
         TIER = 1
     }
-	on_gained_effect = {
-		set_leader_flag = flag_leader_huohua_t5
+
+	planet_modifier = {
+		LOGISTIC_GROWTH_MULT = 0.00
+		
 	}
 	triggered_planet_modifier = {
 		LOGISTIC_GROWTH_MULT = 0.01
 		mult = this.owner.num_huohua_other_skill
 	}
-	custom_tooltip_with_modifiers = leader_huohua_t5_add
     leader_class = { official }
     initial = no
     randomized = no
@@ -3480,16 +3515,16 @@ leader_huohua_t6 = {
         COUNCIL = no
         TIER = 1
     }
-	on_gained_effect = {
-		set_leader_flag = flag_leader_huohua_t6_add
+	planet_modifier = {
+		POP_HAPPINESS = 0.00
+		PLANET_AMENITIES_ADD = 0.00
+		
 	}
-	
 	triggered_planet_modifier = {
 		POP_HAPPINESS = 0.05
 		PLANET_AMENITIES_ADD = 0.05
 		mult = this.owner.num_huohua_other_skill
 	}
-	#custom_tooltip_with_modifiers = leader_huohua_t6_add
     leader_class = { official }
     initial = no
     randomized = no
@@ -3505,7 +3540,13 @@ leader_huohua_t7 = {
         TIER = 1
     }
 	
-	
+	planet_modifier = {
+		EMPIRE_SIZE_DISTRICTS_MULT = -0.0
+		EMPIRE_SIZE_SYSTEMS_MULT = -0.0
+		EMPIRE_SIZE_COLONIES_MULT = -0.0
+		EMPIRE_SIZE_POPS_MULT = -0.0
+		
+	}
 	triggered_planet_modifier = {
 		EMPIRE_SIZE_DISTRICTS_MULT = -0.01
 		EMPIRE_SIZE_SYSTEMS_MULT = -0.01
@@ -3528,18 +3569,24 @@ leader_feiying_t1 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_feiying_t2
 	triggered_self_modifier = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_feiying_t2
 	}
 	triggered_councilor_modifier = {
+<<<<<<< HEAD
 		SHIP_WEAPON_DAMAGE = 0.02
 		mult = this.owner.num_leader_feiying_t2
 	}
 	triggered_councilor_modifier = {
+=======
+		SHIP_WEAPON_DAMAGE = 0.05
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		army_damage_mult = 0.05
 		mult = this.owner.num_leader_feiying_t2
 	}
+	
 	
 	custom_tooltip_with_modifiers = leader_feiying_t1_add
 	leader_class = { commander }
@@ -3582,6 +3629,7 @@ leader_feiying_t3 = {
 		planet_crime_add = -20
 	}
 	
+	custom_tooltip_with_modifiers = leader_feiying_t3_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -3601,8 +3649,7 @@ leader_feiying_t4 = {
 		SHIP_ARMOR_REGEN_ADD_PERC = 0.02
 		
 	}
-	
-    custom_tooltip_with_modifiers = leader_feiying_t4_add
+	  
     leader_class = { commander }
     initial = no
     randomized = no
@@ -3689,28 +3736,40 @@ leader_qianyeren_t1 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_qianyeren_t1
 	triggered_self_modifier = {
 		job_dieceng_add = 1
-		job_shengxiao_add = 1
 		mult = this.owner.num_leader_qianyeren_t1
+	}
+	#num_leader_qianyeren_t1_1
+	triggered_self_modifier = {
+		job_shengxiao_add = 1
+		mult = this.owner.num_leader_qianyeren_t1_1
 	}
 	
 	planet_modifier = {
-		planet_metallurgists_alloys_produces_mult = 0.3
-		planet_metallurgists_upkeep_add = -0.3
+		planet_jobs_alloys_produces_mult = 0.3
+		planet_jobs_consumer_goods_produces_mult = 0.3
+		planet_jobs_minerals_upkeep_mult = -0.5
 	}
 	system_modifier = {
 		STARBASE_SHIPYARD_BUILD_SPEED_MULT = 0.2
 		
 	}
 
+	triggered_planet_modifier = {
+		planet_jobs_alloys_produces_mult = -0.3
+		planet_jobs_consumer_goods_produces_mult = -0.3
+		planet_jobs_minerals_upkeep_mult = 0.5
+		mult = this.owner.num_leader_qianyeren_t1_1
+	}
 	triggered_fleet_modifier = {
 		SHIP_WEAPON_DAMAGE = 0.6
 		SHIP_FIRE_RATE_MULT = 0.4
 		SHIP_WEAPON_RANGE_MULT = 0.3
 		FORCE_DISPARITY_FIRE_RATE_MULT = 1.0
 		SHIP_ACCURACY_MULT = 0.2
-		mult = this.owner.num_leader_qianyeren_t2
+		mult = this.owner.num_leader_qianyeren_t1_1
 	}
 	
 	custom_tooltip_with_modifiers = leader_qianyeren_t1_add
@@ -3730,12 +3789,18 @@ leader_qianyeren_t2 = {
     }
 	triggered_self_modifier = {
 		job_shengxiao_add = 1
-		mult = this.owner.num_leader_qianyeren_t2
+		mult = this.owner.num_leader_qianyeren_t1_1
 	}
     triggered_fleet_modifier = {
+<<<<<<< HEAD
 		SHIP_SHIELD_PENETRATION_MULT = 0.3
 		SHIP_ARMOR_PENETRATION_MULT = 0.3
 		mult = this.owner.num_leader_qianyeren_t2
+=======
+		SHIP_SHIELD_PENETRATION_MULT = 0.5
+		SHIP_ARMOR_PENETRATION_MULT = 0.5
+		mult = this.owner.num_leader_qianyeren_t1_1
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 	}
 	custom_tooltip_with_modifiers = leader_qianyeren_t2_add
     leader_class = { commander }
@@ -3752,8 +3817,19 @@ leader_qianyeren_t3 = {
         COUNCIL = no
         TIER = 1
     }
+<<<<<<< HEAD
     fleet_modifier = {
 		SHIP_DAMAGE_REDUCTION_ADD = 20
+=======
+	triggered_self_modifier = {
+		job_shengxiao_add = 1
+		mult = this.owner.num_leader_qianyeren_t1_1
+	}
+    triggered_fleet_modifier = {
+		planet_districts_cost_mult = -0.2
+		planet_jobs_produces_mult = 0.3
+		mult = this.owner.num_leader_qianyeren_t1_1
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 	}
 	
     leader_class = { commander }
@@ -3771,7 +3847,7 @@ leader_qianyeren_t4 = {
         TIER = 1
     }
 	planet_modifier = {
-		planet_miners_minerals_produces_mult = 0.1	
+		planet_jobs_minerals_produces_mult = 0.1	
 		
 	}
 	
@@ -3799,16 +3875,21 @@ leader_qianyeren_t5 = {
         TIER = 1
     }
 	planet_modifier = {
-		planet_artisans_consumer_goods_produces_mult = 0.1
-		planet_artisans_upkeep_mult = -0.1
+		planet_jobs_consumer_goods_produces_mult = 0.1
+		planet_jobs_upkeep_mult = -0.1
 	}
 	
 	triggered_planet_modifier = {
+<<<<<<< HEAD
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		planet_artisans_consumer_goods_produces_mult = 0.01
 		planet_artisans_upkeep_mult = -0.01
+=======
+		planet_jobs_consumer_goods_produces_mult = 0.01
+		planet_jobs_upkeep_mult = -0.01
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		mult = this.owner.num_qianyeren_other_skill
 	}
 	
@@ -3827,13 +3908,17 @@ leader_qianyeren_t6 = {
         TIER = 1
     }
 	planet_modifier = {
-		planet_technician_energy_produces_mult = 0.1
+		planet_jobs_energy_produces_mult = 0.1
 	}
 	triggered_planet_modifier = {
+<<<<<<< HEAD
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		planet_technician_energy_produces_mult = 0.01
+=======
+		planet_jobs_energy_produces_mult = 0.01
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		mult = this.owner.num_qianyeren_other_skill
 	}
 	
@@ -3852,6 +3937,7 @@ leader_langzun_t1 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_langzun_t1
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
@@ -3866,7 +3952,19 @@ leader_langzun_t1 = {
 		job_shengxiao_add = 1
 		mult = this.owner.num_leader_langzun_t999
 	}
+
+	fleet_modifier = {
+		SHIP_WEAPON_DAMAGE  = 0.099
+		weapon_type_energy_weapon_damage_mult = 0.099
+		weapon_type_kinetic_weapon_damage_mult = 0.099
+		weapon_type_explosive_weapon_damage_mult = 0.099
+		SHIP_ARMOR_DAMAGE_MULT = 0.099
+		SHIP_SHIELD_DAMAGE_MULT = 0.099
+		
+		
+	}
 	triggered_fleet_modifier = {
+<<<<<<< HEAD
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
@@ -3876,6 +3974,14 @@ leader_langzun_t1 = {
 		weapon_type_explosive_weapon_damage_mult = 0.999
 		SHIP_ARMOR_DAMAGE_MULT = 0.999
 		SHIP_SHIELD_DAMAGE_MULT = 0.999
+=======
+		SHIP_WEAPON_DAMAGE  = 0.9
+		weapon_type_energy_weapon_damage_mult = 0.9
+		weapon_type_kinetic_weapon_damage_mult = 0.9
+		weapon_type_explosive_weapon_damage_mult = 0.9
+		SHIP_ARMOR_DAMAGE_MULT = 0.9
+		SHIP_SHIELD_DAMAGE_MULT = 0.9
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		mult = this.owner.num_leader_langzun_t999
 		
 	}
@@ -3895,6 +4001,7 @@ leader_langzun_t2 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_langzun_t2
 	triggered_self_modifier = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_langzun_t2
@@ -3906,13 +4013,27 @@ leader_langzun_t2 = {
 		job_shengxiao_add = 1
 		mult = this.owner.num_leader_langzun_t999
 	}
+
+
+	fleet_modifier = {
+		SHIP_hull_MULT = 0.099
+		ship_shield_mult = 0.099
+		SHIP_ARMOR_MULT = 0.099
+		
+	}
     triggered_fleet_modifier = {
+<<<<<<< HEAD
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		SHIP_hull_MULT = 0.999
 		ship_shield_mult = 0.999
 		SHIP_ARMOR_MULT = 0.999
+=======
+		SHIP_hull_MULT = 0.9
+		ship_shield_mult = 0.9
+		SHIP_ARMOR_MULT = 0.9
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		COMMAND_LIMIT_ADD = 999
 		mult = this.owner.num_leader_langzun_t999
 	}
@@ -3937,6 +4058,7 @@ leader_langzun_t3 = {
 		SHIP_ACCURACY_MULT = 0.3
 	}
 	
+	custom_tooltip_with_modifiers = leader_langzun_t3_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -4053,6 +4175,7 @@ leader_jiziqixing_t1 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_jiziqixing_t1
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
@@ -4060,6 +4183,7 @@ leader_jiziqixing_t1 = {
 		job_shengxiao_add = 1
 		mult = this.owner.num_leader_jiziqixing_t1
 	}
+
 	fleet_modifier = {
 		SHIP_hull_MULT = 0.2
 		ship_shield_mult = 0.2
@@ -4092,6 +4216,7 @@ leader_jiziqixing_t2 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_jiziqixing_t1
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
@@ -4130,11 +4255,26 @@ leader_jiziqixing_t3 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_jiziqixing_t1
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		job_shengxiao_add = 1
+		mult = this.owner.num_leader_jiziqixing_t1
+	}
+
+
+    fleet_modifier = {
+	    SHIP_HULL_REGEN_ADD_PERC = 0.05
+		SHIP_ARMOR_REGEN_ADD_PERC = 0.05
+		SHIP_SHIELD_REGEN_ADD_PERC = 0.05
+		
+	}
+	triggered_fleet_modifier = {
+		SHIP_hull_MULT = 1.0
+		ship_shield_mult = 1.0
+		SHIP_ARMOR_MULT = 1
 		mult = this.owner.num_leader_jiziqixing_t1
 	}
     
@@ -4227,13 +4367,15 @@ leader_zhigengniaoqingge_t1 = {
         COUNCIL = no
         TIER = 1
     }
+	#Fever_energy
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		job_dieceng_add = 1
-		mult = this.owner.num_leader_zhigengniaoqingge_t1_1
+		mult = this.owner.Fever_energy
 	}
+	#num_leader_zhigengniaoqingge_t1
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
@@ -4241,11 +4383,16 @@ leader_zhigengniaoqingge_t1 = {
 		job_shengxiao_add = 1
 		mult = this.owner.num_leader_zhigengniaoqingge_t1
 	}
+
 	triggered_sector_modifier = {
+<<<<<<< HEAD
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		planet_jobs_produces_mult = 0.1
+=======
+		planet_jobs_produces_mult = 0.2
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		mult = this.owner.num_leader_zhigengniaoqingge_t1
 	}
 	triggered_sector_modifier = {
@@ -4272,12 +4419,16 @@ leader_zhigengniaoqingge_t2 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_zhigengniaoqingge_t2
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		job_dieceng_add = 1
-		mult = this.owner.num_leader_zhigengniaoqingge_t1_2
+		mult = this.owner.num_leader_zhigengniaoqingge_t2
+	}
+	sector_modifier = {
+		planet_jobs_produces_mult = 0.1
 	}
 	triggered_sector_modifier = {
 		potential = {
@@ -4444,12 +4595,22 @@ leader_shuishajin_t2 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_shuishajin_t1
     triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_shuishajin_t1
+	}
+
+	fleet_modifier = {
+		SHIP_WEAPON_DAMAGE = 0.01
+		SHIP_FIRE_RATE_MULT = 0.01
+		SHIP_WEAPON_RANGE_MULT = 0.01
+		SHIP_ACCURACY_MULT = 0.01
+		SHIP_ARMOR_PENETRATION_MULT = 0.01
+		
 	}
 	triggered_fleet_modifier = {
 		potential = {
@@ -4478,9 +4639,19 @@ leader_shuishajin_t3 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_shuishajin_t2
     triggered_self_modifier = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_shuishajin_t2
+	}
+
+	fleet_modifier = {
+		SHIP_ARMOR_MULT = 0.01
+		SHIP_SHIELD_MULT = 0.01
+		SHIP_SHIELD_HARDENING_ADD = 0.01
+		SHIP_ARMOR_HARDENING_ADD = 0.01
+		SHIP_ARMOR_PENETRATION_MULT = 0.01
+		
 	}
 	triggered_fleet_modifier = {
 		potential = {
@@ -4494,6 +4665,7 @@ leader_shuishajin_t3 = {
 		mult = this.owner.num_leader_shuishajin_t2
 	}
 	
+	custom_tooltip_with_modifiers = leader_shuishajin_t3_add
     leader_class = { commander }
     initial = no
     randomized = no
@@ -4508,9 +4680,18 @@ leader_shuishajin_t4 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_shuishajin_t3
 	triggered_self_modifier = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_shuishajin_t3
+	}
+
+	fleet_modifier = {
+		SHIP_SHIELD_DAMAGE_MULT = 0.01
+		SHIP_SHIELD_PENETRATION_MULT = 0.01
+		SHIP_ARMOR_DAMAGE_MULT = 0.01
+		SHIP_ARMOR_PENETRATION_MULT = 0.01
+		
 	}
 	triggered_fleet_modifier = {
 		potential = {
@@ -4539,9 +4720,19 @@ leader_shuishajin_t5 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_shuishajin_t4
 	triggered_self_modifier = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_shuishajin_t4
+	}
+
+	fleet_modifier = {
+		weapon_type_explosive_weapon_damage_mult = 0.01
+		weapon_type_explosive_weapon_fire_rate_mult = 0.01
+		weapon_type_kinetic_weapon_damage_mult = 0.01
+		weapon_type_kinetic_weapon_fire_rate_mult = 0.01
+		weapon_type_energy_weapon_damage_mult = 0.01
+		weapon_type_energy_weapon_fire_rate_mult = 0.01
 	}
 	triggered_fleet_modifier = {
 		potential = {
@@ -4579,6 +4770,7 @@ leader_shuishajin_t6 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_shuishajin_t5
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
@@ -4586,11 +4778,23 @@ leader_shuishajin_t6 = {
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_shuishajin_t5
 	}
+
+	fleet_modifier = {
+		STRIKE_CRAFT_COUNT_MULT = 0.01
+		STRIKE_CRAFT_COOLDOWN_MULT = -0.01
+		weapon_type_strike_craft_weapon_fire_rate_mult = 0.01
+		weapon_type_strike_craft_weapon_damage_mult = 0.01	
+	}
 	triggered_fleet_modifier = {
+<<<<<<< HEAD
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		STRIKE_CRAFT_COOLDOWN_MULT = 0.01
+=======
+		STRIKE_CRAFT_COUNT_MULT = 0.01
+		STRIKE_CRAFT_COOLDOWN_MULT = -0.01
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		weapon_type_strike_craft_weapon_fire_rate_mult = 0.01
 		weapon_type_strike_craft_weapon_damage_mult = 0.01
 		mult = this.owner.num_leader_shuishajin_t5
@@ -4617,12 +4821,23 @@ leader_shuishajin_t7 = {
         COUNCIL = no
         TIER = 1
     }
+	#num_leader_shuishajin_t6
 	triggered_self_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
 		job_dieceng_add = 1
 		mult = this.owner.num_leader_shuishajin_t6
+	}
+
+	fleet_modifier = {
+		l_slot_weapon_damage_mult = 0.01
+		l_slot_weapon_fire_rate_mult = 0.01
+		x_slot_weapon_damage_mult = 0.01
+		x_slot_weapon_fire_rate_mult = 0.01
+		t_slot_weapon_damage_mult = 0.01
+		t_slot_weapon_fire_rate_mult = 0.01
+		g_slot_weapon_damage_mult = 0.01
 	}
 	triggered_fleet_modifier = {
 		potential = {
@@ -4765,10 +4980,17 @@ leader_zhenzhu_t5 = {
         COUNCIL = no
         TIER = 1
     }
+	councilor_modifier = {
+		COUNTRY_EDICT_FUND_ADD = 00
+		empire_size_mult = -0.0
+	}
 	triggered_councilor_modifier = {
+<<<<<<< HEAD
 		potential = {
 			has_origin = origin_erxiangleyuan
 		}
+=======
+>>>>>>> 555b6addec339bf8d1d2704e67378b9558ca104f
 		COUNTRY_EDICT_FUND_ADD = 200
 		empire_size_mult = -0.01
 		mult = this.owner.num_zhenzhu_other_skill
@@ -4789,6 +5011,10 @@ leader_zhenzhu_t6 = {
         TIER = 1
     }
 
+	councilor_modifier = {
+		COUNTRY_WAR_EXHAUSTION_MULT = -0.0
+		country_claim_influence_cost_mult = -0.0
+	}
 	triggered_councilor_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
@@ -4814,6 +5040,11 @@ leader_zhenzhu_t7 = {
         TIER = 1
     }
 	
+	councilor_modifier = {
+		pop_amenities_usage_mult = -0.0
+		pop_housing_usage_mult = -0.0
+
+	}
 	triggered_councilor_modifier = {
 		potential = {
 			has_origin = origin_erxiangleyuan
