@@ -307,6 +307,11 @@ country_event = {
 		every_owned_leader = {
 			add_experience = 200
 		}
+		owner = {
+			add_resource = {
+				xiaodian = 20
+			}
+		}
 	}
 }
 
@@ -927,13 +932,23 @@ country_event = {
 country_event = {
 	id = xiaoqiaosi.1000
 	title = xiaoqiaosi.1000_title
-	desc  ={trigger = {has_country_flag = check_xiaodian_0} text = xiaoqiaosi.1000_desc0}
-	desc  ={trigger = {has_country_flag = check_xiaodian_1} text = xiaoqiaosi.1000_desc1}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 0}} text = xiaoqiaosi.1000_desc0}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 1}} text = xiaoqiaosi.1000_desc1}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 2}} text = xiaoqiaosi.1000_desc2}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 3}} text = xiaoqiaosi.1000_desc3}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 4}} text = xiaoqiaosi.1000_desc4}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 5}} text = xiaoqiaosi.1000_desc5}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 6}} text = xiaoqiaosi.1000_desc6}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 7}} text = xiaoqiaosi.1000_desc7}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 8}} text = xiaoqiaosi.1000_desc8}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 9}} text = xiaoqiaosi.1000_desc9}
+	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 10}} text = xiaoqiaosi.1000_desc10}
 	picture = GFX_xiaoqiaosi_1000
 	is_triggered_only = yes
 
 	trigger= {
 		has_country_flag = allow_show_time
+		not = {has_origin =  origin_StellaronHunter}
 		is_ai = no
 	}
 
@@ -942,25 +957,15 @@ country_event = {
 			which = show_times
 			value = 0
 		}
-
-		#————————————————————————-————————————————————
+		set_variable = {
+			which = xiaodian_reward
+			value = 0
+		}
+		#火花
 		if = {
-            limit = { resource_stockpile_compare = {resource = xiaodian value >= 100} }
-			add_resource = {
-				xiaodian = -99999999999
-			}
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 100} any_owned_leader = {has_leader_flag = huohua} }
 			set_country_flag = is_show_time_huohua_1
         }
-		if = {
-            limit = { resource_stockpile_compare = {resource = xiaodian value < 100} }
-			add_resource = {
-				xiaodian = -99999999999
-			}
-        }
-
-
-		remove_country_flag = check_xiaodian_1
-		#年终奖
 		#————————————————————————————————————————————————————————————
 		#出演
 		#爻光 leader_yaoguang_t2
@@ -977,28 +982,71 @@ country_event = {
             }
             if= {
                 limit = { has_country_flag = xiaoqiaosi.2006_op_1}
-                country_event = { id = xiaoqiaosi.2001 days = 5}
+                country_event = { id = xiaoqiaosi.2001 }
             }
             if= {
                 limit = { has_country_flag = xiaoqiaosi.2006_op_2}
-                country_event = { id = xiaoqiaosi.2002 days = 5}
+                country_event = { id = xiaoqiaosi.2002 }
             }
             if= {
                 limit = { has_country_flag = xiaoqiaosi.2006_op_3}
-                country_event = { id = xiaoqiaosi.2003 days = 5}
+                country_event = { id = xiaoqiaosi.2003 }
             }
             if= {
                 limit = { has_country_flag = xiaoqiaosi.2006_op_4}
-                country_event = { id = xiaoqiaosi.2004 days = 5}
+                country_event = { id = xiaoqiaosi.2004 }
             }
             if= {
                 limit = { has_country_flag = xiaoqiaosi.2006_op_5}
-                country_event = { id = xiaoqiaosi.2005 days = 5}
+                country_event = { id = xiaoqiaosi.2005 }
             }
 			#inline_script = {script = trait/leader_zhenzhu_t2_effect}
 		}
-		
-		
+		#————————————————————————-————————————————————
+		#笑点	
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 100} resource_stockpile_compare = {resource = xiaodian value < 200} }
+			set_variable = {which = xiaodian_reward value = 1}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 200} resource_stockpile_compare = {resource = xiaodian value < 300} }
+			set_variable = {which = xiaodian_reward value = 2}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 300} resource_stockpile_compare = {resource = xiaodian value < 400} }
+			set_variable = {which = xiaodian_reward value = 3}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 400} resource_stockpile_compare = {resource = xiaodian value < 500} }
+			set_variable = {which = xiaodian_reward value = 4}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 500} resource_stockpile_compare = {resource = xiaodian value < 600} }
+			set_variable = {which = xiaodian_reward value = 5}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 600} resource_stockpile_compare = {resource = xiaodian value < 700} }
+			set_variable = {which = xiaodian_reward value = 6}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 700} resource_stockpile_compare = {resource = xiaodian value < 800} }
+			set_variable = {which = xiaodian_reward value = 7}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 800} resource_stockpile_compare = {resource = xiaodian value < 900} }
+			set_variable = {which = xiaodian_reward value = 8}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 900} resource_stockpile_compare = {resource = xiaodian value < 1000} }
+			set_variable = {which = xiaodian_reward value = 9}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 1000}}
+			set_variable = {which = xiaodian_reward value = 10}
+        }
+
+			
+		#————————————————————————-————————————————————
 
 
 		
@@ -1153,6 +1201,7 @@ country_event = {
 	}
 	option = {
 		trigger = {any_owned_leader = {has_leader_flag = shuishajin} check_variable = {which = num_leader_shuishajin_t0 value >= 20}}
+		set_variable = {which = num_leader_shuishajin_t0 value = 0}
 		change_variable = {which = show_times value  = 1}
 		set_country_flag = is_show_time
 
@@ -1284,6 +1333,7 @@ country_event = {
 		}
 
 		change_variable = {which = num_leader_yaoguang_t1 value = 1} #leader_yaoguang_t1_add
+		change_variable = {which = num_leader_yaoguang_t1 value = xiaodian_reward}
 		country_event = {id = xiaoqiaosi.3000}
 		
 	}
@@ -1322,6 +1372,7 @@ country_event = {
 		
 
 		change_variable = {which = num_leader_huohua_t2 value = 1} #num_leader_huohua_t2_add
+		change_variable = {which = num_leader_huohua_t2 value = xiaodian_reward}
 		country_event = {id = xiaoqiaosi.3000}
 		
 	}
@@ -1406,7 +1457,8 @@ country_event = {
 			}
 		}
 
-		change_variable = {which = num_leader_feiying_t2 value = 1} #num_leader_huohua_t2_add	
+		change_variable = {which = num_leader_feiying_t2 value = 1}
+		change_variable = {which = num_leader_feiying_t2 value = xiaodian_reward} #num_leader_huohua_t2_add	
 		country_event = {id = xiaoqiaosi.3000}
 	}	
 }
@@ -1433,6 +1485,7 @@ country_event = {
 			which = num_leader_langzun_t2
 			value = this.owner.num_leader_langzun_t1
 		}
+		change_variable = {which = num_leader_langzun_t2 value = xiaodian_reward}
 
 	    country_event = {id = xiaoqiaosi.3000}
 	}
@@ -1464,14 +1517,6 @@ country_event = {
 			}
 			country_event = {id = xiaoqiaosi.3000}
 			change_variable = {which = num_leader_shuishajin_t0 value = 1} #num_leader_shuishajin_t1_add
-		}
-		if = {
-			limit = {check_variable = {which = num_leader_shuishajin_t0 value >= 20}}
-			set_country_flag = shuishajin_allin
-			set_variable = {
-				which = num_leader_shuishajin_t0
-				value = 0
-			}
 		}		
 	}
 
@@ -1538,12 +1583,54 @@ country_event = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_1}}
 			remove_country_flag = xiaoqiaosi.2005_op_1
 				random_list = {
-					10 = {change_variable = {which = num_leader_shuishajin_t1 value = num_leader_shuishajin_t1} set_country_flag= xiaoqiaosi.20050_op_1}
-					10 = {change_variable = {which = num_leader_shuishajin_t1 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
-					10 = {change_variable = {which = num_leader_shuishajin_t1 value = 2} set_country_flag= xiaoqiaosi.20050_op_3}
-					10 = {change_variable = {which = num_leader_shuishajin_t1 value = -2} set_country_flag= xiaoqiaosi.20050_op_4}
-					10 = {change_variable = {which = num_leader_shuishajin_t1 value = -5} set_country_flag= xiaoqiaosi.20050_op_5}
-					10 = {set_variable = {which = num_leader_shuishajin_t1 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t1   value = num_leader_shuishajin_t1} 
+					    change_variable = {which = num_leader_shuishajin_t000 value = num_leader_shuishajin_t000}
+						set_country_flag= xiaoqiaosi.20050_op_1
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t1 value = 5} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 5}
+						set_country_flag= xiaoqiaosi.20050_op_2
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t1 value = 2} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 2}
+						set_country_flag= xiaoqiaosi.20050_op_3
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_4
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 2}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -2}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 2}}
+							change_variable = {which = num_leader_shuishajin_t1 value = -2} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_5
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 5}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -5}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 5}}
+							change_variable = {which = num_leader_shuishajin_t1 value = -5} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_6
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 10}}
+							set_variable = {which = num_leader_shuishajin_t000 value = 0}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 10}}
+							set_variable = {which = num_leader_shuishajin_t1 value = 1}
+						}
+					}
 				}
 			country_event = {id = xiaoqiaosi.3000}
 		}
@@ -1551,12 +1638,54 @@ country_event = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_2}}
 			remove_country_flag = xiaoqiaosi.2005_op_2
 				random_list = {
-					10 = {change_variable = {which = num_leader_shuishajin_t2 value = num_leader_shuishajin_t2} set_country_flag= xiaoqiaosi.20050_op_1}
-					10 = {change_variable = {which = num_leader_shuishajin_t2 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
-					10 = {change_variable = {which = num_leader_shuishajin_t2 value = 2} set_country_flag= xiaoqiaosi.20050_op_3}
-					10 = {change_variable = {which = num_leader_shuishajin_t2 value = -2} set_country_flag= xiaoqiaosi.20050_op_4}
-					10 = {change_variable = {which = num_leader_shuishajin_t2 value = -5} set_country_flag= xiaoqiaosi.20050_op_5}
-					10 = {set_variable = {which = num_leader_shuishajin_t2 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t2   value = num_leader_shuishajin_t2} 
+					    change_variable = {which = num_leader_shuishajin_t000 value = num_leader_shuishajin_t000}
+						set_country_flag= xiaoqiaosi.20050_op_1
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t2 value = 5} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 5}
+						set_country_flag= xiaoqiaosi.20050_op_2
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t2 value = 2} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 2}
+						set_country_flag= xiaoqiaosi.20050_op_3
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_4
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 2}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -2}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 2}}
+							change_variable = {which = num_leader_shuishajin_t2 value = -2} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_5
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 5}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -5}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 5}}
+							change_variable = {which = num_leader_shuishajin_t2 value = -5} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_6
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 10}}
+							set_variable = {which = num_leader_shuishajin_t000 value = 0}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 10}}
+							set_variable = {which = num_leader_shuishajin_t2 value = 1}
+						}
+					}
 				}
 			
 			country_event = {id = xiaoqiaosi.3000}
@@ -1565,12 +1694,54 @@ country_event = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_3}}
 			remove_country_flag = xiaoqiaosi.2005_op_3
 				random_list = {
-					10 = {change_variable = {which = num_leader_shuishajin_t3 value = num_leader_shuishajin_t3} set_country_flag= xiaoqiaosi.20050_op_1}
-					10 = {change_variable = {which = num_leader_shuishajin_t3 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
-					10 = {change_variable = {which = num_leader_shuishajin_t3 value = 2} set_country_flag= xiaoqiaosi.20050_op_3}
-					10 = {change_variable = {which = num_leader_shuishajin_t3 value = -2} set_country_flag= xiaoqiaosi.20050_op_4}
-					10 = {change_variable = {which = num_leader_shuishajin_t3 value = -5} set_country_flag= xiaoqiaosi.20050_op_5}
-					10 = {set_variable = {which = num_leader_shuishajin_t3 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t3   value = num_leader_shuishajin_t3} 
+					    change_variable = {which = num_leader_shuishajin_t000 value = num_leader_shuishajin_t000}
+						set_country_flag= xiaoqiaosi.20050_op_1
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t3 value = 5} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 5}
+						set_country_flag= xiaoqiaosi.20050_op_2
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t3 value = 2} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 2}
+						set_country_flag= xiaoqiaosi.20050_op_3
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_4
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 2}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -2}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 2}}
+							change_variable = {which = num_leader_shuishajin_t3 value = -2} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_5
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 5}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -5}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 5}}
+							change_variable = {which = num_leader_shuishajin_t3 value = -5} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_6
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 10}}
+							set_variable = {which = num_leader_shuishajin_t000 value = 0}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 10}}
+							set_variable = {which = num_leader_shuishajin_t3 value = 1}
+						}
+					}
 				}
 			
 			country_event = {id = xiaoqiaosi.3000}
@@ -1579,12 +1750,54 @@ country_event = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_4}}
 			remove_country_flag = xiaoqiaosi.2005_op_4
 				random_list = {
-					10 = {change_variable = {which = num_leader_shuishajin_t4 value = num_leader_shuishajin_t4} set_country_flag= xiaoqiaosi.20050_op_1}
-					10 = {change_variable = {which = num_leader_shuishajin_t4 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
-					10 = {change_variable = {which = num_leader_shuishajin_t4 value = 2} set_country_flag= xiaoqiaosi.20050_op_3}
-					10 = {change_variable = {which = num_leader_shuishajin_t4 value = -2} set_country_flag= xiaoqiaosi.20050_op_4}
-					10 = {change_variable = {which = num_leader_shuishajin_t4 value = -5} set_country_flag= xiaoqiaosi.20050_op_5}
-					10 = {set_variable = {which = num_leader_shuishajin_t4 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t4   value = num_leader_shuishajin_t4} 
+					    change_variable = {which = num_leader_shuishajin_t000 value = num_leader_shuishajin_t000}
+						set_country_flag= xiaoqiaosi.20050_op_1
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t4 value = 5} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 5}
+						set_country_flag= xiaoqiaosi.20050_op_2
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t4 value = 2} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 2}
+						set_country_flag= xiaoqiaosi.20050_op_3
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_4
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 2}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -2}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 2}}
+							change_variable = {which = num_leader_shuishajin_t4 value = -2} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_5
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 5}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -5}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 5}}
+							change_variable = {which = num_leader_shuishajin_t4 value = -5} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_6
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 10}}
+							set_variable = {which = num_leader_shuishajin_t000 value = 0}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 10}}
+							set_variable = {which = num_leader_shuishajin_t4 value = 1}
+						}
+					}
 				}
 			
 			country_event = {id = xiaoqiaosi.3000}
@@ -1593,12 +1806,54 @@ country_event = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_5}}
 			remove_country_flag = xiaoqiaosi.2005_op_5
 				random_list = {
-					10 = {change_variable = {which = num_leader_shuishajin_t5 value = num_leader_shuishajin_t5} set_country_flag= xiaoqiaosi.20050_op_1}
-					10 = {change_variable = {which = num_leader_shuishajin_t5 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
-					10 = {change_variable = {which = num_leader_shuishajin_t5 value = 2} set_country_flag= xiaoqiaosi.20050_op_3}
-					10 = {change_variable = {which = num_leader_shuishajin_t5 value = -2} set_country_flag= xiaoqiaosi.20050_op_4}
-					10 = {change_variable = {which = num_leader_shuishajin_t5 value = -5} set_country_flag= xiaoqiaosi.20050_op_5}
-					10 = {set_variable = {which = num_leader_shuishajin_t5 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t5   value = num_leader_shuishajin_t5} 
+					    change_variable = {which = num_leader_shuishajin_t000 value = num_leader_shuishajin_t000}
+						set_country_flag= xiaoqiaosi.20050_op_1
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t5 value = 5} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 5}
+						set_country_flag= xiaoqiaosi.20050_op_2
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t5 value = 2} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 2}
+						set_country_flag= xiaoqiaosi.20050_op_3
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_4
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 2}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -2}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 2}}
+							change_variable = {which = num_leader_shuishajin_t5 value = -2} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_5
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 5}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -5}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 5}}
+							change_variable = {which = num_leader_shuishajin_t5 value = -5} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_6
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 10}}
+							set_variable = {which = num_leader_shuishajin_t000 value = 0}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 10}}
+							set_variable = {which = num_leader_shuishajin_t5 value = 1}
+						}
+					}
 				}
 			
 			country_event = {id = xiaoqiaosi.3000}
@@ -1607,12 +1862,54 @@ country_event = {
 			limit = {owner = {has_country_flag = xiaoqiaosi.2005_op_6}}
 			remove_country_flag = xiaoqiaosi.2005_op_6
 				random_list = {
-					10 = {change_variable = {which = num_leader_shuishajin_t6 value = num_leader_shuishajin_t6} set_country_flag= xiaoqiaosi.20050_op_1}
-					10 = {change_variable = {which = num_leader_shuishajin_t6 value = 5} set_country_flag= xiaoqiaosi.20050_op_2}
-					10 = {change_variable = {which = num_leader_shuishajin_t6 value = 2} set_country_flag= xiaoqiaosi.20050_op_3}
-					10 = {change_variable = {which = num_leader_shuishajin_t6 value = -2} set_country_flag= xiaoqiaosi.20050_op_4}
-					10 = {change_variable = {which = num_leader_shuishajin_t6 value = -5} set_country_flag= xiaoqiaosi.20050_op_5}
-					10 = {set_variable = {which = num_leader_shuishajin_t6 value = 1} set_country_flag= xiaoqiaosi.20050_op_6}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t6   value = num_leader_shuishajin_t6} 
+					    change_variable = {which = num_leader_shuishajin_t000 value = num_leader_shuishajin_t000}
+						set_country_flag= xiaoqiaosi.20050_op_1
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t6 value = 5} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 5}
+						set_country_flag= xiaoqiaosi.20050_op_2
+					}
+					10 = {
+						change_variable = {which = num_leader_shuishajin_t6 value = 2} 
+						change_variable = {which = num_leader_shuishajin_t000 value = 2}
+						set_country_flag= xiaoqiaosi.20050_op_3
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_4
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 2}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -2}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 2}}
+							change_variable = {which = num_leader_shuishajin_t6 value = -2} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_5
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 5}}
+							change_variable = {which = num_leader_shuishajin_t000 value = -5}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 5}}
+							change_variable = {which = num_leader_shuishajin_t6 value = -5} 
+						}
+					}
+					10 = {
+						set_country_flag= xiaoqiaosi.20050_op_6
+						if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value >= 10}}
+							set_variable = {which = num_leader_shuishajin_t000 value = 0}
+						}
+						else_if = {
+							limit = {check_variable = {which = num_leader_shuishajin_t000 value < 10}}
+							set_variable = {which = num_leader_shuishajin_t6 value = 1}
+						}
+					}
 				}
 			
 			country_event = {id = xiaoqiaosi.3000}
@@ -1844,12 +2141,14 @@ country_event = {
 			limit = {has_country_flag = is_show_time_huohua has_country_flag = is_show_time_huohua_1}
 			add_resource = {
 				xiaodian = 100
-			}		
+			}
+			remove_country_flag = is_show_time_huohua_1	
 		}
 		#绯英
 		if = {
 			limit = {has_country_flag = is_show_time_feiying}
-			change_variable = {which = num_leader_feiying_t2 value = 1} #num_leader_feiying_t2_add
+			change_variable = {which = num_leader_feiying_t2 value = 1}
+			change_variable = {which = num_leader_feiying_t2 value = xiaodian_reward} #num_leader_feiying_t2_add
 		}
 		#银狼
 		if = {
@@ -1862,6 +2161,7 @@ country_event = {
 			    which = num_leader_langzun_t2
 			    value = this.owner.num_leader_langzun_t1
 		    }
+			change_variable = {which = num_leader_langzun_t2 value = xiaodian_reward }
 			if= {
 			    limit = {
 					    or = {
@@ -1881,10 +2181,6 @@ country_event = {
 		#真珠
 		#leader_zhenzhu_t2
 		
-
-
-
-
 
 
 		if = {
@@ -1911,13 +2207,9 @@ country_event = {
 	is_triggered_only = yes
 	
 	immediate = {
-		random_situation = {
-			limit = {is_situation_type = situation_craze_situation_3}
-			add_situation_progress = 500
-		}
 		set_variable = {
-			which = num_leader_busitu_t2
-			value = 5000
+			which = xiaodian_reward
+			value = 10
 		}
 		remove_country_flag = perhaps_gift
 		set_country_flag = haimeixiewan
