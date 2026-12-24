@@ -1,0 +1,150 @@
+fengraomin_food_tribute = {
+	if = {
+		limit = { has_country_flag = fengraomin_tribute_6@event_target:fengraomin_country }
+		resource_stockpile_compare = { resource = food value >= 200000 }
+	}
+	else_if = {
+		limit = { has_country_flag = fengraomin_tribute_5@event_target:fengraomin_country }
+		resource_stockpile_compare = { resource = food value >= 100000 }
+	}
+	else_if = {
+		limit = { has_country_flag = fengraomin_tribute_4@event_target:fengraomin_country }
+		resource_stockpile_compare = { resource = food value >= 50000 }
+	}
+	else_if = {
+		limit = { has_country_flag = fengraomin_tribute_3@event_target:fengraomin_country }
+		resource_stockpile_compare = { resource = food value >= 30000 }
+	}
+	else_if = {
+		limit = { has_country_flag = fengraomin_tribute_2@event_target:fengraomin_country }
+		resource_stockpile_compare = { resource = food value >= 20000 }
+	}
+	else_if = {
+		limit = { has_country_flag = fengraomin_tribute_1@event_target:fengraomin_country }
+		resource_stockpile_compare = { resource = food value >= 10000 }
+	}
+}
+can_destroy_planet_with_xunlie_zhuminghuo = {
+	custom_tooltip = {
+		fail_text = is_habitable_colony
+		OR = {
+			is_colony = yes
+		}
+	}
+	custom_tooltip = {
+		fail_text = lathe_cant_colossus
+		NOT = { is_planet_class = pc_cosmogenesis_world }
+	}
+	custom_tooltip = {
+		fail_text = fotd_cant_collossus
+		NOT = { has_planet_flag = fotd_seperatist_planet@from.owner }
+		exists = from.owner
+		from.owner = {
+			NOT = { has_country_flag = fotd_seperatist_country@from.owner }
+		}
+	}
+	custom_tooltip = {
+		fail_text = is_origin_xz_or_hunter
+		from = {
+			owner = {
+				OR = {
+					has_origin = origin_StellaronHunter
+					has_origin = origin_Xianzhou
+				}
+			}
+		}
+	}
+	OR = {
+		custom_tooltip = {
+			text = is_not_hostile_cracker
+			OR = {
+				AND = {
+					exists = space_owner
+					space_owner = {
+						OR = {
+							is_at_war_with = from.owner
+							is_country_type = swarm
+							is_country_type = extradimensional
+							is_country_type = extradimensional_2
+							is_country_type = extradimensional_3
+							is_country_type = ai_empire
+						}
+					}
+				}
+				AND = { # colony
+					exists = owner
+					owner = {
+						OR = {
+							is_at_war_with = from.owner
+							is_country_type = swarm
+							is_country_type = extradimensional
+							is_country_type = extradimensional_2
+							is_country_type = extradimensional_3
+							is_country_type = ai_empire
+						}
+					}
+				}
+				AND = { # primitive
+					exists = space_owner
+					exists = owner
+					owner = {
+						is_primitive = yes
+					}
+					space_owner = {
+						OR = {
+							is_at_war_with = from.owner
+							is_country_type = swarm
+							is_country_type = extradimensional
+							is_country_type = extradimensional_2
+							is_country_type = extradimensional_3
+							is_country_type = ai_empire
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = is_uninhabited_within_borders
+			exists = space_owner
+			space_owner = { is_same_value = from.owner }
+			is_colony = no
+		}
+	}
+}
+can_destroy_planet_with_xunlie_yuekuang = {
+	custom_tooltip = {
+		fail_text = "must_be_star"
+		is_star = yes
+	}
+	custom_tooltip = {
+		fail_text = is_origin_xz_or_hunter
+		from = {
+			owner = {
+				OR = {
+					has_origin = origin_StellaronHunter
+					has_origin = origin_Xianzhou
+				}
+			}
+		}
+	}
+}
+is_arkship_guanchuan = {
+	OR = {
+		is_ship_size = civilian_arkship_tier_1
+		is_ship_size = civilian_arkship_tier_2
+		is_ship_size = civilian_arkship_tier_3
+		is_ship_size = science_arkship_tier_1
+		is_ship_size = science_arkship_tier_2
+		is_ship_size = science_arkship_tier_3
+		is_ship_size = military_arkship_tier_1
+		is_ship_size = military_arkship_tier_2
+		is_ship_size = military_arkship_tier_3
+		is_ship_size = military_arkship_champions_forge
+		is_ship_size = xianzhou_planet_fleet
+		is_ship_size = luosi_planet_fleet
+		is_ship_size = train_planet_fleet
+		is_ship_size = herta_station_fleet
+		is_ship_size = XIANZHOU_AE_Ship
+		is_ship_size = Xingcha_Ship
+	}
+}
