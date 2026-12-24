@@ -1,0 +1,391 @@
+namespace = Penacony
+country_event = {
+    id = Penacony.1
+    is_triggered_only = yes
+    hide_window = yes
+    trigger = {
+        has_origin = origin_Penacony
+    }
+    immediate = {
+        export_resource_income_to_variable = {
+            resource = memory_matter
+            variable = memory_matter_income
+        }
+        if = {
+            limit = {
+                check_variable = { which = memory_matter_income value > 0 }
+            }
+            multiply_variable = {
+                which = memory_matter_income
+                value = 0.1
+            }
+            if = {
+                limit = { has_edict = memory_to_energy }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    energy = 5 
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+            if = {
+                limit = { has_edict = memory_to_minerals }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    minerals = 5 
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+            if = {
+                limit = { has_edict = memory_to_goods }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    consumer_goods = 3
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+            if = {
+                limit = { has_edict = memory_to_gases }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    exotic_gases = 1.5
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+            if = {
+                limit = { has_edict = memory_to_motes }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    volatile_motes = 1.5
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+            if = {
+                limit = { has_edict = memory_to_crystals }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    rare_crystals = 1.5
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+            if = {
+                limit = { has_edict = memory_to_metal }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    sr_living_metal = 1.5
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+            if = {
+                limit = { has_edict = memory_to_zro }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    sr_zro = 0.8
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+            if = {
+                limit = { has_edict = memory_to_dark_matter }
+                set_variable = { which = mm_calc value = memory_matter_income }
+                add_resource = { 
+                    memory_matter = -1 
+                    sr_dark_matter = 0.6
+                    mult = mm_calc 
+                }
+                clear_variable = mm_calc
+            }
+        }
+    }
+}
+country_event = {
+    id = Penacony.4
+    is_triggered_only = yes
+    title = Penacony.4.title
+    desc = Penacony.4.desc
+    picture = aha_gift
+    trigger = {
+        OR = {
+            has_origin = origin_erxiangleyuan
+            has_origin = origin_Xianzhou
+            has_origin = origin_Herta_Space_Station
+            has_origin = origin_StellaronHunter
+            has_origin = origin_hsr_ipc
+            has_origin = origin_Penacony
+            has_origin = origin_belobog
+            has_origin = origin_Astral_Express
+            has_origin = origin_luosi_star
+        }
+    }
+    immediate = {
+    }
+    option = {
+        name = Penacony.4.b
+        custom_tooltip = Penacony.4.th
+        hidden_effect = {
+            random_planet_within_border = {
+                limit = {
+                    is_capital = yes
+                }
+                remove_building = building_factory_1
+                remove_building = building_medical_1
+                remove_building = building_holo_theatres
+                remove_building = building_robot_assembly_plant
+            }
+        }
+    }
+    option = {
+        name = Penacony.4.a
+        custom_tooltip = Penacony.4.tt
+        owner = {
+            set_country_flag = perhaps_gift
+            add_monthly_resource_mult = {
+                resource = trade
+                value = 12
+                min = 5000
+                max = 50000
+            }
+            add_monthly_resource_mult = {
+                resource = sr_zro
+                value = 12
+                min = 50
+                max = 500
+            }
+            add_monthly_resource_mult = {
+                resource = minor_artifacts
+                value = 12
+                min = 100
+                max = 1000
+            }
+            add_monthly_resource_mult = {
+                resource = huanyudu
+                value = 12
+                min = 20
+                max = 200
+            }
+        }
+    }
+}
+country_event = {
+    id = Penacony.5
+    title = Penacony.5.title
+    desc = Penacony.5.desc
+    is_triggered_only = yes
+    picture = aha_gift
+    trigger = {
+        has_country_flag = perhaps_gift
+        NOT = {has_modifier = aha_joke}
+        NOT = {from = {is_special_megastructure = yes}}
+    }
+    immediate = {
+        random_list = {
+            50 = {}
+            50 = {
+                owner = {
+                    every_owned_megastructure = {
+                        limit = {
+                            NOR = {
+                                is_megastructure_type = lgate_base
+                                is_megastructure_type = grand_archive_0
+                                is_megastructure_type = cosmogenesis_needle
+                                is_megastructure_type = cosmogenesis_world_0
+                                is_megastructure_type = cosmogenesis_world_ruined
+                                is_megastructure_type = crisis_sphere_0
+                                is_megastructure_type = crisis_sphere_1
+                                is_megastructure_type = crisis_sphere_2
+                                is_megastructure_type = crisis_sphere_3
+                                is_megastructure_type = crisis_sphere_4
+                                is_megastructure_type = crisis_sphere_ruined
+                                is_megastructure_type = quantum_catapult_0
+                                is_megastructure_type = quantum_catapult_1
+                                is_megastructure_type = quantum_catapult_2
+                                is_megastructure_type = quantum_catapult_3
+                                is_megastructure_type = quantum_catapult_improved_slingshot
+                                is_megastructure_type = quantum_catapult_permanently_ruined
+                                is_megastructure_type = quantum_catapult_restored
+                                is_megastructure_type = quantum_catapult_restored_slingshot
+                                is_megastructure_type = quantum_catapult_ruined
+                                is_megastructure_type = quantum_catapult_ruined_slingshot
+                                is_megastructure_type = behemoth_big_egg_ruined
+                                is_megastructure_type = behemoth_chrysalis
+                                is_megastructure_type = behemoth_chrysalis_big
+                                is_megastructure_type = behemoth_chrysalis_big_hatch
+                                is_megastructure_type = behemoth_chrysalis_hatch
+                                is_megastructure_type = behemoth_egg
+                                is_megastructure_type = behemoth_egg_hatch
+                                is_megastructure_type = behemoth_egg_ruined
+                                is_megastructure_type = behemoth_fast_egg_hatch
+                                is_megastructure_type = behemoth_fleet_egg
+                                is_megastructure_type = behemoth_slow_egg_hatch
+                                is_megastructure_type = behemoth_strong_egg_hatch
+                                is_megastructure_type = mega_shipyard_0
+                                is_megastructure_type = mega_shipyard_1
+                                is_megastructure_type = mega_shipyard_2
+                                is_megastructure_type = mega_shipyard_3
+                                is_megastructure_type = mega_shipyard_permanently_ruined
+                                is_megastructure_type = mega_shipyard_restored
+                                is_megastructure_type = mega_shipyard_ruined
+                            }
+                        }
+                        delete_megastructure = this
+                        solar_system = {
+                            remove_star_flag = ring_world_built
+                            remove_star_flag = ring_section_1
+                            remove_star_flag = ring_section_2
+                            remove_star_flag = ring_section_3
+                            remove_star_flag = dyson_sphere_construction
+                            remove_star_flag = dyson_sphere_built
+                            remove_star_flag = mega_art_installation_built
+                            remove_star_flag = spy_orb_built
+                            remove_star_flag = think_tank_built
+                            remove_star_flag = sharpbeak_starsystem
+                            remove_star_flag = matter_decompressor_built
+                            remove_star_flag = strategic_coordination_center_built
+                            remove_star_flag = mega_art_installation_built
+                            remove_star_flag = interstellar_assembly_built
+                            remove_star_flag = mega_shipyard_built
+                            remove_star_flag = quantum_catapult_built
+                            remove_star_flag = arc_furnace_construction
+                            remove_star_flag = conduit_excluded
+                            remove_star_flag = dyson_gun_built
+                            remove_star_flag = has_habitat
+                        }
+                    }
+                    remove_country_flag = perhaps_gift
+                    set_country_flag = aha_joke_2
+                    add_modifier = {
+                        modifier = aha_joke
+                        days = 1080
+                    }
+                    add_monthly_resource_mult = {
+                        resource = huanyudu
+                        value = 12
+                        min = 50
+                        max = 250
+                    }
+                }
+            }
+        }
+    }
+    option = {
+        name = Penacony.5.a
+    }
+}
+country_event = {
+    id = Penacony.6
+    title = Penacony.6.title
+    desc = Penacony.6.desc
+    is_triggered_only = yes
+    picture = aha_gift
+    trigger = {
+        has_country_flag = aha_joke_2
+        NOT = {has_modifier = aha_joke}
+        NOT = {from = {is_special_megastructure = yes}}
+    }
+    immediate = {
+        random_list = {
+            70 = {}
+            30 = {
+                owner = {
+                    every_owned_megastructure = {
+                        limit = {
+                            NOR = {
+                                is_megastructure_type = lgate_base
+                                is_megastructure_type = grand_archive_0
+                                is_megastructure_type = cosmogenesis_needle
+                                is_megastructure_type = cosmogenesis_world_0
+                                is_megastructure_type = cosmogenesis_world_ruined
+                                is_megastructure_type = crisis_sphere_0
+                                is_megastructure_type = crisis_sphere_1
+                                is_megastructure_type = crisis_sphere_2
+                                is_megastructure_type = crisis_sphere_3
+                                is_megastructure_type = crisis_sphere_4
+                                is_megastructure_type = crisis_sphere_ruined
+                                is_megastructure_type = quantum_catapult_0
+                                is_megastructure_type = quantum_catapult_1
+                                is_megastructure_type = quantum_catapult_2
+                                is_megastructure_type = quantum_catapult_3
+                                is_megastructure_type = quantum_catapult_improved_slingshot
+                                is_megastructure_type = quantum_catapult_permanently_ruined
+                                is_megastructure_type = quantum_catapult_restored
+                                is_megastructure_type = quantum_catapult_restored_slingshot
+                                is_megastructure_type = quantum_catapult_ruined
+                                is_megastructure_type = quantum_catapult_ruined_slingshot
+                                is_megastructure_type = behemoth_big_egg_ruined
+                                is_megastructure_type = behemoth_chrysalis
+                                is_megastructure_type = behemoth_chrysalis_big
+                                is_megastructure_type = behemoth_chrysalis_big_hatch
+                                is_megastructure_type = behemoth_chrysalis_hatch
+                                is_megastructure_type = behemoth_egg
+                                is_megastructure_type = behemoth_egg_hatch
+                                is_megastructure_type = behemoth_egg_ruined
+                                is_megastructure_type = behemoth_fast_egg_hatch
+                                is_megastructure_type = behemoth_fleet_egg
+                                is_megastructure_type = behemoth_slow_egg_hatch
+                                is_megastructure_type = behemoth_strong_egg_hatch
+                                is_megastructure_type = mega_shipyard_0
+                                is_megastructure_type = mega_shipyard_1
+                                is_megastructure_type = mega_shipyard_2
+                                is_megastructure_type = mega_shipyard_3
+                                is_megastructure_type = mega_shipyard_permanently_ruined
+                                is_megastructure_type = mega_shipyard_restored
+                                is_megastructure_type = mega_shipyard_ruined
+                            }
+                        }
+                        delete_megastructure = this
+                        solar_system = {
+                            remove_star_flag = ring_world_built
+                            remove_star_flag = ring_section_1
+                            remove_star_flag = ring_section_2
+                            remove_star_flag = ring_section_3
+                            remove_star_flag = dyson_sphere_construction
+                            remove_star_flag = dyson_sphere_built
+                            remove_star_flag = mega_art_installation_built
+                            remove_star_flag = spy_orb_built
+                            remove_star_flag = think_tank_built
+                            remove_star_flag = sharpbeak_starsystem
+                            remove_star_flag = matter_decompressor_built
+                            remove_star_flag = strategic_coordination_center_built
+                            remove_star_flag = mega_art_installation_built
+                            remove_star_flag = interstellar_assembly_built
+                            remove_star_flag = mega_shipyard_built
+                            remove_star_flag = quantum_catapult_built
+                            remove_star_flag = arc_furnace_construction
+                            remove_star_flag = conduit_excluded
+                            remove_star_flag = dyson_gun_built
+                            remove_star_flag = has_habitat
+                        }
+                    }
+                    add_monthly_resource_mult = {
+                        resource = huanyudu
+                        value = 12
+                        min = 120
+                        max = 2000
+                    }
+                    remove_country_flag = aha_joke_2
+                    add_modifier = {
+                        modifier = aha_joke
+                        days = 1800
+                    } 
+                }
+            }
+        }
+    }
+    option = {
+        name = Penacony.6.a
+    }
+}
