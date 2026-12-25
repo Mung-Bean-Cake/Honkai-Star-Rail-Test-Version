@@ -734,23 +734,17 @@ DOT_SR_system_03 = {
 # 匹诺康尼
 DOT_SR_system_04 = {
 	name = "Penacony"
-	flags = { empire_home_system ring_world_built shattered_ring_system }
+	flags = { ring_world_built }
 	usage = origin
 	init_effect = {
 		every_neighbor_system = {
 			set_star_flag = empire_cluster
-			every_neighbor_system = {
-				set_star_flag = empire_cluster
-			}
 		}
 		generate_home_system_resources = yes
 		spawn_megastructure = {
 			type = "ring_world_ruined"
 			orbit_angle = 0
 			orbit_distance = 45
-			init_effect = {
-				set_megastructure_flag = guaranteed_1
-			}
 		}
 		spawn_megastructure = {
 			type = "ring_world_ruined"
@@ -758,27 +752,22 @@ DOT_SR_system_04 = {
 			orbit_distance = 45
 		}
 	}
-
 	class = "sc_g"
 	planet = {
-		class = star
+		class = pc_g_star
 		orbit_distance = 0
 		orbit_angle = 0
 		init_effect = {
-			set_deposit = d_energy_4
-			# set_planet_entity = { entity = "heidong_star_based_02" }
+			set_deposit = d_energy_6
 		}
 	}
-
 	change_orbit = 45
-
 	planet = {
 		class = "pc_ringworld_tech"
 		name = "NAME_Ring_Section"
 		orbit_angle = 240
 		orbit_distance = 0
 	}
-
 	planet = {
 		class = "pc_ringworld_seam"
 		name = "NAME_Ring_Section"
@@ -789,7 +778,6 @@ DOT_SR_system_04 = {
 			create_archaeological_site = oracle_digsite
 		}
 	}
-
 	planet = {
 		class = "pc_shattered_ring_habitable"
 		name = "NAME_Ring_Section"
@@ -804,24 +792,15 @@ DOT_SR_system_04 = {
 				entity_offset_height = -15
 				location = this
 			}
-			last_created_ambient_object = {
-				set_location = {
-					target = prev
-					distance = 0
-					angle = 0
-				}
-			}
 			set_deposit = d_engineering_5
 		}
 	}
-
 	planet = {
 		class = "pc_ringworld_tech_damaged"
 		name = "NAME_Ring_Section"
 		orbit_angle = 120
 		orbit_distance = 0
 	}
-
 	planet = {
 		class = "pc_ringworld_seam_damaged"
 		name = "NAME_Irreparable_Damage"
@@ -829,11 +808,6 @@ DOT_SR_system_04 = {
 		orbit_distance = 0
 		flags = { ignore_startup_effect starting_mining_target starting_deposit}
 		init_effect = {
-			create_ambient_object = {
-				type = "medium_debris_01_object"
-				entity_offset_height = -15
-				location = this
-			}
 			last_created_ambient_object = {
 				set_location = {
 					target = prev
@@ -846,9 +820,8 @@ DOT_SR_system_04 = {
 			set_planet_flag = starting_deposit
 		}
 	}
-
 	planet = {
-		class = "pc_shattered_5"
+		class = pc_shattered_2
 		name = "NAME_The_Interloper"
 		orbit_distance = -5
 		orbit_angle = 0
@@ -859,7 +832,6 @@ DOT_SR_system_04 = {
 			set_deposit = d_minerals_5
 		}
 	}
-
 	planet = {
 		class = "pc_ringworld_seam_damaged"
 		name = "NAME_Ring_Section"
@@ -870,23 +842,20 @@ DOT_SR_system_04 = {
 			create_archaeological_site = endless_expanse_digsite
 		}
 	}
-
 	planet = {
 		orbit_distance = 30
 		class = pc_city
 		name = "Penacony"
 		orbit_angle = { min = 0 max = 360 }
-		size = 20
+		size = 25
 		has_ring = yes
 		modifiers = none
 		starting_planet = yes
-		flags = { planet_earth }
 		init_effect = { 
 			add_deposit = d_society_3
 			set_planet_entity = { entity = "heidong_star_based_02" }
 			set_owner = root
 			set_controller = root
-			
 			create_ambient_object = {
 				type = "large_debris_object"
 				entity_offset_height = { min = -0 max = -25 }
@@ -934,9 +903,8 @@ DOT_SR_system_04 = {
 					distance = 15
 					angle = random
 				}
-			}
-			
-			}
+			}	
+		}
 	}
 	planet = {
 		orbit_distance = 30
@@ -945,9 +913,7 @@ DOT_SR_system_04 = {
 		size = 20
 		has_ring = yes
 		modifiers = none
-		flags = { planet_earth }
 	}
-
 	neighbor_system = {
 		trigger = { num_guaranteed_colonies >= 2 }
 		hyperlane_jumps = { min = 1 max = @jumps }
@@ -959,7 +925,6 @@ DOT_SR_system_04 = {
 		initializer = "neighbor_t1_first_colony"
 	}
 }
-
 # 星核猎手
 StellaronHunter_system = {
 	name = "NAME_StellaronHunter_system"
@@ -967,9 +932,6 @@ StellaronHunter_system = {
 	init_effect = {
 		every_neighbor_system = {
 			set_star_flag = empire_cluster
-			every_neighbor_system = {
-				set_star_flag = empire_cluster
-			}
 		}
 	}
 	flags = {
