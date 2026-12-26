@@ -1,5 +1,281 @@
 @base_moon_distance = 10
 @marauderClusterRange = 120
+# 星核猎手
+StellaronHunter_system = {
+	name = "NAME_StellaronHunter_system"
+	class = "sc_g"
+	init_effect = {
+		every_neighbor_system = {
+			set_star_flag = empire_cluster
+		}
+	}
+	flags = {
+		empire_home_system
+		custom_system
+	}
+	usage = origin
+	planet = {
+		name = "NAME_StellaronHunter"
+		class = "pc_g_star"
+		orbit_distance = 0
+		orbit_angle = 1
+		size = 30
+		has_ring = no
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_energy_5
+			add_deposit = d_physics_5
+			add_deposit = d_society_5
+			add_deposit = d_engineering_5
+		}
+	}
+	change_orbit = 50
+	planet = {
+		name = "NAME_innubisi"
+		class = pc_hunter_hub
+		orbit_distance = 0
+		orbit_angle = { min = 40 max = 100 }
+		size = 25
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_minerals_1
+		}
+	}
+	planet = {
+		count = { min = 0 max = 5 }
+		orbit_distance = 20
+		class = random_non_colonizable
+		orbit_angle = { min = 90 max = 270 }
+
+		change_orbit = @base_moon_distance
+
+		moon = {
+			count = { min = 0 max = 1 }
+			class = random_non_colonizable
+			orbit_angle = { min = 90 max = 270 }
+			orbit_distance = 5
+		}
+	}
+	planet = {
+		orbit_distance = 55
+		name = "NAME_StellaronHunter"
+		class = pc_hunter_hub
+		home_planet = yes
+		orbit_angle = { min = 90 max = 270 }
+		size = 30
+		deposit_blockers = none
+		modifiers = none
+		has_ring = no
+		flags = {
+			hunter
+		}
+		init_effect = {
+		}
+		change_orbit = @base_moon_distance
+	}
+	asteroid_belt = {
+		type = rocky_asteroid_belt
+		radius = 220
+	}
+	planet = {
+		name = "NAME_tianyiwu"
+		orbit_distance = 30
+		size = 36
+		class = pc_hunter_hub
+		has_ring = yes
+		orbit_angle = {
+			min = 90
+			max = 270
+		}
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_energy_5
+		}
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_shenpanri"
+		orbit_distance = 35
+		size = 30
+		class = "pc_molten"
+		has_ring = yes
+		orbit_angle = {
+			min = 90
+			max = 270
+		}
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_energy_5
+			add_deposit = d_minerals_5
+		}
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_pengkeluode"
+		orbit_distance = 45
+		size = 30
+		class = pc_hunter_hub
+		has_ring = yes
+		orbit_angle = {
+			min = 90
+			max = 270
+		}
+		init_effect = {
+			clear_deposits = yes
+		}
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_geerkangda1"
+		class = "pc_ringworld_habitable"
+		size = 15
+		orbit_angle = 0
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_geerkangda2"
+		class = "pc_ringworld_habitable"
+		size = 15
+		orbit_angle = 90
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_geerkangda3"
+		class = "pc_nuked"
+		size = 20
+		orbit_angle = 180
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_shujuemo"
+		orbit_distance = 50
+		size = 15
+		class = pc_toxic
+		has_ring = yes
+		orbit_angle = {
+			min = 90
+			max = 270
+		}
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_minerals_5
+			create_archaeological_site = NAME_xianzhou_discovery
+		}
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_atutinpushi"
+		orbit_distance = 120
+		size = 24
+		class = pc_hunter_hub
+		has_ring = no
+		orbit_angle = {
+			min = 90
+			max = 270
+		}
+		flags = { atu_flag }
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_engineering_5
+		}
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_gelamo"
+		orbit_distance = 80
+		size = 40
+		class = "pc_hive"
+		has_ring = no
+		orbit_angle = {
+			min = 90
+			max = 270
+		}
+		flags = {gelamo}
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_engineering_5
+		}
+		change_orbit = @base_moon_distance
+	}
+	neighbor_system = {
+		initializer = "DOT_hunter_specific_system"
+		distance = { min = 30 max = 50}
+	}
+	neighbor_system = {
+		trigger = {
+			num_guaranteed_colonies >= 1
+		}
+		hyperlane_jumps = {
+			min = 2
+			max = 4
+		}
+		initializer = "neighbor_t1_first_colony"
+	}
+}
+DOT_hunter_specific_system = {
+	name = "NAME_yepeila_system"
+	class = "sc_a"
+	planet = {
+		name = "NAME_yepeila"
+		class = "pc_a_star"
+		orbit_distance = 0
+		orbit_angle = 1
+		size = 20
+		has_ring = no
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_minerals_5
+		}
+	}
+	change_orbit = 30
+	planet = {
+		name = "NAME_yepeila_home"
+		orbit_distance = 20
+		size = {min = 25 max = 40}
+		class = "pc_gaia"
+		has_ring = no
+		orbit_angle = {
+			min = 90
+			max = 270
+		}
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_minerals_5
+		}
+	}
+	planet = {
+		name = "NAME_yepeila_planet1"
+		orbit_distance = 30
+		size = 10
+		class = "pc_asteroid"
+		has_ring = no
+		orbit_angle = {
+			min = 90
+			max = 270
+		}
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_minerals_5
+		}
+		change_orbit = @base_moon_distance
+	}
+	planet = {
+		name = "NAME_yepeila_planet2"
+		orbit_distance = 45
+		size = {min = 25 max = 40}
+		class = "pc_gaia"
+		has_ring = no
+		orbit_angle = {
+			min = 90
+			max = 180
+		}
+		init_effect = {
+			clear_deposits = yes
+			add_deposit = d_energy_2
+		}
+		change_orbit = @base_moon_distance
+	}
+}
 fengraomin_1 = {
 	class = "sc_g"
 	usage = misc_system_init
