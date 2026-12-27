@@ -1,0 +1,40 @@
+xz_r3_sync = {
+ if = {
+  limit = { has_tradition = tr_xzaw_infi_war_factory NOT = { has_technology = tech_xz41_fort } }
+  give_technology = { tech = tech_xz41_fort message = no }
+ }
+ set_variable = { which = xz_r3_staff_total value = 0 }
+ every_owned_colony = {
+  limit = { has_district = district_xz_sky }
+  prev = { change_variable = { which = xz_r3_staff_total value = prev.value:xz_r3_staff } }
+ }
+ if = {
+  limit = { has_tradition = tr_xzaw_infi_trade_network }
+  every_owned_ship = {
+   limit = { is_ship_size = xz_starskiff NOT = { has_modifier = xz_r3_skiff } }
+   add_modifier = { modifier = xz_r3_skiff days = -1 }
+  }
+ }
+ if = {
+  limit = { has_tradition = tr_xzaw_infi_war_factory }
+  every_owned_nonprimary_starbase = {
+   limit = { is_waystation_starbase = yes NOT = { has_modifier = xz_r3_way } }
+   add_modifier = { modifier = xz_r3_way days = -1 clear_on_owner_change = yes }
+  }
+  every_owned_colony = {
+   limit = { ship? = { is_arkship_ship = yes } }
+   ship = { starbase = {
+    if = {
+     limit = { NOT = { has_modifier = xz_r3_ark } }
+     add_modifier = { modifier = xz_r3_ark days = -1 clear_on_owner_change = yes }
+    }
+   } }
+  }
+ }
+ if = {
+  limit = { is_ai = no }
+  add_resource = { xz_r3_used = -999999 xz_r3_limit = -999999 }
+  add_resource = { xz_r3_used = 1 mult = value:xz_r3_count }
+  add_resource = { xz_r3_limit = 1 mult = value:xz_skiff_cap }
+ }
+}

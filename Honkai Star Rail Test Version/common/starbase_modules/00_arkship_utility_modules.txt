@@ -1,0 +1,782 @@
+# If you add a new utility module, also add it to common/inline_scripts/arkship/ai_design.txt
+# and update the weights for all arkship starbase types in common/starbase_types/00_starbase_types.txt
+
+arkship_engineering_bay = {
+	icon = "GFX_arkship_engineering_bay"
+	section = "ARKSHIP_CONSTRUCTION_MODULE"
+	construction_days = 180
+	starbase_type = arkship
+	category = sm_naval_support_cat
+
+	potential = {
+		owner? = {
+			OR = {
+				has_technology = tech_space_construction
+				has_country_flag = champions_forge_enclave_country
+			}
+		}
+		is_arkship_starbase = yes
+	}
+
+	possible = {
+		OR = { is_xz_arkship_starbase = yes count_starbase_modules = {
+			type = arkship_beastport
+			count < 1
+			include_being_constructed = yes
+		} }
+	}
+
+	show_in_tech = "tech_space_construction"
+
+	show_tech_unlock_if = {
+		is_nomadic = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = @arkship_cost_alloys_100
+		}
+
+		upkeep = {
+			energy = @arkship_upkeep_energy_2
+		}
+	}
+
+	station_modifier = {
+		show_only_custom_tooltip = no
+		megastructure_build_speed_mult = 0.15
+	}
+	planet_modifier = {
+		planet_building_capacity_add = 1
+	}
+
+	on_finished = {
+		set_ship_construction_type = starbase_shipyard
+	}
+	on_destroyed = {
+	}
+
+	inline_script = {
+		script = jobs/arkship_module_soldiers_add
+		ZONE = zone_ark_shipwright
+		AMOUNT = @arkship_module_jobs
+	}
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}
+
+arkship_beastport = {
+	icon = "GFX_starbase_beastport"
+	section = "ARKSHIP_CONSTRUCTION_MODULE"
+	construction_days = 180
+	starbase_type = arkship
+	category = sm_naval_support_cat
+
+	potential = {
+		owner? = {
+			OR = {
+				has_technology = tech_alien_cloning
+				is_beastmasters_empire = yes
+			}
+		}
+		is_arkship_starbase = yes
+	}
+
+	possible = {
+		OR = { is_xz_arkship_starbase = yes count_starbase_modules = {
+			type = arkship_engineering_bay
+			count < 1
+			include_being_constructed = yes
+		} }
+	}
+
+	abort_construction_trigger = {
+		OR = {
+			has_starbase_module = arkship_engineering_bay
+		}
+	}
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = @arkship_cost_alloys_100
+		}
+
+		upkeep = {
+			energy = @arkship_upkeep_energy_2
+		}
+	}
+
+	show_tech_unlock_if = {
+		is_nomadic = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	planet_modifier = {
+		planet_building_capacity_add = 1
+	}
+
+	country_modifier = {
+		country_vivarium_max_capacity_add = 30
+	}
+
+	on_finished = {
+		set_ship_construction_type = starbase_beastport
+	}
+	on_destroyed = {
+		if = {
+			limit = { NOT = { has_starbase_module = arkship_beastport } }
+			set_ship_construction_type = starbase_shipyard
+		}
+	}
+
+	inline_script = {
+		script = jobs/arkship_module_soldiers_add
+		ZONE = zone_ark_shipwright
+		AMOUNT = @arkship_module_jobs
+	}
+
+	ai_weight = {
+		inline_script = {
+			script = starbase_modules/ship_construction_ai_weight
+			MODULE = arkship_beastport
+		}
+		modifier = {
+			factor = 0
+			owner = {
+				uses_fauna_ship_sizes = no
+			}
+		}
+	}
+}
+
+arkship_docking_bay = {
+	icon = "GFX_arkship_docking_bay"
+	section = "ARKSHIP_FACTORY_MODULE"
+	construction_days = 180
+	starbase_type = arkship
+	category = sm_utility_cat
+
+	potential = {
+		is_arkship_starbase = yes
+	}
+
+	show_tech_unlock_if = {
+		is_nomadic = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = @arkship_cost_alloys_50
+		}
+
+		upkeep = {
+			energy = @arkship_upkeep_energy_1
+			trade = @arkship_upkeep_trade_4
+		}
+	}
+
+	country_modifier = {
+		country_naval_cap_add = 5
+	}
+
+	station_modifier = {
+		ship_starbase_stockpile_collection_rate_mult = 0.10
+	}
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}
+
+arkship_habitation_module = {
+	icon = "GFX_arkship_habitation_module"
+	section = "ARKSHIP_LIVING_SPACE_MODULE"
+	construction_days = 180
+	starbase_type = arkship
+	category = sm_utility_cat
+
+	potential = {
+		owner? = {
+			OR = {
+				has_technology = tech_housing_2
+				has_country_flag = champions_forge_enclave_country
+			}
+		}
+		is_arkship_starbase = yes
+	}
+
+	show_in_tech = "tech_housing_2"
+
+	show_tech_unlock_if = {
+		is_nomadic = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = @arkship_cost_alloys_200
+			influence = @arkship_cost_influence_25
+			exotic_gases = @arkship_cost_strategic_25
+		}
+
+		upkeep = {
+			energy = @arkship_upkeep_energy_2
+			exotic_gases = @arkship_upkeep_strategic_1
+		}
+	}
+
+	planet_modifier = {
+		planet_max_districts_add = 1
+		pop_environment_tolerance = 0.05
+	}
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}
+
+arkship_sensor_array = {
+	icon = "GFX_arkship_sensor_array"
+	section = "ARKSHIP_SCIENCE_MODULE"
+	construction_days = 180
+	starbase_type = arkship
+	category = sm_utility_cat
+
+	potential = {
+		owner? = {
+			OR = {
+				has_technology = tech_sensors_2
+				has_country_flag = champions_forge_enclave_country
+			}
+		}
+		is_arkship_starbase = yes
+	}
+
+	show_in_tech = "tech_sensors_2"
+
+	show_tech_unlock_if = {
+		is_nomadic = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = @arkship_cost_alloys_100
+			rare_crystals = @arkship_cost_strategic_25
+		}
+
+		upkeep = {
+			energy = @arkship_upkeep_energy_2
+		}
+	}
+	station_modifier = {
+		ship_sensor_range_add = 1
+		ship_hyperlane_range_add = 1
+		science_ship_survey_speed = 0.15
+	}
+	custom_tooltip_with_modifiers = sm_arkship_sensor_array_tt
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}
+
+arkship_mining_array = {
+	icon = "GFX_arkship_mining_array"
+	section = "ARKSHIP_CONSTRUCTION_MODULE"
+	construction_days = 180
+	starbase_type = arkship
+	category = sm_utility_cat
+
+	potential = {
+		owner? = {
+			OR = {
+				has_technology = tech_planetary_engineering
+				has_country_flag = champions_forge_enclave_country
+			}
+		}
+		is_arkship_starbase = yes
+	}
+
+	show_in_tech = "tech_planetary_engineering"
+
+	show_tech_unlock_if = {
+		is_nomadic = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = @arkship_cost_alloys_100
+			volatile_motes = @arkship_cost_strategic_25
+		}
+
+		upkeep = {
+			energy = @arkship_upkeep_energy_2
+		}
+	}
+
+	station_modifier = {
+		show_only_custom_tooltip = no
+		arkship_harvest_resources_produces_mult = 0.05
+	}
+
+	custom_tooltip_with_modifiers = sm_arkship_mining_array_tt
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}
+
+arkship_grand_archive = {
+	icon = "GFX_arkship_grand_archive"
+	section = "ARKSHIP_LIVING_SPACE_MODULE"
+	construction_days = 1800
+	starbase_type = arkship
+	category = sm_utility_cat
+
+	empire_limit = {
+		base = 1
+	}
+
+	potential = {
+		owner? = {
+			has_technology = tech_galactic_archivism
+			has_grand_archive = no
+		}
+		is_arkship_starbase = yes
+	}
+
+	show_in_tech = "tech_galactic_archivism"
+
+	show_tech_unlock_if = {
+		is_nomadic = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = @arkship_cost_alloys_500
+			volatile_motes = @arkship_cost_strategic_100
+		}
+
+		upkeep = {
+			energy = @arkship_upkeep_energy_10
+		}
+	}
+
+	country_modifier = {
+		country_vivarium_max_capacity_add = @grand_archive_vivarium_capacity
+	}
+
+	on_finished = {
+		owner = {
+			if = {
+				limit = { has_country_flag = grand_archive_destroyed }
+				remove_country_flag = grand_archive_destroyed
+			}
+			set_country_flag = has_arkship_grand_archive_module
+			country_event = { id = grand_archive.4120 }
+			country_event = { id = grand_archive.4199 }
+			if = {
+				limit = { has_origin = origin_treasure_hunters }
+				country_event = {
+					id = grand_archive.8090
+					scopes = { from = prev.solar_system }
+				}
+			}
+		}
+	}
+	on_destroyed = {
+		owner = {
+			remove_country_flag = ga_destroyed_contains_space_fauna
+			if = {
+				limit = { num_vivarium_slots > 0 }
+				set_country_flag = ga_destroyed_contains_space_fauna
+				release_all_vivarium_fauna = { LOCATION = prev.solar_system }
+			}
+			set_country_flag = grand_archive_destroyed
+			remove_country_flag = has_arkship_grand_archive_module
+		}
+	}
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}
+
+# Unlocks the player-only arkship_voidlure_* lure actions; ai_weight = 0 until those actions get AI support.
+arkship_voidlure = {
+	icon = "GFX_starbase_voidlure"
+	section = "ARKSHIP_SCIENCE_MODULE"
+	construction_days = 180
+	starbase_type = arkship
+	category = sm_utility_cat
+
+	starbase_limit = {
+		base = 1 modifier = { is_xz_arkship_starbase = yes factor = -1 }
+	}
+
+	potential = {
+		is_arkship_starbase = yes
+		owner? = {
+			OR = {
+				has_tradition = tr_domestication_finish
+				has_origin = origin_primal_calling
+			}
+		}
+	}
+
+	show_tech_unlock_if = {
+		is_nomadic = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	resources = {
+		category = starbase_arkship_upgrades
+		cost = {
+			alloys = @arkship_cost_alloys_100
+		}
+		upkeep = {
+			energy = @arkship_upkeep_energy_2
+		}
+	}
+
+	country_modifier = {
+		country_vivarium_max_capacity_add = 50
+	}
+
+	custom_tooltip_with_modifiers = sm_arkship_voidlure_tt
+
+	scripted_effect_cooldown = @voidlure_action_cooldown
+	scripted_effect_cooldown_flag = voidlure_action_cooldown
+	scripted_effect_cooldown_flag_desc = {
+		text = voidlure_action_cooldown_desc
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+arkship_galactic_hall = {
+	icon = "GFX_arkship_galactic_hall"
+	section = "ARKSHIP_LIVING_SPACE_MODULE"
+	construction_days = 1800
+	starbase_type = arkship
+	category = sm_utility_cat
+
+	empire_limit = {
+		base = 1
+	}
+
+	potential = {
+		owner? = {
+			has_technology = tech_galactic_halls
+			NOT = { has_country_flag = has_arkship_galactic_hall_module }
+		}
+		is_arkship_starbase = yes
+	}
+
+	cannot_fit_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+
+	resources = {
+		category = starbase_galactic_hall_modules
+		cost = {
+			rare_crystals = @arkship_cost_rare_100
+			alloys = @arkship_cost_alloys_1000
+			unity = @arkship_cost_unity_2500
+			influence = @arkship_cost_influence_500
+		}
+
+		upkeep = {
+			energy = @arkship_upkeep_energy_10
+		}
+	}
+
+	# Empire-wide Hall effects, scaled +50% per ideological tech via hall_colony_effect_mult (like the megastructure).
+	# Common (all ethics): base Hall (megastructures/galactic_halls)
+	triggered_country_modifier = {
+		potential = {
+			owner? = { is_gestalt = no }
+		}
+		planet_amenities_add = 1500
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = { is_gestalt = yes }
+		}
+		planet_amenities_no_happiness_add = 1500
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		planetary_ascension_effect_mult = 0.25
+		pop_government_ethic_attraction = 0.5
+		colony_ideological_reach_mult = 0.1
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+
+	# Materialist (galactic_halls_0_materialist + galactic_hall_module_information)
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_materialist = yes }
+				is_gestalt = no
+			}
+		}
+		pop_roboticist_bonus_workforce_mult = 0.15
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_materialist = yes }
+				is_gestalt = yes
+			}
+		}
+		pop_brain_drone_physicist_bonus_workforce_mult = 0.1
+		pop_brain_drone_biologist_bonus_workforce_mult = 0.1
+		pop_brain_drone_engineer_bonus_workforce_mult = 0.1
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_materialist = yes }
+			}
+		}
+		planet_physicists_physics_research_produces_add = @galactic_hall_module_information_research
+		planet_biologists_society_research_produces_add = @galactic_hall_module_information_research
+		planet_engineers_engineering_research_produces_add = @galactic_hall_module_information_research
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	inline_script = {
+		script = megastructures/arkship_hall_chamber_upkeep
+		ETHIC = materialist
+		JOB = researchers
+		CG = 0.25
+		ENERGY = 0.5
+		MINERALS = 0.67
+	}
+
+	# Spiritualist (galactic_halls_0_spiritualist + galactic_hall_module_culture)
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_spiritualist = yes }
+			}
+		}
+		planet_jobs_unity_produces_mult = 0.15
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_spiritualist = yes }
+			}
+		}
+		custom_tooltip = galactic_hall_module_culture_tt
+		country_base_unity_produces_add = @galactic_hall_module_culture_unity
+		multiplier = owner.value:count_owned_pop_hall_scaled_mult
+	}
+	inline_script = {
+		script = megastructures/arkship_hall_chamber_upkeep
+		ETHIC = spiritualist
+		JOB = pops
+		CG = 0.25
+		ENERGY = 0.5
+		MINERALS = 0.67
+	}
+
+	# Militarist (galactic_halls_0_militarist + galactic_hall_module_defense)
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_militarist = yes }
+			}
+		}
+		planet_soldiers_upkeep_mult = -0.15
+		planet_metallurgists_alloys_produces_add = 0.5
+		planet_soldiers_unity_produces_add = 1.0
+		planet_metallurgists_minerals_upkeep_add = 1.0
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+
+	# Pacifist (galactic_halls_0_pacifist + galactic_hall_module_peace)
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_pacifist = yes }
+				is_gestalt = no
+			}
+		}
+		pop_happiness = 0.1
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_pacifist = yes }
+				is_gestalt = yes
+			}
+		}
+		planet_stability_add = 4
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_pacifist = yes }
+			}
+		}
+		empire_size_colonies_mult = -0.25
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+
+	# Authoritarian (galactic_halls_0_authoritarian + galactic_hall_module_truth)
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_authoritarian = yes }
+				is_gestalt = no
+			}
+		}
+		pop_cat_ruler_bonus_workforce_mult = 0.15
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = {
+					is_authoritarian = yes
+				}
+				is_gestalt = yes
+			}
+		}
+		planet_pops_complex_drones_upkeep_mult = -0.05
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_authoritarian = yes }
+			}
+		}
+		planet_enforcers_unity_produces_add = 1.5
+		planet_enforcers_energy_upkeep_add = 0.5
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+
+	# Egalitarian (galactic_halls_0_egalitarian + galactic_hall_module_welfare)
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_egalitarian = yes }
+				is_gestalt = no
+			}
+		}
+		pop_political_power = 0.25
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_egalitarian = yes }
+				is_gestalt = yes
+			}
+		}
+		pop_logistics_drone_bonus_workforce_mult = 0.15
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_egalitarian = yes }
+			}
+		}
+		custom_tooltip = galactic_hall_module_welfare_tt
+		country_base_trade_produces_add = @galactic_hall_module_welfare_trade
+		multiplier = owner.value:count_owned_pop_hall_scaled_mult
+	}
+	inline_script = {
+		script = megastructures/arkship_hall_chamber_upkeep
+		ETHIC = egalitarian
+		JOB = pops
+		CG = 0.25
+		ENERGY = 0.5
+		MINERALS = 0.67
+	}
+
+	# Xenophobe (galactic_halls_0_xenophobe + galactic_hall_module_propagation)
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_xenophobe = yes }
+			}
+		}
+		logistic_growth_mult = 0.1
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_xenophobe = yes }
+			}
+		}
+		custom_tooltip = galactic_hall_module_propagation_tt
+		planet_pop_assembly_add = @galactic_hall_module_propagation_assembly
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+
+	# Xenophile (galactic_halls_0_xenophile + galactic_hall_module_integration)
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				ideology? = { is_xenophile = yes }
+			}
+		}
+		planet_jobs_trade_produces_mult = 0.15
+		planet_pops_upkeep_mult = -0.10
+		multiplier = owner.value:scripted_modifier_mult|MODIFIER|hall_colony_effect_mult|
+	}
+
+	# Xenophobe nomads mount the Propagation chamber, which flags the empire like the megastructure module does
+	on_finished = {
+		owner = {
+			set_country_flag = has_arkship_galactic_hall_module
+			if = {
+				limit = { ideology? = { is_xenophobe = yes } }
+				set_country_flag = has_hall_module_propagation
+			}
+		}
+	}
+	on_destroyed = {
+		owner = {
+			clear_arkship_galactic_hall_flags = yes
+		}
+	}
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}

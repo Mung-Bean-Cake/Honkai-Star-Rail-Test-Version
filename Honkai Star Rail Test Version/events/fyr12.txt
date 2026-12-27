@@ -1,0 +1,36 @@
+namespace = fyrmap
+# Wait for all start effects (now the 70-system template) to finish.
+country_event = {
+    id = fyrmap.1
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { has_origin = origin_xz_abundance_war }
+    immediate = { country_event = { id = fyrmap.12 days = 1 } }
+}
+# Explicit migration for existing games. Never runs on save load.
+country_event = {
+    id = fyrmap.12
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { has_origin = origin_xz_abundance_war }
+    immediate = {
+        if = {
+            limit = {
+                has_global_flag = f7_live
+                NOT = { has_global_flag = fyrlane_done }
+                count_system = { limit = { has_star_flag = f7_territory } count = 30 }
+                count_system = {
+                    limit = {
+                        NOR = { has_star_flag = f7_territory has_star_flag = f7_pass has_star_flag = f7_sky }
+                        any_neighbor_system = { has_star_flag = f7_territory }
+                    }
+                    count <= 3
+                }
+            }
+            # The old random rebuild produced crossing lanes. The fixed template in
+            # f7_region now creates this graph itself and sets fyrlane_done.
+            log = "FYR12: legacy random lane rebuild disabled; fixed template owns the network"
+        }
+        else = { log = "FYR12: already applied or cluster modified, no changes" }
+    }
+}

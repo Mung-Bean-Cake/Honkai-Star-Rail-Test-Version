@@ -1,0 +1,318 @@
+# Spatial proximity graph. A third core star blocks a lane only if both
+# alternative legs are in strictly shorter distance bands. This preserves
+# connectivity even when a whole group is more than 50 units away.
+fyrlane_test = {
+    if = {
+        limit = {
+            NOT = {
+                any_system = {
+                    has_star_flag = f7_territory
+                    NOR = { is_same_value = event_target:fyrlane_a is_same_value = event_target:fyrlane_b }
+                    distance = { source = event_target:fyrlane_a type = euclidean max_distance <= $LOW$ }
+                    distance = { source = event_target:fyrlane_b type = euclidean max_distance <= $LOW$ }
+                }
+            }
+        }
+        add_hyperlane = { from = this to = event_target:fyrlane_a }
+    }
+}
+fyrlane_pair = {
+    save_event_target_as = fyrlane_b
+    if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 2 } }
+        add_hyperlane = { from = this to = event_target:fyrlane_a }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 4 } }
+        fyrlane_test = { LOW = 2 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 6 } }
+        fyrlane_test = { LOW = 4 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 8 } }
+        fyrlane_test = { LOW = 6 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 10 } }
+        fyrlane_test = { LOW = 8 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 12 } }
+        fyrlane_test = { LOW = 10 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 14 } }
+        fyrlane_test = { LOW = 12 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 16 } }
+        fyrlane_test = { LOW = 14 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 18 } }
+        fyrlane_test = { LOW = 16 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 20 } }
+        fyrlane_test = { LOW = 18 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 22 } }
+        fyrlane_test = { LOW = 20 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 24 } }
+        fyrlane_test = { LOW = 22 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 26 } }
+        fyrlane_test = { LOW = 24 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 28 } }
+        fyrlane_test = { LOW = 26 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 30 } }
+        fyrlane_test = { LOW = 28 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 32 } }
+        fyrlane_test = { LOW = 30 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 34 } }
+        fyrlane_test = { LOW = 32 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 36 } }
+        fyrlane_test = { LOW = 34 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 38 } }
+        fyrlane_test = { LOW = 36 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 40 } }
+        fyrlane_test = { LOW = 38 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 42 } }
+        fyrlane_test = { LOW = 40 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 44 } }
+        fyrlane_test = { LOW = 42 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 46 } }
+        fyrlane_test = { LOW = 44 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 48 } }
+        fyrlane_test = { LOW = 46 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 50 } }
+        fyrlane_test = { LOW = 48 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 55 } }
+        fyrlane_test = { LOW = 50 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 60 } }
+        fyrlane_test = { LOW = 55 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 65 } }
+        fyrlane_test = { LOW = 60 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 70 } }
+        fyrlane_test = { LOW = 65 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 80 } }
+        fyrlane_test = { LOW = 70 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 90 } }
+        fyrlane_test = { LOW = 80 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 100 } }
+        fyrlane_test = { LOW = 90 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 120 } }
+        fyrlane_test = { LOW = 100 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 140 } }
+        fyrlane_test = { LOW = 120 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 160 } }
+        fyrlane_test = { LOW = 140 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 190 } }
+        fyrlane_test = { LOW = 160 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 230 } }
+        fyrlane_test = { LOW = 190 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 280 } }
+        fyrlane_test = { LOW = 230 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 350 } }
+        fyrlane_test = { LOW = 280 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 450 } }
+        fyrlane_test = { LOW = 350 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 600 } }
+        fyrlane_test = { LOW = 450 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 800 } }
+        fyrlane_test = { LOW = 600 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 1100 } }
+        fyrlane_test = { LOW = 800 }
+    }
+    else_if = {
+        limit = { distance = { source = event_target:fyrlane_a type = euclidean max_distance <= 1600 } }
+        fyrlane_test = { LOW = 1100 }
+    }
+    else = { fyrlane_test = { LOW = 1600 } }
+}
+# Search from core stars outwards. Keep both ends distinct between gates.
+fyrlane_gate_band = {
+    if = {
+        limit = { NOT = { exists = event_target:$OUT$ } }
+        every_system = {
+            limit = { has_star_flag = f7_territory NOT = { has_star_flag = fyrlane_port } }
+            if = {
+                limit = { NOT = { exists = event_target:$OUT$ } }
+                save_event_target_as = fyrlane_origin
+                random_system = {
+                    limit = {
+                        NOR = {
+                            has_star_flag = f7_territory has_star_flag = f7_pass has_star_flag = f7_sky
+                            has_star_flag = fyrlane_port has_star_flag = f7_ark
+                            has_star_flag = sealed_system has_star_flag = sealed_entry_system
+                            has_star_flag = crisis_spawn_exclude has_star_flag = antique_threat_system
+                            has_star_flag = lcluster has_star_flag = hostile_system has_star_flag = guardian
+                        }
+                        distance = { source = event_target:fyrlane_origin type = euclidean max_distance <= $RANGE$ }
+                        OR = {
+                            has_star_flag = fyrlane_previous
+                            AND = {
+                                has_owner = no
+                                any_neighbor_system = { NOT = { has_star_flag = f7_territory } }
+                                NOT = { any_system_planet = { is_colony = yes } }
+                            }
+                        }
+                    }
+                    save_event_target_as = $OUT$
+                    set_star_flag = fyrlane_port
+                    event_target:fyrlane_origin = {
+                        save_event_target_as = $IN$
+                        set_star_flag = fyrlane_port
+                    }
+                }
+            }
+        }
+    }
+}
+fyrlane_gate = {
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 12 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 16 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 20 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 25 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 30 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 35 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 40 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 45 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 50 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 60 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 75 }
+    fyrlane_gate_band = { IN = $IN$ OUT = $OUT$ RANGE = 100 }
+    if = {
+        limit = { NOT = { exists = event_target:$OUT$ } }
+        random_system = {
+            limit = { has_star_flag = fyrlane_previous NOT = { has_star_flag = fyrlane_port } }
+            save_event_target_as = $OUT$
+            set_star_flag = fyrlane_port
+            random_neighbor_system = {
+                limit = { has_star_flag = f7_territory }
+                save_event_target_as = $IN$
+                set_star_flag = fyrlane_port
+            }
+        }
+    }
+}
+fyrlane_rebuild = {
+    every_system = {
+        limit = {
+            NOR = { has_star_flag = f7_territory has_star_flag = f7_pass has_star_flag = f7_sky }
+            any_neighbor_system = { has_star_flag = f7_territory }
+        }
+        set_star_flag = fyrlane_previous
+    }
+    fyrlane_gate = { IN = fyrlane_inner1 OUT = fyrlane_outer1 }
+    fyrlane_gate = { IN = fyrlane_inner2 OUT = fyrlane_outer2 }
+    fyrlane_gate = { IN = fyrlane_inner3 OUT = fyrlane_outer3 }
+    if = {
+        limit = {
+            exists = event_target:fyrlane_inner1 exists = event_target:fyrlane_outer1
+            exists = event_target:fyrlane_inner2 exists = event_target:fyrlane_outer2
+            exists = event_target:fyrlane_inner3 exists = event_target:fyrlane_outer3
+        }
+        set_spawn_system_batch = begin
+        every_system = {
+            limit = { has_star_flag = f7_territory }
+            save_event_target_as = fyrlane_a
+            every_system = {
+                limit = {
+                    OR = { has_star_flag = fyrlane_previous has_star_flag = f7_territory }
+                    NOT = { has_star_flag = fyrlane_seen }
+                    NOT = { is_same_value = event_target:fyrlane_a }
+                    has_hyperlane_to = event_target:fyrlane_a
+                }
+                remove_hyperlane = { from = this to = event_target:fyrlane_a }
+            }
+            set_star_flag = fyrlane_seen
+        }
+        every_system = {
+            limit = { has_star_flag = f7_territory }
+            save_event_target_as = fyrlane_a
+            remove_star_flag = fyrlane_seen
+            every_system = {
+                limit = { has_star_flag = fyrlane_seen }
+                fyrlane_pair = yes
+            }
+        }
+        event_target:fyrlane_inner1 = { add_hyperlane = { from = this to = event_target:fyrlane_outer1 } }
+        event_target:fyrlane_inner2 = { add_hyperlane = { from = this to = event_target:fyrlane_outer2 } }
+        event_target:fyrlane_inner3 = { add_hyperlane = { from = this to = event_target:fyrlane_outer3 } }
+        set_spawn_system_batch = end
+        set_global_flag = fyrlane_done
+        log = "FYR12: rebuilt core network and three gates"
+    }
+    every_system = {
+        limit = { OR = { has_star_flag = fyrlane_previous has_star_flag = fyrlane_port } }
+        remove_star_flag = fyrlane_previous
+        remove_star_flag = fyrlane_port
+    }
+}

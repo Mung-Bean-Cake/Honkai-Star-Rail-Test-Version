@@ -1,0 +1,266 @@
+namespace = xzaw_start
+country_event = {
+ id = xzaw_start.1
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = {
+  has_country_flag = xzr_pending
+  has_origin = origin_xz_abundance_war
+  NOT = { has_country_flag = xzr_complete }
+ }
+ immediate = {
+  log = "XZAW start or retry"
+  if = {
+   limit = { NOT = { any_owned_design = { is_ship_size = xz_arkship_tier_1 } } }
+   refresh_auto_generated_ship_designs = yes
+  }
+  if = {
+   limit = { NOT = { any_owned_design = { is_ship_size = xz_arkship_tier_1 } } }
+   log = "XZAW missing tier 1 design after refresh"
+   if = {
+    limit = { NOT = { has_technology = tech_military_arkship } }
+    give_technology = { tech = tech_military_arkship message = no }
+    refresh_auto_generated_ship_designs = yes
+   }
+  }
+  if = {
+   limit = {
+    exists = capital_scope.solar_system
+    any_owned_design = { is_ship_size = xz_arkship_tier_1 }
+   }
+   if = {
+    limit = { NOT = { any_owned_ship = { has_ship_flag = xzr_luofu } } }
+    if = {
+     limit = { capital_scope = { ship? = { is_ship_size = xz_arkship_tier_1 } } }
+     capital_scope = { ship = { xzr32_init_luofu = yes } }
+    }
+    else = {
+     capital_scope = {
+      ship? = {
+       if = {
+        limit = { is_arkship_ship = yes is_xz_arkship = no }
+        set_ship_flag = xzr_old_home
+       }
+      }
+      solar_system = { xzr32_create_luofu = yes }
+     }
+    }
+   }
+   random_owned_ship = {
+    limit = { has_ship_flag = xzr_luofu is_xz_arkship = yes colony = { pop_amount > 0 } }
+    colony = { set_capital = yes }
+   }
+   if = {
+    limit = {
+     any_owned_ship = {
+      has_ship_flag = xzr_luofu
+      is_xz_arkship = yes
+      colony = { is_capital = yes pop_amount > 0 has_district = district_xz_sky }
+     }
+    }
+    set_country_flag = starting_xz_arkship
+    set_country_flag = starting_military_arkship
+    remove_country_flag = starting_civilian_arkship
+    remove_country_flag = starting_science_arkship
+    xzr32_outlying_fanghu = yes
+    xzr32_outlying_xuling = yes
+    xzr32_outlying_yaoqing = yes
+    xzr32_outlying_zhuming = yes
+    xzr32_outlying_yuque = yes
+    if = {
+     limit = {
+      any_owned_ship = { is_xz_arkship = yes has_ship_flag = xzr_luofu colony = { pop_amount > 0 } }
+      any_owned_ship = { is_xz_arkship = yes has_ship_flag = xzr_fanghu colony = { pop_amount > 0 } }
+      any_owned_ship = { is_xz_arkship = yes has_ship_flag = xzr_xuling colony = { pop_amount > 0 } }
+      any_owned_ship = { is_xz_arkship = yes has_ship_flag = xzr_yaoqing colony = { pop_amount > 0 } }
+      any_owned_ship = { is_xz_arkship = yes has_ship_flag = xzr_zhuming colony = { pop_amount > 0 } }
+      any_owned_ship = { is_xz_arkship = yes has_ship_flag = xzr_yuque colony = { pop_amount > 0 } }
+     }
+     # Only remove the original temporary home during a new start.
+     if = {
+      limit = { has_country_flag = xzr32_new_start }
+    every_owned_ship = {
+     limit = { has_ship_flag = xzr_old_home is_xz_arkship = no colony = { is_capital = no } }
+     fleet = { unassign_leader = this }
+     delete_ship = { target = this kill_leader = no }
+    }
+     }
+     xz_r3_sync = yes
+     set_country_flag = xzr_complete
+     remove_country_flag = xzr32_new_start
+     log = "XZAW six populated arks verified, Luofu capital"
+     remove_country_flag = xzr_pending
+    }
+   }
+  }
+ }
+}
+
+country_event = {
+ id = xzaw_start.2
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = { is_nomadic = yes NOT = { has_origin = origin_xz_abundance_war } }
+ immediate = {
+  every_owned_ship = {
+   limit = { is_xz_arkship = yes exists = colony }
+   colony = { xzr_seed_sky = yes }
+  }
+ }
+}
+ship_event = {
+ id = xzaw_start.3
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = { is_xz_arkship = yes exists = colony }
+ immediate = { colony = { xzr_seed_sky = yes } }
+}
+country_event = {
+    id = xzaw_start.10
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_origin = origin_xz_abundance_war
+        NOT = { has_country_flag = xzr_granted }
+    }
+    immediate = {
+
+        # [xzaw_update] HSR Path system initialization for the Xianzhou prequel origin.
+        # Reuses HSR's Path setup without copying its fleets, districts or tech list.
+        if = {
+            limit = { NOT = { has_country_flag = xzaw_hsr_path_initialized } }
+            xzaw_init_hsr_path = yes
+        }
+
+        give_technology = { tech = tech_robotic_workers message = no }
+        give_technology = { tech = tech_powered_exoskeletons message = no }
+        give_technology = { tech = tech_robomodding message = no }
+        give_technology = { tech = tech_droid_workers message = no }
+        give_technology = { tech = tech_synthetic_workers message = no }
+        give_technology = { tech = tech_integrated_cybernetics message = no }
+        give_technology = { tech = tech_robomodding_points_1 message = no }
+        give_technology = { tech = tech_robot_assembly_complex message = no }
+        give_technology = { tech = tech_robomodding_points_2 message = no }
+        give_technology = { tech = tech_frontier_health message = no }
+        give_technology = { tech = tech_genome_mapping message = no }
+        give_technology = { tech = tech_vitality_boosters message = no }
+        give_technology = { tech = tech_epigenetic_triggers message = no }
+        give_technology = { tech = tech_cloning message = no }
+        give_technology = { tech = tech_gene_banks message = no }
+        give_technology = { tech = tech_gene_seed_purification message = no }
+        give_technology = { tech = tech_morphogenetic_field_mastery message = no }
+        give_technology = { tech = tech_gene_tailoring message = no }
+        give_technology = { tech = tech_glandular_acclimation message = no }
+        give_technology = { tech = tech_gene_expressions message = no }
+        give_technology = { tech = tech_mega_engineering message = no }
+        give_technology = { tech = tech_science_arkship message = no }
+        add_research_option = tech_galactic_archivism
+        # [xzaw_update] Xianzhou weapon technologies available from turn one.
+        add_research_option = tech_xzaw_yunlou_changgong
+        add_research_option = tech_xzaw_zhulang_feisuo
+        set_policy = {
+            policy = artificial_intelligence_policy
+            option = ai_full_rights
+        }
+        add_modifier = { modifier = xzaw_start_20y years = 20 }
+
+
+        set_country_flag = xzr_granted
+        set_country_flag = xzr_pending
+        set_timed_country_flag = { flag = xzr32_new_start days = 35 }
+        give_technology = { tech = tech_military_arkship message = no }
+        # Auto-design refresh is deliberately deferred until after the stockpile grant below:
+        # high-tier vanilla utilities have zero AI weight while a required resource stockpile is empty.
+        # [xzaw_update] Fill all standard capped stockpiles to their current storage caps on game start.
+        # Uncapped resources (unity, research, nanites, biomass) are intentionally unchanged.
+        add_resource = {
+            energy = 1000000
+            minerals = 1000000
+            food = 1000000
+            consumer_goods = 1000000
+            alloys = 1000000
+            trade = 1000000
+            influence = 1000000
+            volatile_motes = 1000000
+            exotic_gases = 1000000
+            rare_crystals = 1000000
+            sr_living_metal = 1000000
+            sr_zro = 1000000
+            sr_dark_matter = 1000000
+            minor_artifacts = 1000000
+            astral_threads = 1000000
+        }
+        # Now all granted technologies and special-resource stockpiles exist: generate the
+        # Xianzhou auto designs with the full set of high-tier component options available.
+        refresh_auto_generated_ship_designs = yes
+        # New-game opening: High map knowledge outside the Fengrao cluster and
+        # silent two-way communications with every other existing country.
+        xzaw_grant_initial_galaxy_map = yes
+        xzaw_establish_initial_galaxy_contacts = yes
+        country_event = { id = xzaw_start.1 }
+        country_event = { id = xzaw_start.1 days = 1 }
+        country_event = { id = xzaw_start.1 days = 7 }
+        country_event = { id = xzaw_start.1 days = 30 }
+    }
+}
+
+country_event = {
+ id = xzaw_start.42
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = {
+  has_country_flag = xzr_pending
+  has_origin = origin_xz_abundance_war
+  NOT = { has_country_flag = xzr_complete }
+  years_passed < 1
+ }
+ immediate = {
+  country_event = { id = xzaw_start.1 }
+ }
+}
+
+country_event = {
+ id = xzaw_start.60
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = {
+  has_origin = origin_xz_abundance_war
+  has_technology = tech_strike_craft_3
+  NOT = { has_country_flag = xzaw_yufeng_option_added }
+  NOT = { has_technology = tech_xzaw_yufeng_xiangying }
+ }
+ immediate = {
+  add_research_option = tech_xzaw_yufeng_xiangying
+  set_country_flag = xzaw_yufeng_option_added
+ }
+}
+
+country_event = {
+    id = xzaw_start.62
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_origin = origin_xz_abundance_war
+        NOT = { has_country_flag = xzaw_hsr_path_initialized }
+        is_variable_set = hsr_shell_page
+    }
+    immediate = {
+        xzaw_init_hsr_path = yes
+    }
+}
+
+country_event = {
+    id = xzaw_start.63
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_origin = origin_xz_abundance_war
+        has_tradition = tr_xzaw_infi_war_factory
+        NOT = { has_technology = tech_xzaw_fanxing_yuzu }
+        NOT = { has_country_flag = xzaw_fanxing_option_granted }
+    }
+    immediate = {
+        add_research_option = tech_xzaw_fanxing_yuzu
+        set_country_flag = xzaw_fanxing_option_granted
+    }
+}

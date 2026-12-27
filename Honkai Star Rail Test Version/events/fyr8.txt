@@ -1,0 +1,187 @@
+namespace = fyrcoal
+country_event = {
+    id = fyrcoal.1
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { is_country_type = f7_wing NOT = { has_country_flag = fyrcoal_green } }
+    immediate = {
+        change_country_flag = {
+            icon = { category = "special" file = "fyr11_tree.dds" }
+            background = { category = "backgrounds" file = "00_solid.dds" }
+            colors = { "green" "green" "null" "null" }
+        }
+        set_country_flag = fyrcoal_green
+    }
+}
+country_event = {
+    id = fyrcoal.2
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        is_country_type = f7_pack
+        has_global_flag = f7_live
+        years_passed >= 30
+        NOT = { has_global_flag = fyrcoal_done }
+        exists = event_target:f7_pack
+        exists = event_target:f7_wing
+        any_system = { f9_home = yes }
+        # Target is specifically the Xianzhou ark Fanghu (the ship carrying the unique xzr_fanghu flag).
+        any_country = { has_origin = origin_xz_abundance_war any_owned_ship = { has_ship_flag = xzr_fanghu is_xz_arkship = yes exists = fleet } }
+    }
+    immediate = {
+        random_country = {
+            limit = { has_origin = origin_xz_abundance_war any_owned_ship = { has_ship_flag = xzr_fanghu is_xz_arkship = yes exists = fleet } }
+            save_global_event_target_as = fyrcoal_defender
+            random_owned_ship = {
+                limit = { has_ship_flag = xzr_fanghu is_xz_arkship = yes exists = fleet }
+                save_global_event_target_as = fyrcoal_target
+                # Store direct targets at selection time. Do not re-resolve an indirect
+                # event_target:x.fleet expression on every order for this planet-carrier.
+                solar_system = { save_global_event_target_as = fyrcoal_target_system }
+                fleet = { save_global_event_target_as = fyrcoal_target_fleet }
+            }
+        }
+        random_system = { limit = { f9_home = yes } save_event_target_as = fyrcoal_spawn }
+        set_global_flag = fyrcoal_done
+        set_global_flag = fyrcoal_active
+        if = { limit = { has_global_flag = f9_attack } f9_stop = yes }
+        every_playable_country = {
+            limit = { is_ai = no has_origin = origin_xz_abundance_war }
+            country_event = { id = fyrcoal.3 }
+        }
+        fyrcoal_muster = yes
+        fyrcoal_orders = yes
+        # Daily coalition controller (one chain only): keep orders attached to the stored
+        # fleet, detect Fanghu disabled / coalition destroyed and switch to total invasion.
+        set_global_flag = fyrcoal_poll_running
+        event_target:f7_pack = { country_event = { id = fyrcoal.4 days = 1 } }
+    }
+}
+country_event = {
+    id = fyrcoal.3
+    title = fyrcoal.3.name
+    desc = fyrcoal.3.desc
+    picture = GFX_evt_fyrcoal
+    show_sound = event_red_alert
+    location = event_target:fyrcoal_target
+    is_triggered_only = yes
+    option = { name = fyrcoal.3.a }
+}
+country_event = {
+    id = fyrcoal.4
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { has_global_flag = fyrcoal_active }
+    immediate = {
+        if = {
+            limit = {
+                exists = event_target:fyrcoal_target
+                event_target:fyrcoal_target = { has_ship_flag = xzr_fanghu is_xz_arkship = yes is_disabled = no exists = fleet }
+                # Continue only while at least one committed sortie ship remains: destroyed
+                # ships no longer exist; a disengaged/MIA ship is marked sortie_out by the
+                # on-action handlers below. A merely disabled ship is still alive and not
+                # "destroyed or disengaged", so it keeps the siege active until it recovers
+                # or is actually destroyed/disengaged.
+                any_country = {
+                    f7_side = yes
+                    any_owned_ship = {
+                        has_ship_flag = fyrcoal_sortie
+                        NOT = { has_ship_flag = fyrcoal_sortie_out }
+                    }
+                }
+            }
+            fyrcoal_orders = yes
+            event_target:f7_pack = { country_event = { id = fyrcoal.4 days = 1 } }
+        }
+        else = {
+            remove_global_flag = fyrcoal_active
+            remove_global_flag = fyrcoal_poll_running
+            # Siege ends either because Fanghu was disabled/lost OR because no mobile
+            # military fleet of either coalition partner remains. In both cases shift the
+            # war state to total invasion; the monthly war controller will launch it.
+            set_global_flag = f7_total_invasion
+            every_country = {
+                limit = { f7_side = yes }
+                every_owned_fleet = {
+                    limit = { OR = { has_fleet_flag = fyrcoal_joined has_fleet_flag = f7_mission } }
+                    remove_fleet_flag = fyrcoal_joined
+                    remove_fleet_flag = fyrcoal_striking
+                    remove_fleet_flag = fyrcoal_strike_waiting
+                    remove_fleet_flag = f7_mission
+                    remove_auto_move_target = yes
+                    clear_orders = yes
+                    if = { limit = { is_in_combat = no } f9_return = yes }
+                }
+            }
+            every_country = {
+                limit = { f7_side = yes }
+                every_owned_ship = {
+                    remove_ship_flag = fyrcoal_sortie
+                    remove_ship_flag = fyrcoal_sortie_out
+                }
+            }
+            clear_global_event_target = fyrcoal_target
+            clear_global_event_target = fyrcoal_target_fleet
+            clear_global_event_target = fyrcoal_target_system
+            clear_global_event_target = fyrcoal_defender
+            clear_global_event_target = fyrcoal_lead
+            clear_global_event_target = fyrcoal_spawn
+        }
+    }
+}
+
+# Individual ships that disengage from battle count as out of the coalition sortie.
+# Vanilla on-action comments: ROOT is the owner country; FROMFROM / FROMFROMFROM are ships.
+country_event = {
+    id = fyrcoal.5
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { exists = fromfrom fromfrom = { has_ship_flag = fyrcoal_sortie } }
+            fromfrom = { set_ship_flag = fyrcoal_sortie_out }
+        }
+        if = {
+            limit = { exists = fromfromfrom fromfromfrom = { has_ship_flag = fyrcoal_sortie } }
+            fromfromfrom = { set_ship_flag = fyrcoal_sortie_out }
+        }
+    }
+}
+# A fleet going MIA has left the battle. Mark all tagged ships in it as out.
+fleet_event = {
+    id = fyrcoal.6
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        every_owned_ship = {
+            if = { limit = { has_ship_flag = fyrcoal_sortie } set_ship_flag = fyrcoal_sortie_out }
+        }
+    }
+}
+
+namespace = fyrjd
+country_event = {
+    id = fyrjd.4
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        is_country_type = f7_pack
+        exists = fromfrom
+        fromfrom = { is_ship_size = fyr8_jidu NOT = { has_ship_flag = fyrjd_cleanup } }
+    }
+    immediate = {
+        every_playable_country = {
+            limit = { is_ai = no has_origin = origin_xz_abundance_war }
+            country_event = { id = fyrjd.11 }
+        }
+    }
+}
+country_event = {
+    id = fyrjd.11
+    title = fyrjd.11.name
+    desc = fyrjd.11.desc
+    picture = GFX_evt_fyrjd_escape
+    is_triggered_only = yes
+    option = { name = fyrjd.11.a }
+}
+

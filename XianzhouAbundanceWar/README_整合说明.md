@@ -1,0 +1,22 @@
+﻿# 仙舟联盟前传：丰饶民战争 × 崩坏：星穹铁道测试版 — GitHub 整合分支
+
+## 基线与交付形态
+
+- 整合基线：`256d8eed113f113280db3f8135c59623316ebdc0` — `完结撒花`（2026-12-27 上传前再次 fetch；本提交已 rebase 到该最新 main）。
+- 本仓库是在该提交之上的单提交分支 `feature/xianzhou-abundance-integration`，未推送、未改写 `main`。
+- 上游原有 3886 个跟踪文件全部保留（其中1个定义文件经下方冲突合并）。原安装版工作树共947文件：去掉与上游同名的 descriptor/thumbnail 后并入944个新模组文件，另1个 NGameplay 补丁合并进上游文件；因此本提交相对基线为 947 A + 1 M = 948 个文件。模组身份仍为上游测试版，本整合是上游内容的超集。
+- 未把 `install_patch.ps1`、旧补丁 zip、临时诊断日志或 staged 副本当作模组内容提交。
+
+## 适配时的实际冲突处理
+
+1. **`common/defines/NGameplay`**：上游 `DOT_SR_defines.txt` 设置领袖等级/特质上限，我方旧 `zz_xz_ark.txt` 只设置 `DEFAULT_MAX_DISTRICTS_PER_PLANET = 12`。已将后者合入上游文件并移除我方重复定义，避免最后加载者覆盖上游定义的风险。
+2. **`DOT_SR_HUMAN1_STRIKEFORCE` 本地化键**：双方各有一个同名键。已将我方两语言键改名为 `FYR7_XZ_EXPEDITIONARY_STRIKEFORCE`（本模组名称、文本不变），上游舰队名保持原样。
+3. **`has_nomads_dlc` / `nomad_can_settle_trigger`**：上游最新版把可用起源限定为 `origin_astral_express` 与 `origin_Xianzhou`；我方旧复制版是宽泛原版条件且会按文件顺序覆盖上游。已在我方 `09_scripted_triggers_nomads.txt` 保留上游限定逻辑并加入 `origin_xz_abundance_war`。
+4. **后期兼容层**：我方已有的 `zzzz_xz42_arkship.txt` 会委托 `is_civilian/science/military_arkship` 等上游分类器，并补充仙舟三阶舰；`~~~~_xzaw_titan_jiongxing_port.txt` 为晚加载的 Titan/Juggernaut 建造兼容层，已保留其上游分支与仙舟樛星港条件。未删除上游 `~~~_00_compatibility_scripted_triggers.txt`；若实机发现加载顺序不符，应把上述两个仙舟兼容文件排在 `~~~` 之后验证。
+5. 其余同名 `on_actions` 键是 Stellaris 的多文件合并入口，不是覆盖；本地化语言根 `l_english/l_simp_chinese` 同理。双方事件命名空间、事件 ID 与独特内容键无交集。
+
+## 验证与边界
+
+- 本分支是**可提交 GitHub 的整合候选**，已做静态校验：路径/大小写冲突、文本括号、文件编码、关键资源引用与冲突合并检查。未替用户 push，也未进行实机双模组回归；上游本身有 2.6GB 游戏资产，GitHub 普通仓库体积限制/是否采用 LFS 由上游仓库既定策略决定。
+- 需要进一步运行时验收的重点：上游 `has_nomads_dlc` 限定是否影响本模组旧式游牧事件、既有 `fyr7` 月脉冲与上游月脉冲同时启用后的性能、两套仙舟内容在游戏内的叙事/UI重叠。当前整合保留两套内容并存，没有删除或重写上游玩法。
+- 完整开发变更史与功能说明见 `XianzhouAbundanceWar/补丁与开发记录.md`；屏蔽原版方舟事件明细见同目录。

@@ -1,0 +1,68 @@
+xz54_jiongxing_port = {
+ icon = "GFX_xz54_jiongxing_port"
+ section = "XZ54_JIONGXING_PORT"
+ construction_days = @arkship_spinal_mount_build_time
+ starbase_type = arkship
+ category = sm_spinal_cat
+ potential = {
+  is_xz_arkship_starbase = yes
+ }
+ fits_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+ resources = {
+  category = starbase_arkship_upgrades
+  cost = {
+   alloys = @arkship_cost_alloys_5000
+   volatile_motes = @arkship_cost_strategic_500
+   unity = @arkship_cost_unity_500
+  }
+  upkeep = {
+   energy = @arkship_upkeep_energy_5
+   volatile_motes = @arkship_upkeep_strategic_2
+  }
+ }
+ station_modifier = {
+  starbase_shipyard_capacity_add = 20
+  starbase_shipyard_build_speed_mult = 5.00
+ }
+ on_finished = { set_ship_construction_type = starbase_shipyard }
+ on_destroyed = {
+  if = {
+   limit = {
+    has_starbase_module = arkship_beastport
+    NOT = { has_starbase_module = xz54_jiongxing_port }
+    NOT = { has_starbase_module = arkship_engineering_bay }
+   }
+   set_ship_construction_type = starbase_beastport
+  }
+ }
+ custom_tooltip = sm_xz54_jiongxing_port_tt
+ ai_weight = { weight = 100 }
+}
+
+xz54_kanyun_mirror = {
+ icon = "GFX_xz54_kanyun_mirror"
+ section = "XZ54_KANYUN_MIRROR"
+ construction_days = @arkship_spinal_mount_build_time
+ starbase_type = arkship
+ category = sm_spinal_cat
+ potential = {
+  is_xz_arkship_starbase = yes
+  owner? = { has_technology = tech_xzaw_xz_thunder_crossbow_titan }
+ }
+ fits_on_slots = { spinal_mount_1 spinal_mount_2 spinal_mount_3 spinal_mount_4 }
+ resources = {
+  category = starbase_arkship_upgrades
+  cost = {
+   alloys = @arkship_cost_alloys_5000
+   rare_crystals = @arkship_cost_strategic_500
+   unity = @arkship_cost_unity_500
+  }
+ }
+ show_in_tech = "tech_xzaw_xz_thunder_crossbow_titan"
+ component_set = "xzaw_thunder_crossbow_titan"
+ show_component_tooltips = yes
+ station_modifier = { ship_weapon_damage = 3.00 }
+ custom_tooltip = sm_xz54_kanyun_mirror_tt
+ ai_weight = { weight = 100 }
+}
+

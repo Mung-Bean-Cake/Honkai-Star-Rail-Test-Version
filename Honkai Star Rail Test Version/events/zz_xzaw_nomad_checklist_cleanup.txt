@@ -1,0 +1,15 @@
+namespace = xzaw_nomad_checklist_cleanup
+
+# One-time single-player load scrub for saves that already had the vanilla
+# onboarding checklist active. This is event-driven, not a monthly pulse.
+event = {
+    id = xzaw_nomad_checklist_cleanup.1
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        every_country = {
+            limit = { has_origin = origin_xz_abundance_war }
+            xzaw_clear_nomad_onboarding_checklist = yes
+        }
+    }
+}

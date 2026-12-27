@@ -1,0 +1,33 @@
+namespace = xzluofurepair
+
+country_event = {
+ id = xzluofurepair.1
+ is_triggered_only = yes
+ hide_window = yes
+ immediate = {
+  if = {
+   limit = {
+    is_ai = no
+    is_nomadic = yes
+    exists = capital_scope.solar_system
+    has_country_flag = arkship_built_xz_arkship
+    NOT = { has_country_flag = xz_luofu_already_restored }
+    NOT = { any_owned_ship = { is_xz_arkship = yes } }
+   }
+   refresh_auto_generated_ship_designs = yes
+   if = {
+    limit = { any_owned_design = { is_ship_size = xz_arkship_tier_1 } }
+    capital_scope.solar_system = { save_event_target_as = xz_restore_system }
+    create_arkship_effect = {
+     TYPE = xz_arkship
+     OWNER = root
+     LOCATION = event_target:xz_restore_system
+    }
+    if = {
+     limit = { any_owned_ship = { is_xz_arkship = yes } }
+     set_country_flag = xz_luofu_already_restored
+    }
+   }
+  }
+ }
+}

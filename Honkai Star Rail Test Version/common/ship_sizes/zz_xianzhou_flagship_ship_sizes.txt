@@ -1,0 +1,79 @@
+xianzhou_flagship = {
+	formation_priority = 100
+	entity = xianzhou_flagship_entity
+	max_speed = @speed_slow
+	acceleration = 0.2
+	rotation_speed = 0.15
+	# Rendered flagship: bounds x208 / y257 / z618 world units; half-length about310.
+	# Collision radius overridden to 600 by user request (was 100).
+	collision_radius = 600
+	max_hitpoints = 10000000
+	modifier = {
+		ship_evasion_add = @titan_evasion
+	}
+	size_multiplier = 40
+	map_counter_icon = ship_counter_64
+	icon = ship_size_military_16
+	fleet_slot_size = 8
+	section_slots = { "mid" = { locator = "part1" } }
+	num_target_locators = 4
+	is_space_station = no
+	base_buildtime = @titan_build_time
+	can_have_federation_design = yes
+	enable_default_design = yes
+	enable_3dview_in_ship_browser = yes
+	selectable = { always = yes }
+
+	default_behavior = artillery
+	role_background = "GFX_role_selection_titan"
+	ship_roles = { artillery gunship }
+
+	prerequisites = { "tech_xianzhou_flagship" }
+	combat_disengage_chance = 1.25
+
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	graphical_culture = { "xianzhou_01" }
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+	required_component_set = "ship_aura_components"
+
+	potential_construction = {
+		is_scope_type = starbase
+		is_xz_arkship_starbase = yes
+	}
+	possible_construction = {
+		is_scope_type = starbase
+		is_xz_arkship_starbase = yes
+		custom_tooltip = {
+			fail_text = xz_flagship_requires_spinal_yard
+			has_starbase_module = xz54_jiongxing_port
+		}
+	}
+
+	resources = {
+		category = ships
+		cost = {
+			alloys = 10000
+		}
+		upkeep = {
+			alloys = 10
+			energy = 30
+			food = 100
+		}
+	}
+
+	components_add_to_cost = no
+	min_upgrade_cost = {
+		alloys = 16
+	}
+
+	ai_ship_data = {
+		min = 1
+		max = 15
+		planet_mult = 0.1
+	}
+}

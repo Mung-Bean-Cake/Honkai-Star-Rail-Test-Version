@@ -1,0 +1,251 @@
+fyrcoal_muster = {
+    event_target:fyrcoal_spawn = { save_event_target_as = f7_spawn }
+    event_target:f7_wing = {
+    # nayun
+    while = {
+        count = 1
+        if = {
+            limit = { count_owned_ship = { count < 4 limit = { is_ship_size = fyr_nayun } } }
+            create_fleet = {
+                name = "NAME_f7_reserve"
+                effect = {
+                    set_owner = event_target:f7_wing
+                    set_fleet_flag = f7_reserve
+                    while = {
+                        count = 4
+                        if = {
+                            limit = { owner = { count_owned_ship = { count < 4 limit = { is_ship_size = fyr_nayun } } } }
+                            create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+                        }
+                    }
+                    set_location = { target = event_target:fyrcoal_spawn distance = 40 angle = 90 }
+                    f7_apply_creation_formation_scale = yes
+                }
+            }
+        }
+    }
+    # yunzhou
+    while = {
+        count = 3
+        if = {
+            limit = { count_owned_ship = { count < 150 limit = { is_ship_size = fyr_yunzhou } } }
+            create_fleet = {
+                name = "NAME_f7_reserve"
+                effect = {
+                    set_owner = event_target:f7_wing
+                    set_fleet_flag = f7_reserve
+                    while = {
+                        count = 50
+                        if = {
+                            limit = { owner = { count_owned_ship = { count < 150 limit = { is_ship_size = fyr_yunzhou } } } }
+                            create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+                        }
+                    }
+                    set_location = { target = event_target:fyrcoal_spawn distance = 40 angle = 90 }
+                    f7_apply_creation_formation_scale = yes
+                }
+            }
+        }
+    }
+
+        while = { count = 2 f7_feather_fill = yes }
+    }
+    event_target:f7_pack = {
+    # taowu — only produced while the Buli Royal Court is held and unoccupied in Longting.
+    while = {
+        count = 2
+        if = {
+            limit = {
+                exists = event_target:f7_court
+                event_target:f7_court = { is_owned_by = event_target:f7_pack is_occupied_flag = no }
+                count_owned_ship = { count < 2 limit = { is_ship_size = fyr_taowu } }
+            }
+            create_fleet = {
+                effect = {
+                    set_owner = event_target:f7_pack
+                    set_fleet_flag = f7_fang
+                    while = {
+                        count = 1
+                        if = {
+                            limit = { owner = { count_owned_ship = { count < 2 limit = { is_ship_size = fyr_taowu } } } }
+                            create_ship = { design = "NAME_fyr_taowu" name = "NAME_fyr_taowu" }
+                        }
+                    }
+                    set_location = { target = event_target:f7_court distance = 40 angle = 270 }
+                    f7_apply_creation_formation_scale = yes
+                }
+            }
+        }
+    }
+    # qishou
+    while = {
+        count = 2
+        if = {
+            limit = { count_owned_ship = { count < 50 limit = { is_ship_size = fyr_qishou } } }
+            create_fleet = {
+                effect = {
+                    set_owner = event_target:f7_pack
+                    set_fleet_flag = f7_hunt
+                    while = {
+                        count = 25
+                        if = {
+                            limit = { owner = { count_owned_ship = { count < 50 limit = { is_ship_size = fyr_qishou } } } }
+                            create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+                        }
+                    }
+                    set_location = { target = event_target:fyrcoal_spawn distance = 40 angle = 90 }
+                    f7_apply_creation_formation_scale = yes
+                }
+            }
+        }
+    }
+    # zhandou
+    while = {
+        count = 5
+        if = {
+            limit = { count_owned_ship = { count < 600 limit = { is_ship_size = fyr_zhandou } } }
+            create_fleet = {
+                effect = {
+                    set_owner = event_target:f7_pack
+                    set_fleet_flag = f7_claw
+                    while = {
+                        count = 60
+                        if = {
+                            limit = { owner = { count_owned_ship = { count < 600 limit = { is_ship_size = fyr_zhandou } } } }
+                            create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+                        }
+                    }
+                    set_location = { target = event_target:fyrcoal_spawn distance = 40 angle = 90 }
+                    f7_apply_creation_formation_scale = yes
+                }
+            }
+        }
+    }
+    # shirou
+    while = {
+        count = 8
+        if = {
+            limit = { count_owned_ship = { count < 800 limit = { is_ship_size = fyr_shirou } } }
+            create_fleet = {
+                effect = {
+                    set_owner = event_target:f7_pack
+                    set_fleet_flag = f7_meat
+                    while = {
+                        count = 100
+                        if = {
+                            limit = { owner = { count_owned_ship = { count < 800 limit = { is_ship_size = fyr_shirou } } } }
+                            create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                        }
+                    }
+                    set_location = { target = event_target:fyrcoal_spawn distance = 40 angle = 90 }
+                    f7_apply_creation_formation_scale = yes
+                }
+            }
+        }
+    }
+
+        while = { count = 2 f7_wolf_fill = yes f7_steed_fill = yes }
+        every_owned_fleet = { limit = { has_fleet_flag = fyrjd_avatar } every_owned_ship = { set_ship_flag = fyrjd_cleanup } delete_fleet = this }
+        create_fleet = {
+            name = "NAME_fyr8_jidu"
+            effect = {
+                set_owner = event_target:f7_pack
+                set_fleet_flag = fyrcoal_vanguard
+                create_ship = { name = "NAME_fyr8_jidu" design = "NAME_fyr8_jidu" }
+                set_location = { target = event_target:fyrcoal_spawn distance = 30 angle = 90 }
+                save_global_event_target_as = fyrcoal_lead
+                f7_apply_creation_formation_scale = yes
+            }
+        }
+    }
+    every_country = {
+        limit = { f7_side = yes }
+        set_faction_hostility = { target = event_target:fyrcoal_defender set_hostile = yes set_neutral = no set_friendly = no }
+        every_owned_fleet = {
+            limit = { is_mobile = yes is_in_combat = no exists = solar_system NOT = { has_fleet_flag = fyrcoal_vanguard } }
+            set_location = { target = event_target:fyrcoal_spawn distance = 45 angle = 90 }
+        }
+        # Tag every ship that belongs to the committed coalition force. Do NOT put this
+        # behind is_mobile: an MIA/retreating/reserve fleet can make that return false,
+        # which would leave its ships untracked. Its fate governs the siege.
+        every_owned_ship = {
+            if = {
+                limit = { NOT = { is_ship_class = shipclass_starbase } }
+                set_ship_flag = fyrcoal_sortie
+                remove_ship_flag = fyrcoal_sortie_out
+            }
+        }
+    }
+}
+
+fyrcoal_orders = {
+    # Compatibility for a siege already running before direct target storage was added.
+    if = {
+        limit = { exists = event_target:fyrcoal_target }
+        event_target:fyrcoal_target = {
+            solar_system = { save_global_event_target_as = fyrcoal_target_system }
+            fleet = { save_global_event_target_as = fyrcoal_target_fleet }
+        }
+    }
+    # Track every actual ship of both coalition countries, independent of fleet mobility.
+    # is_mobile is only a command filter below, never the scope of tracking. Reinforcements
+    # joining later are tagged; a ship once marked out stays out.
+    every_country = {
+        limit = { f7_side = yes }
+        every_owned_ship = {
+            if = {
+                limit = { NOT = { is_ship_class = shipclass_starbase } NOT = { has_ship_flag = fyrcoal_sortie } }
+                set_ship_flag = fyrcoal_sortie
+            }
+        }
+    }
+    every_country = {
+        limit = { f7_side = yes }
+        every_owned_fleet = {
+            limit = { is_mobile = yes }
+            set_fleet_flag = f7_mission
+            remove_fleet_flag = f7_busy
+            if = {
+                limit = { is_in_combat = no exists = solar_system }
+                if = {
+                    limit = {
+                        NOT = { has_fleet_flag = f7_lift }
+                        OR = {
+                            has_fleet_flag = fyrcoal_vanguard
+                            NOT = { exists = event_target:fyrcoal_lead }
+                            event_target:fyrcoal_target_fleet = {
+                                    exists = solar_system
+                                    solar_system = { is_same_value = event_target:fyrcoal_target_system }
+                                }
+                        }
+                    }
+                    if = {
+                        limit = { OR = { NOT = { has_fleet_flag = fyrcoal_striking } is_fleet_idle = yes } }
+                        remove_auto_move_target = yes
+                        clear_orders = yes
+                        set_fleet_flag = fyrcoal_striking
+                        set_fleet_stance = aggressive
+                        set_aggro_range = 500
+                        # Normal engine pursuit only. If a previous order stalled, issue
+                        # auto_follow again from the fleet's current location; never teleport.
+                        set_fleet_flag = fyrcoal_strike_waiting
+                        auto_follow_fleet = { target = event_target:fyrcoal_target_fleet attack_fleet = yes }
+                    }
+                }
+                else_if = {
+                    limit = { OR = { NOT = { has_fleet_flag = fyrcoal_joined } has_fleet_flag = fyrcoal_striking is_fleet_idle = yes } }
+                    remove_auto_move_target = yes
+                    clear_orders = yes
+                    remove_fleet_flag = fyrcoal_striking
+                    set_fleet_stance = passive
+                    if = {
+                        limit = { exists = event_target:fyrcoal_lead }
+                        auto_follow_fleet = { target = event_target:fyrcoal_lead attack_fleet = no }
+                    }
+                    else = { auto_follow_fleet = { target = event_target:fyrcoal_target_fleet attack_fleet = yes } }
+                }
+                set_fleet_flag = fyrcoal_joined
+            }
+        }
+    }
+}

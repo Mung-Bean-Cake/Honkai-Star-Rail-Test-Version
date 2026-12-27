@@ -1,0 +1,115 @@
+xz49_yunlei = {
+ entity = "xz49_yunlei_frame_entity"
+ use_shipnames_from = military_station_small
+	max_speed = 6
+	rotation_speed = 10
+	acceleration = 10
+	max_hitpoints = 9000
+	modifier = {
+		ship_evasion_mult = -1
+		ships_upkeep_mult = -0.25
+		#ship_piracy_suppression_add = 2
+	}
+	ship_modifier = {
+		ship_weapon_range_mult = 0.30
+	}
+	combat_size_multiplier = 20
+	size_multiplier = 1
+	icon = ship_size_military_station
+	map_counter_icon = ship_counter_4
+	fleet_slot_size = 2
+	section_slots = {
+		"west" = { locator = "part1" }
+		"east" = { locator = "part2" }
+	}
+	is_designable = yes
+	uses_name_prefix = no
+	takes_name_from_ship_design = yes
+	num_target_locators = 0
+	is_space_station = yes
+	base_buildtime = @corvette_build_time
+
+	role_background = "GFX_role_selection_defense_platform"
+	ship_roles = { gunship screen artillery carrier energy_torpedoes }
+
+	enable_default_design = yes	#if yes, countries will have an auto-generated design at start
+	prerequisites = { "tech_xz41_fort" "tech_space_defense_station_1" }
+	class = shipclass_military_station
+	construction_type = starbase_defenses
+
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+
+	build_block_radius = 200
+
+	potential_construction = {
+        is_scope_type = starbase
+        OR = {
+            has_starbase_size = xz41_fort_1
+            has_starbase_size = xz41_fort_2
+            has_starbase_size = xz41_fort_3
+        }
+    }
+    resources = {
+		category = ships
+	}
+
+	available_to_everyone = yes
+}
+
+xz49_guanxiao = {
+ entity = "xz49_guanxiao_frame_entity"
+ use_shipnames_from = ion_cannon
+	max_speed = 6
+	rotation_speed = 10
+	acceleration = 10
+	max_hitpoints = 30000
+	modifier = {
+		ship_evasion_mult = -1
+	}
+	ship_modifier = {
+		ship_weapon_range_mult = 0.20
+	}
+	size_multiplier = 8
+	map_counter_icon = ship_counter_8
+	icon = ship_size_military_station
+	fleet_slot_size = 40
+	combat_size_multiplier = 40
+	section_slots = { "ship" = { locator = "part1" } }
+	is_designable = yes
+	components_add_to_cost = no
+	uses_name_prefix = no
+	takes_name_from_ship_design = yes
+	num_target_locators = 0
+	is_space_station = yes
+	base_buildtime = 15
+	auto_upgrade = no
+	available_to_everyone = yes
+	enable_default_design = yes	#if yes, countries will have an auto-generated design at start
+	prerequisites = { "tech_xz41_fort" "tech_titans" }
+	class = shipclass_military_station
+	ship_class_icon_frame = 26
+	construction_type = starbase_defenses
+	required_component_set = "power_core"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+
+	potential_construction = {
+        is_scope_type = starbase
+        OR = {
+            has_starbase_size = xz41_fort_1
+            has_starbase_size = xz41_fort_2
+            has_starbase_size = xz41_fort_3
+        }
+    }
+    resources = {
+		category = starbases
+		cost = {
+			minerals = 100
+			food = 10
+			rare_crystals = 1
+		}
+	}
+}
+

@@ -1,0 +1,26 @@
+# Xianzhou start: High system knowledge for the whole galaxy except the
+# seventy Fengrao cluster systems (all cluster roster flags are excluded).
+# Run from xzaw_start.10 in its owning country scope.
+xzaw_grant_initial_galaxy_map = {
+    every_system = {
+        limit = {
+            NOR = {
+                has_star_flag = f7_territory
+                has_star_flag = f7_pass
+                has_star_flag = f7_sky
+                has_star_flag = f7_ark
+            }
+        }
+        set_surveyed = { surveyed = yes surveyor = root }
+    }
+}
+
+# Xianzhou start: establish two-way communications with every other existing
+# country without the notification popup. Invalid/forbidden targets simply
+# cannot be contacted; the effect attempts each eligible country once.
+xzaw_establish_initial_galaxy_contacts = {
+    every_country = {
+        limit = { NOT = { is_same_value = root } }
+        root = { establish_communications_no_message = prev }
+    }
+}

@@ -1,0 +1,25 @@
+@base_tradition_agenda_cost = 7000
+
+#
+agenda_xzaw_advantage = {
+	agenda_cost = @base_tradition_agenda_cost
+	allow = {
+		NOT = { has_modifier = xzaw_logistics_finish }
+		has_tradition = tr_xzaw_adopt
+	}
+	potential = {
+		NOT = { has_modifier = xzaw_logistics_finish }
+		is_machine_empire = no
+		OR = {
+			has_origin = origin_xz_abundance_war
+		}
+	}
+	modifier = {
+		starbase_shipyard_build_cost_mult = -0.1
+    	starbase_shipyard_build_speed_mult = 0.1
+    	ships_upkeep_mult = -0.1
+    	planet_buildings_cost_mult = -0.15
+    	planet_districts_cost_mult = -0.15
+	}
+	effect = { if = { limit = { NOT = { has_modifier = xzaw_logistics_finish } } add_modifier = { modifier = xzaw_logistics_finish days = -1 } } }
+}

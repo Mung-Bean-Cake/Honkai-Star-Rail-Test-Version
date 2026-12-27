@@ -1,0 +1,150 @@
+# xz_abundance_war: late-loaded effective override for Titan construction.
+#
+# HSR ships common/scripted_triggers/~~~_00_compatibility_scripted_triggers.txt.
+# In the current load order its titan_possible_construction is the definition
+# the game keeps (verified in logs/error.log), so the earlier
+# 07_scripted_triggers_ships.txt version never took effect for Titan.
+# This file sorts after HSR's "~~~" file and replaces only the Titan trigger:
+#   * keeps HSR's megastructure and regular-starbase compatibility branches;
+#   * lets a Xianzhou arkship with the Jiongxing Port (xz54_jiongxing_port) spinal
+#     module build Titans, like one with a Capital Shipyard;
+#   * also restores the model's intended Jiongxing Port building on a Xuanxiang
+#     fortress (xz55_fort_port) route for Titans.
+
+titan_possible_construction = {
+    if = {
+        limit = {
+            is_scope_type = megastructure
+        }
+        OR = {
+            is_megastructure_type = mega_shipyard_3
+            is_megastructure_type = mega_shipyard_restored
+            custom_tooltip = {
+                fail_text = modifier_can_build_ship_failed
+                check_modifier_value = { modifier = megastructure_can_build_titan value > 0 }
+            }
+        }
+    }
+    else_if = {
+        limit = {
+            is_arkship_starbase = yes
+        }
+        custom_tooltip = {
+            fail_text = xz54_yard_trigger
+            OR = {
+                has_starbase_module = arkship_capital_shipyard
+                has_starbase_module = xz54_jiongxing_port
+            }
+        }
+    }
+    else_if = {
+        limit = { xz55_is_fort = yes }
+        custom_tooltip = {
+            fail_text = xz55_fort_trigger
+            OR = {
+                has_starbase_building = xz55_fort_port
+                AND = {
+                    has_starbase_size >= starbase_citadel
+                    has_starbase_building = capital_yards
+                }
+            }
+        }
+    }
+    else = {
+        OR = {
+            custom_tooltip = {
+                fail_text = modifier_can_build_ship_failed
+                ship = { check_modifier_value = { modifier = starbase_can_build_titan value > 0 } }
+            }
+            AND = {
+                custom_tooltip = {
+                    fail_text = starbase_citadel_trigger
+                    is_scope_type = starbase
+                    has_starbase_size >= starbase_citadel
+                }
+                OR = {
+                    custom_tooltip = {
+                        fail_text = modifier_can_build_ship_failed
+                        ship = { check_modifier_value = { modifier = starbase_citadel_can_build_titan value > 0 } }
+                    }
+                    custom_tooltip = {
+                        fail_text = starbase_capital_yards_trigger
+                        is_scope_type = starbase
+                        has_starbase_building = capital_yards
+                    }
+                }
+            }
+        }
+    }
+}
+
+# Juggernaut at Jiongxing Port.
+# HSR's ~~~ file currently supplies the effective juggernaut_possible_construction.
+# This late-loaded definition preserves its megastructure / special-starbase
+# branches and adds the Jiongxing Port (xz54_jiongxing_port) arkship route.
+juggernaut_possible_construction = {
+    if = {
+        limit = {
+            is_scope_type = megastructure
+        }
+        OR = {
+            is_megastructure_type = mega_shipyard_3
+            is_megastructure_type = mega_shipyard_restored
+            custom_tooltip = {
+                fail_text = modifier_can_build_ship_failed
+                check_modifier_value = { modifier = megastructure_can_build_juggernaut value > 0 }
+            }
+        }
+    }
+    else_if = {
+        limit = {
+            is_arkship_starbase = yes
+        }
+        custom_tooltip = {
+            fail_text = xz54_yard_trigger
+            OR = {
+                has_starbase_module = arkship_capital_shipyard
+                has_starbase_module = xz54_jiongxing_port
+            }
+        }
+    }
+    else_if = {
+        limit = { xz55_is_fort = yes }
+        custom_tooltip = {
+            fail_text = xz55_fort_trigger
+            OR = {
+                has_starbase_building = xz55_fort_port
+                AND = {
+                    has_starbase_size >= starbase_citadel
+                    has_starbase_building = capital_yards
+                }
+            }
+        }
+    }
+    else = {
+        OR = {
+            custom_tooltip = {
+                fail_text = modifier_can_build_ship_failed
+                ship = { check_modifier_value = { modifier = starbase_can_build_titan value > 0 } }
+            }
+            AND = {
+                custom_tooltip = {
+                    fail_text = starbase_citadel_trigger
+                    is_scope_type = starbase
+                    has_starbase_size >= starbase_citadel
+                }
+                OR = {
+                    custom_tooltip = {
+                        fail_text = modifier_can_build_ship_failed
+                        ship = { check_modifier_value = { modifier = starbase_citadel_can_build_titan value > 0 } }
+                    }
+                    custom_tooltip = {
+                        fail_text = starbase_capital_yards_trigger
+                        is_scope_type = starbase
+                        has_starbase_building = capital_yards
+                    }
+                }
+            }
+        }
+    }
+}

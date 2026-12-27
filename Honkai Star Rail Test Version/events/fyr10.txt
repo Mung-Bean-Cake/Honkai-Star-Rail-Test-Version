@@ -1,0 +1,31 @@
+namespace = fyrwolf
+
+country_event = {
+    id = fyrwolf.1
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        is_country_type = f7_pack
+        NOT = { has_country_flag = fyrwolf_red_v1 }
+    }
+    immediate = {
+        change_country_flag = {
+            icon = { category = "special" file = "fyr10_borisin.dds" }
+            background = { category = "backgrounds" file = "00_solid.dds" }
+            colors = { "red" "red" "null" "null" }
+        }
+        set_country_flag = fyrwolf_red_v1
+    }
+}
+
+event = {
+    id = fyrwolf.2
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        every_country = {
+            limit = { is_country_type = f7_pack NOT = { has_country_flag = fyrwolf_red_v1 } }
+            country_event = { id = fyrwolf.1 }
+        }
+    }
+}
