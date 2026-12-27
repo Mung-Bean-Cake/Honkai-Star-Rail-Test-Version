@@ -253,7 +253,9 @@ country_event = {
 #引导事件
 country_event = {
 	id = xiaoqiaosi.0
-	hide_window = yes
+	title = xiaoqiaosi.0_title
+	desc = xiaoqiaosi.0_desc
+	picture = GFX_xiaoqiaosi_0
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1110,16 +1112,211 @@ country_event = {
 
 
 
+country_event = {
+	id  = xiaoqiaosi.995
+	title = xiaoqiaosi.995_title
+	desc = xiaoqiaosi.995_desc
+	picture = GFX_xiaoqiaosi_1000
+	is_triggered_only = yes
+
+
+	option = {
+		name = xiaoqiaosi_995_op_1
+		remove_country_flag = auto_aha_time
+		default_hide_option = yes
+		
+	}
+	option = {
+		name = xiaoqiaosi_995_op_2
+		set_country_flag = auto_aha_time		
+	}
+
+}
 
 
 
+#第一次获得阿哈
+country_event = {
+	id  = xiaoqiaosi.996
+	title = xiaoqiaosi.1000_title
+	desc = xiaoqiaosi.996_desc
+	is_triggered_only = yes
+
+	trigger= {
+		has_country_flag = allow_show_time
+		not = {has_origin =  origin_StellaronHunter}
+		is_ai = no
+		any_owned_leader = {
+			has_leader_flag = aha
+		}
+		not = {has_country_flag = first_aha_time}
+		
+	}
+
+	option = {
+		name = xiaoqiaosi_996_op
+		default_hide_option = yes
+		country_event = {
+			id = xiaoqiaosi.997
+		}
+	}
+
+}
 
 
+#手动
+country_event = {
+    id = xiaoqiaosi.997
+    title = xiaoqiaosi.1000_title
+	desc  ={trigger = {not = {has_country_flag = first_aha_time}} text = xiaoqiaosi.997_desc}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 0}} text = xiaoqiaosi.1000_desc0}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 1}} text = xiaoqiaosi.1000_desc1}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 2}} text = xiaoqiaosi.1000_desc2}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 3}} text = xiaoqiaosi.1000_desc3}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 4}} text = xiaoqiaosi.1000_desc4}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 5}} text = xiaoqiaosi.1000_desc5}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 6}} text = xiaoqiaosi.1000_desc6}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 7}} text = xiaoqiaosi.1000_desc7}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 8}} text = xiaoqiaosi.1000_desc8}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 9}} text = xiaoqiaosi.1000_desc9}
+	desc  ={trigger = {has_country_flag = first_aha_time check_variable = {which = xiaodian_reward value = 10}} text = xiaoqiaosi.1000_desc10}
+	picture = GFX_xiaoqiaosi_2007
+    is_triggered_only = yes
 
+	trigger= {
+		has_country_flag = allow_show_time
+		not = {has_origin =  origin_StellaronHunter}
+		is_ai = no
+		any_owned_leader = {
+			has_leader_flag = aha
+		}
+		not = {has_country_flag = auto_aha_time}
+		
+	}
 
+	
+	immediate = {
+		set_variable = {
+			which = show_times
+			value = 0
+		}
+		set_variable = {
+			which = xiaodian_reward
+			value = 0
+		}
+		#火花
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 100} any_owned_leader = {has_leader_flag = huohua} }
+			set_country_flag = is_show_time_huohua_1
+        }
+		if = {
+			limit = { has_country_flag = is_show_time_yaoguang_1 }
+			add_resource = {
+				xiaodian = 50
+			}
+			remove_country_flag = is_show_time_huohua_1
+		}
+		#————————————————————————————————————————————————————————————
+		#出演
+		#爻光 leader_yaoguang_t2
+		if = {
+			limit  = {any_owned_leader = {has_leader_flag = yaoguang}}
+			change_variable = {which = show_times value = -1}
+		}
+		#真珠
+		if ={
+			limit = {any_owned_leader = {has_leader_flag = zhenzhu}}
+			set_country_flag = is_show_time
+			if = {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_0}
+                set_country_flag = is_show_time_huanyunv
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_1}
+                country_event = { id = xiaoqiaosi.2001 }
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_2}
+                country_event = { id = xiaoqiaosi.2002 }
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_3}
+                country_event = { id = xiaoqiaosi.2003 }
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_4}
+                country_event = { id = xiaoqiaosi.2004 }
+            }
+            if= {
+                limit = { has_country_flag = xiaoqiaosi.2006_op_5}
+                country_event = { id = xiaoqiaosi.2005 }
+            }
+			#inline_script = {script = trait/leader_zhenzhu_t2_effect}
+		}
+		#————————————————————————-————————————————————
+		#笑点	
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 100} resource_stockpile_compare = {resource = xiaodian value < 200} }
+			set_variable = {which = xiaodian_reward value = 1}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 200} resource_stockpile_compare = {resource = xiaodian value < 300} }
+			set_variable = {which = xiaodian_reward value = 2}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 300} resource_stockpile_compare = {resource = xiaodian value < 400} }
+			set_variable = {which = xiaodian_reward value = 3}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 400} resource_stockpile_compare = {resource = xiaodian value < 500} }
+			set_variable = {which = xiaodian_reward value = 4}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 500} resource_stockpile_compare = {resource = xiaodian value < 600} }
+			set_variable = {which = xiaodian_reward value = 5}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 600} resource_stockpile_compare = {resource = xiaodian value < 700} }
+			set_variable = {which = xiaodian_reward value = 6}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 700} resource_stockpile_compare = {resource = xiaodian value < 800} }
+			set_variable = {which = xiaodian_reward value = 7}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 800} resource_stockpile_compare = {resource = xiaodian value < 900} }
+			set_variable = {which = xiaodian_reward value = 8}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 900} resource_stockpile_compare = {resource = xiaodian value < 1000} }
+			set_variable = {which = xiaodian_reward value = 9}
+        }
+		if = {
+            limit = { resource_stockpile_compare = {resource = xiaodian value >= 1000}}
+			set_variable = {which = xiaodian_reward value = 10}
+        }		
+		#————————————————————————-————————————————————
+		#remove_country_flag = is_show_time_huanyunv
+		remove_country_flag = is_show_time_yaoguang
+		remove_country_flag = is_show_time_huohua
+		remove_country_flag = is_show_time_feiying
+		remove_country_flag = is_show_time_langzun
+		remove_country_flag = is_show_time_shuishajin
+		remove_country_flag = is_show_time_zhenzhu
+		remove_country_flag = is_show_time_aha
+	}
+	
 
-
-
+    option = {
+        name = xiaoqiaosi_997_op
+        default_hide_option = yes
+		set_country_flag = first_aha_time
+		country_event = {
+			id = xiaoqiaosi.999
+		}
+    }
+}
+#自动
 country_event = {
     id = xiaoqiaosi.998
     title = xiaoqiaosi.1000_title
@@ -1134,6 +1331,7 @@ country_event = {
 	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 8}} text = xiaoqiaosi.1000_desc8}
 	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 9}} text = xiaoqiaosi.1000_desc9}
 	desc  ={trigger = {check_variable = {which = xiaodian_reward value = 10}} text = xiaoqiaosi.1000_desc10}
+	picture = GFX_xiaoqiaosi_2007
     is_triggered_only = yes
 
 	trigger= {
@@ -1143,6 +1341,7 @@ country_event = {
 		any_owned_leader = {
 			has_leader_flag = aha
 		}
+		has_country_flag = auto_aha_time
 		
 	}
 	immediate = {
