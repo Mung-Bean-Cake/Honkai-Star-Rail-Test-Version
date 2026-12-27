@@ -732,7 +732,7 @@ DOT_SR_system_03 = {
 
 
 # 匹诺康尼
-DOT_SR_system_04 = {
+Penacony_system = {
 	name = "Penacony"
 	flags = { ring_world_built }
 	usage = origin
@@ -744,12 +744,17 @@ DOT_SR_system_04 = {
 		spawn_megastructure = {
 			type = "ring_world_ruined"
 			orbit_angle = 0
-			orbit_distance = 45
+			orbit_distance = 120
 		}
 		spawn_megastructure = {
 			type = "ring_world_ruined"
-			orbit_angle = 180
-			orbit_distance = 45
+			orbit_angle = 120
+			orbit_distance = 120
+		}
+		spawn_megastructure = {
+			type = "ring_world_ruined"
+			orbit_angle = 240
+			orbit_distance = 120
 		}
 	}
 	class = "sc_g"
@@ -761,104 +766,73 @@ DOT_SR_system_04 = {
 			set_deposit = d_energy_6
 		}
 	}
-	change_orbit = 45
 	planet = {
-		class = "pc_ringworld_tech"
-		name = "NAME_Ring_Section"
-		orbit_angle = 240
-		orbit_distance = 0
-	}
-	planet = {
-		class = "pc_ringworld_seam"
-		name = "NAME_Ring_Section"
-		orbit_angle = 30
-		orbit_distance = 0
+		class = "pc_ringworld_habitable"
+		size = 15
+		orbit_distance = 120
+		orbit_angle = 60
 		init_effect = {
-			set_deposit = d_energy_4
-			create_archaeological_site = oracle_digsite
+			set_deposit = d_physics_5
 		}
 	}
 	planet = {
-		class = "pc_shattered_ring_habitable"
-		name = "NAME_Ring_Section"
-		orbit_angle = 30
+		class = "pc_ringworld_habitable"
+		size = 15
 		orbit_distance = 0
-		deposit_blockers = none
-		modifiers = none
-		flags = { ignore_startup_effect starting_mining_target starting_deposit}
-		init_effect = {
-			create_ambient_object = {
-				type = "medium_debris_01_object"
-				entity_offset_height = -15
-				location = this
-			}
-			set_deposit = d_engineering_5
-		}
-	}
-	planet = {
-		class = "pc_ringworld_tech_damaged"
-		name = "NAME_Ring_Section"
 		orbit_angle = 120
-		orbit_distance = 0
-	}
-	planet = {
-		class = "pc_ringworld_seam_damaged"
-		name = "NAME_Irreparable_Damage"
-		orbit_angle = 30
-		orbit_distance = 0
-		flags = { ignore_startup_effect starting_mining_target starting_deposit}
 		init_effect = {
-			last_created_ambient_object = {
-				set_location = {
-					target = prev
-					distance = 0
-					angle = 0
-				}
-			}
 			set_deposit = d_engineering_5
-			set_planet_flag = starting_research_target
-			set_planet_flag = starting_deposit
 		}
 	}
 	planet = {
 		class = pc_shattered_2
 		name = "NAME_The_Interloper"
-		orbit_distance = -5
-		orbit_angle = 0
+		orbit_distance = 150
+		orbit_angle = 90
 		size = 5
 		has_ring = no
-		flags = { ignore_startup_effect starting_mining_target starting_deposit}
 		init_effect = {
 			set_deposit = d_minerals_5
 		}
 	}
+	change_orbit = 60
 	planet = {
-		class = "pc_ringworld_seam_damaged"
-		name = "NAME_Ring_Section"
-		orbit_angle = 30
-		orbit_distance = 5
-		init_effect = {
-			set_deposit = d_energy_4
-			create_archaeological_site = endless_expanse_digsite
-		}
-	}
-	planet = {
-		orbit_distance = 30
-		class = pc_city
+		orbit_distance = 0
+		class = pc_Penacony
 		name = "Penacony"
 		orbit_angle = { min = 0 max = 360 }
-		size = 25
+		size = 30
 		has_ring = yes
 		modifiers = none
 		starting_planet = yes
+		moon = {
+			class = pc_astral_scar
+			orbit_distance = 60
+			orbit_angle = 60
+			size = 10
+			has_ring = no
+			init_effect = {
+				set_deposit = d_astral_threads_deposit_1
+			}
+		}
+		moon = {
+			class = pc_asteroid
+			orbit_distance = 60
+			orbit_angle = 60
+			size = 3
+			has_ring = no
+			init_effect = {
+				set_deposit = d_minerals_2
+			}
+		}
 		init_effect = { 
 			add_deposit = d_society_3
-			set_planet_entity = { entity = "heidong_star_based_02" }
+			set_planet_entity = { entity = heidong_star_based_02 }
 			set_owner = root
 			set_controller = root
 			create_ambient_object = {
 				type = "large_debris_object"
-				entity_offset_height = { min = -0 max = -25 }
+				use_3d_location = yes
 				location = this
 			}
 			last_created_ambient_object = {
@@ -870,7 +844,7 @@ DOT_SR_system_04 = {
 			}
 			create_ambient_object = {
 				type = "medium_debris_01_object"
-				entity_offset_height = { min = -0 max = -25 }
+				use_3d_location = yes
 				location = this
 			}
 			last_created_ambient_object = {
@@ -882,7 +856,7 @@ DOT_SR_system_04 = {
 			}
 			create_ambient_object = {
 				type = "medium_debris_02_object"
-				entity_offset_height = { min = -0 max = -25 }
+				use_3d_location = yes
 				location = this
 			}
 			last_created_ambient_object = {
@@ -894,7 +868,7 @@ DOT_SR_system_04 = {
 			}
 			create_ambient_object = {
 				type = "small_debris_object"
-				entity_offset_height = { min = -0 max = -25 }
+				use_3d_location = yes
 				location = this
 			}
 			last_created_ambient_object = {
@@ -903,14 +877,57 @@ DOT_SR_system_04 = {
 					distance = 15
 					angle = random
 				}
-			}	
+			}
+			create_ambient_object = {
+				type = "small_debris_object"
+				use_3d_location = yes
+				location = this
+			}
+			last_created_ambient_object = {
+				set_location = {
+					target = prev
+					distance = 15
+					angle = random
+				}
+			}
+			create_ambient_object = {
+				type = "small_debris_object"
+				use_3d_location = yes
+				location = this
+			}
+			last_created_ambient_object = {
+				set_location = {
+					target = prev
+					distance = 15
+					angle = random
+				}
+			}
 		}
 	}
 	planet = {
-		orbit_distance = 30
-		class = pc_city
+		class = pc_shattered_2
+		name = "NAME_The_Interloper"
+		orbit_distance = 150
+		orbit_angle = 30
+		size = 5
+		has_ring = no
+		init_effect = {
+			set_deposit = d_minerals_5
+		}
+	}
+	planet = {
+		orbit_distance = 210
+		class = pc_nanotech
 		orbit_angle = { min = 0 max = 360 }
-		size = 20
+		size = 10
+		has_ring = yes
+		modifiers = none
+	}
+	planet = {
+		orbit_distance = 300
+		class = pc_gray_goo
+		orbit_angle = { min = 0 max = 360 }
+		size = 10
 		has_ring = yes
 		modifiers = none
 	}
