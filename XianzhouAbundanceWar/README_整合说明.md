@@ -30,3 +30,8 @@
 
 在提交 e51e0939 之上应用 HSR_XZ_Prequel_R2.zip（原包暂存至 incoming/HSR_XZ_Prequel_R2.zip）：合并 fyr7/fyr8/xz55_fort/zz_xz_starskiff 四个独立触发器文件到 common/scripted_triggers/fyr7.txt，后三者留说明注释；f7_active 改用 f7_side、f7_response_ship 改用 f7_military、f7_defense_zone 改用 f7_cluster_system；保留上一版 xzaw_has_nomads_dlc 的起源/预设修复并删除重复的 xzaw_preset_dlc.txt。
 
+
+## 2026-12-28 CI 中文本地化修复
+
+GitHub Actions 在 c38145c1 上报两处上游中文文本格式错误：erxiangleyuan_Script 中两条本地化被拼在同一行，honkai_star_leader 的 leader_extra_aha_add 多出一个未转义的 ASCII 双引号。已把它们拆成独立条目/移除多余引号，文本内容保留；仓库原 CI 等价的括号、UTF-8 BOM、中文引号检查均通过。
+
