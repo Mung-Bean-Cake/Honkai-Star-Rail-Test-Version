@@ -25,3 +25,8 @@
 
 在最新 origin/main（a75f3ac0）之上应用 HSR_XZ_PresetFix.zip：origin_xz_abundance_war 的 playable/ai_playable 改用本模组自有的 xzaw_has_nomads_dlc = host_has_dlc(Nomads) 判定，避免与 HSR 重定义的同名 has_nomads_dlc 起源限定产生循环；xz42_alliance 预设 playable 同步改用 xzaw_has_nomads_dlc。新增 common/scripted_triggers/xzaw_preset_dlc.txt，并更新两个目标文件。
 
+
+## 2026-12-28 Prequel R2
+
+在提交 e51e0939 之上应用 HSR_XZ_Prequel_R2.zip（原包暂存至 incoming/HSR_XZ_Prequel_R2.zip）：合并 fyr7/fyr8/xz55_fort/zz_xz_starskiff 四个独立触发器文件到 common/scripted_triggers/fyr7.txt，后三者留说明注释；f7_active 改用 f7_side、f7_response_ship 改用 f7_military、f7_defense_zone 改用 f7_cluster_system；保留上一版 xzaw_has_nomads_dlc 的起源/预设修复并删除重复的 xzaw_preset_dlc.txt。
+
