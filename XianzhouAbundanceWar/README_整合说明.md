@@ -35,3 +35,8 @@
 
 GitHub Actions 在 c38145c1 上报两处上游中文文本格式错误：erxiangleyuan_Script 中两条本地化被拼在同一行，honkai_star_leader 的 leader_extra_aha_add 多出一个未转义的 ASCII 双引号。已把它们拆成独立条目/移除多余引号，文本内容保留；仓库原 CI 等价的括号、UTF-8 BOM、中文引号检查均通过。
 
+
+## 2026-12-28 XZ R4 Current
+
+在 f5fdcd21 之上按用户指令删除 interface/customize_species_editors.gui（上游物种编辑界面覆盖），并将 XZ_R4_Current.zip 解压覆盖至 Honkai Star Rail Test Version 根目录：新增 common/scripted_triggers/xzaw_r4_nomads.txt；起源 playable/ai_playable 与预设 playable 改用 xzaw_r4_has_nomads_dlc；预设舰船改为 military_arkship_tier_1；zz_xz_ark.txt 的 is_starting_arkship 由 yes 改为 no。
+
