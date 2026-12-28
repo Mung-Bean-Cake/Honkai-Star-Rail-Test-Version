@@ -123,15 +123,16 @@ country_event = {
         has_origin = origin_Penacony
     }
     immediate = {
-        capital_scope = {
+        event_target:Penacony_home = {
             while = {
-                limit = { 
-                    NOT = {
-                        pop_amount < 3000
-                    } 
+                limit = {
+                    pop_amount > 3000
                 }
-                kill_pop_group = {
-                    pop_group = this
+                random_owned_pop_group = {
+                    kill_pop_group = {
+                        pop_group = this
+                        amount = 100
+                    }
                 }
             }
         }
@@ -167,13 +168,93 @@ country_event = {
         }
     }
     option = {
-        name = chose_the_cililian
-        custom_tooltip = step_with_the_cililian
+        name = chose_the_civilian
+        custom_tooltip = step_with_the_civilian
         hidden_effect = {
-            set_country_flag = chose_cililian
+            set_country_flag = chose_the_civilian
         }
         ai_chance = {
             weight = 0
+        }
+    }
+}
+planet_event = {
+    id = Penacony.3
+    is_triggered_only = yes
+    title = Penacony.3.title
+    desc = Penacony.3.desc
+    picture = Penacony_path
+    trigger = {
+        NOT = {
+            has_planet_flag = dreamchaser_cold
+        }
+        owner = {
+            has_origin = origin_Penacony
+        }
+        has_building = building_dreamchaser_registration
+    }
+    immediate = {
+    }
+    option = {
+        name = receive_dreamchaser
+        allow = {
+            owner = {
+                resource_stockpile_compare = {
+                    resource = food
+                    value >= 2000
+                }
+                resource_stockpile_compare = {
+                    resource = memory_matter
+                    value >= 100
+                }   
+            }
+        }
+        create_pop_group = {
+            species = owner_main_species
+            size = 0
+            effect = {
+                random_list = {
+                    10 = {
+                        add_pop_amount = 50
+                    }
+                    10 = {
+                        add_pop_amount = 100
+                    }
+                    10 = {
+                        add_pop_amount = 150
+                    }
+                    10 = {
+                        add_pop_amount = 200
+                    }
+                }
+            }
+        }
+        owner = {
+            add_resource = {
+                food = -1000
+                memory_matter = -100
+            }   
+        }
+        hidden_effect = {
+            set_timed_planet_flag = {
+                flag = dreamchaser_cold
+                months = 2
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+    option = {
+        name = not_receive_dreamchaser
+        hidden_effect = {
+            set_timed_planet_flag = {
+                flag = dreamchaser_cold
+                months = 6
+            }
+        }
+        ai_chance = {
+            weight = 1
         }
     }
 }
