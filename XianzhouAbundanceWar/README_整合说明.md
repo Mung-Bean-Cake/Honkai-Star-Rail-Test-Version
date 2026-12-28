@@ -20,3 +20,8 @@
 - 本分支是**可提交 GitHub 的整合候选**，已做静态校验：路径/大小写冲突、文本括号、文件编码、关键资源引用与冲突合并检查。未替用户 push，也未进行实机双模组回归；上游本身有 2.6GB 游戏资产，GitHub 普通仓库体积限制/是否采用 LFS 由上游仓库既定策略决定。
 - 需要进一步运行时验收的重点：上游 `has_nomads_dlc` 限定是否影响本模组旧式游牧事件、既有 `fyr7` 月脉冲与上游月脉冲同时启用后的性能、两套仙舟内容在游戏内的叙事/UI重叠。当前整合保留两套内容并存，没有删除或重写上游玩法。
 - 完整开发变更史与功能说明见 `XianzhouAbundanceWar/补丁与开发记录.md`；屏蔽原版方舟事件明细见同目录。
+
+## 2026-12-28 PresetFix
+
+在最新 origin/main（a75f3ac0）之上应用 HSR_XZ_PresetFix.zip：origin_xz_abundance_war 的 playable/ai_playable 改用本模组自有的 xzaw_has_nomads_dlc = host_has_dlc(Nomads) 判定，避免与 HSR 重定义的同名 has_nomads_dlc 起源限定产生循环；xz42_alliance 预设 playable 同步改用 xzaw_has_nomads_dlc。新增 common/scripted_triggers/xzaw_preset_dlc.txt，并更新两个目标文件。
+
