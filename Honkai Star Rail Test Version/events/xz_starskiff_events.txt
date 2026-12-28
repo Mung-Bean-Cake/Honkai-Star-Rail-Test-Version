@@ -1,0 +1,181 @@
+namespace = xzskiff
+
+# Root is the targeted colony carrier, From is the collecting fleet.
+carrier_event = {
+ id = xzskiff.1
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = {
+  exists = from.controller
+  from = { any_owned_ship = { is_ship_size = xz_starskiff } }
+  xz_skiff_valid_target = yes
+ }
+ immediate = {
+  set_timed_planet_flag = { flag = xz_skiff_visited@from.controller days = 30 }
+  from.controller = {
+   if = { limit = { has_tradition = tr_xzaw_infi_trade_network }
+   add_resource = { energy = 3 mult = root.value:xz_skiff_production|RESOURCE|energy| }
+   add_resource = { minerals = 3 mult = root.value:xz_skiff_production|RESOURCE|minerals| }
+   add_resource = { food = 3 mult = root.value:xz_skiff_production|RESOURCE|food| }
+   add_resource = { consumer_goods = 3 mult = root.value:xz_skiff_production|RESOURCE|consumer_goods| }
+   add_resource = { alloys = 3 mult = root.value:xz_skiff_production|RESOURCE|alloys| }
+   add_resource = { trade = 3 mult = root.value:xz_skiff_production|RESOURCE|trade| }
+   add_resource = { unity = 3 mult = root.value:xz_skiff_production|RESOURCE|unity| }
+   add_resource = { physics_research = 3 mult = root.value:xz_skiff_production|RESOURCE|physics_research| }
+   add_resource = { society_research = 3 mult = root.value:xz_skiff_production|RESOURCE|society_research| }
+   add_resource = { engineering_research = 3 mult = root.value:xz_skiff_production|RESOURCE|engineering_research| }
+   add_resource = { volatile_motes = 3 mult = root.value:xz_skiff_production|RESOURCE|volatile_motes| }
+   add_resource = { exotic_gases = 3 mult = root.value:xz_skiff_production|RESOURCE|exotic_gases| }
+   add_resource = { rare_crystals = 3 mult = root.value:xz_skiff_production|RESOURCE|rare_crystals| }
+   add_resource = { sr_living_metal = 3 mult = root.value:xz_skiff_production|RESOURCE|sr_living_metal| }
+   add_resource = { sr_zro = 3 mult = root.value:xz_skiff_production|RESOURCE|sr_zro| }
+   add_resource = { sr_dark_matter = 3 mult = root.value:xz_skiff_production|RESOURCE|sr_dark_matter| }
+   add_resource = { nanites = 3 mult = root.value:xz_skiff_production|RESOURCE|nanites| }
+   add_resource = { minor_artifacts = 3 mult = root.value:xz_skiff_production|RESOURCE|minor_artifacts| }
+   add_resource = { astral_threads = 3 mult = root.value:xz_skiff_production|RESOURCE|astral_threads| }
+   add_resource = { entropy_crystals = 3 mult = root.value:xz_skiff_production|RESOURCE|entropy_crystals| }
+   add_resource = { influence = 3 mult = root.value:xz_skiff_production|RESOURCE|influence| }
+   add_resource = { biomass = 3 mult = root.value:xz_skiff_production|RESOURCE|biomass| }
+   }
+   else = {
+   add_resource = { energy = 1 mult = root.value:xz_skiff_production|RESOURCE|energy| }
+   add_resource = { minerals = 1 mult = root.value:xz_skiff_production|RESOURCE|minerals| }
+   add_resource = { food = 1 mult = root.value:xz_skiff_production|RESOURCE|food| }
+   add_resource = { consumer_goods = 1 mult = root.value:xz_skiff_production|RESOURCE|consumer_goods| }
+   add_resource = { alloys = 1 mult = root.value:xz_skiff_production|RESOURCE|alloys| }
+   add_resource = { trade = 1 mult = root.value:xz_skiff_production|RESOURCE|trade| }
+   add_resource = { unity = 1 mult = root.value:xz_skiff_production|RESOURCE|unity| }
+   add_resource = { physics_research = 1 mult = root.value:xz_skiff_production|RESOURCE|physics_research| }
+   add_resource = { society_research = 1 mult = root.value:xz_skiff_production|RESOURCE|society_research| }
+   add_resource = { engineering_research = 1 mult = root.value:xz_skiff_production|RESOURCE|engineering_research| }
+   add_resource = { volatile_motes = 1 mult = root.value:xz_skiff_production|RESOURCE|volatile_motes| }
+   add_resource = { exotic_gases = 1 mult = root.value:xz_skiff_production|RESOURCE|exotic_gases| }
+   add_resource = { rare_crystals = 1 mult = root.value:xz_skiff_production|RESOURCE|rare_crystals| }
+   add_resource = { sr_living_metal = 1 mult = root.value:xz_skiff_production|RESOURCE|sr_living_metal| }
+   add_resource = { sr_zro = 1 mult = root.value:xz_skiff_production|RESOURCE|sr_zro| }
+   add_resource = { sr_dark_matter = 1 mult = root.value:xz_skiff_production|RESOURCE|sr_dark_matter| }
+   add_resource = { nanites = 1 mult = root.value:xz_skiff_production|RESOURCE|nanites| }
+   add_resource = { minor_artifacts = 1 mult = root.value:xz_skiff_production|RESOURCE|minor_artifacts| }
+   add_resource = { astral_threads = 1 mult = root.value:xz_skiff_production|RESOURCE|astral_threads| }
+   add_resource = { entropy_crystals = 1 mult = root.value:xz_skiff_production|RESOURCE|entropy_crystals| }
+   add_resource = { influence = 1 mult = root.value:xz_skiff_production|RESOURCE|influence| }
+   add_resource = { biomass = 1 mult = root.value:xz_skiff_production|RESOURCE|biomass| }
+   }
+  }
+  # [xzaw_update] A successful collection improves the target country opinion of the collector.
+  root.owner = {
+   add_opinion_modifier = {
+    who = from.controller
+    modifier = opinion_xz_skiff_trade
+   }
+  }
+ }
+}
+
+country_event = {
+ id = xzskiff.2
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = {
+  OR = {
+   has_country_flag = xz_skiff_overflow
+   any_owned_ship = { is_ship_size = xz_starskiff }
+  }
+ }
+ immediate = {
+  if = {
+   limit = { xz_skiff_over = yes }
+   if = {
+    limit = { NOT = { has_country_flag = xz_skiff_overflow } }
+    set_country_flag = xz_skiff_overflow
+    set_timed_country_flag = { flag = xz_skiff_grace days = 179 }
+    country_event = { id = xzskiff.3 days = 180 }
+    if = { limit = { is_ai = no } country_event = { id = xzskiff.4 } }
+   }
+  }
+  else = {
+   remove_country_flag = xz_skiff_overflow
+   remove_country_flag = xz_skiff_grace
+  }
+ }
+}
+
+# An old timer may outlive a recovery and a new grace period. Never shorten the new grace.
+country_event = {
+ id = xzskiff.3
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = { has_country_flag = xz_skiff_overflow NOT = { has_country_flag = xz_skiff_grace } }
+ immediate = {
+   remove_country_flag = xz_skiff_overflow
+   if = {
+    limit = { xz_skiff_over = yes }
+    set_variable = { which = xz_skiff_to_retire value = value:xz_skiff_excess }
+    every_owned_ship = {
+     limit = { is_ship_size = xz_starskiff }
+     if = {
+      limit = { root = { check_variable = { which = xz_skiff_to_retire value > 0 } } }
+      root = { change_variable = { which = xz_skiff_to_retire value = -1 } }
+      delete_ship = { target = this kill_leader = no }
+     }
+    }
+    clear_variable = xz_skiff_to_retire
+    if = { limit = { is_ai = no } country_event = { id = xzskiff.5 } }
+   }
+ }
+}
+country_event = {
+ id = xzskiff.4
+ is_triggered_only = yes
+ title = xzskiff.4.name
+ desc = xzskiff.4.desc
+ picture = GFX_evt_cargoship_caravan
+ option = { name = OK }
+}
+country_event = {
+ id = xzskiff.5
+ is_triggered_only = yes
+ title = xzskiff.5.name
+ desc = xzskiff.5.desc
+ picture = GFX_evt_cargoship_caravan
+ option = { name = OK }
+}
+carrier_event = {
+ id = xzskiff.6
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = { is_xz_colony = yes exists = owner }
+ immediate = { owner = { xz_r3_sync = yes country_event = { id = xzskiff.2 } } }
+}
+ship_event = {
+ id = xzskiff.7
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = { is_ship_size = xz_starskiff exists = owner }
+ immediate = { owner = { xz_r3_sync = yes country_event = { id = xzskiff.2 } } }
+}
+country_event = {
+ id = xzskiff.8
+ is_triggered_only = yes
+ hide_window = yes
+ trigger = { has_country_flag = xz_skiff_overflow }
+ immediate = { country_event = { id = xzskiff.2 days = 1 } }
+}
+
+country_event = {
+ id = xzskiff.30
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = { OR = { is_nomadic = yes has_tradition = tr_xzaw_infi_war_factory has_tradition = tr_xzaw_infi_trade_network } }
+ immediate = { xz_r3_sync = yes }
+}
+country_event = {
+ id = xzskiff.31
+ hide_window = yes
+ is_triggered_only = yes
+ trigger = { is_nomadic = yes is_ai = no NOT = { has_country_flag = xz_r3_pending } }
+ immediate = {
+  set_timed_country_flag = { flag = xz_r3_pending days = 2 }
+  country_event = { id = xzskiff.30 days = 1 }
+ }
+}

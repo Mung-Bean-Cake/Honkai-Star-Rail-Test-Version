@@ -1,0 +1,36 @@
+namespace = xzaw_fleet_formation
+
+# Formation scale is set once when a ship is built, joins a fleet or upgrades.
+# This replaces the old monthly country-wide reapplication loop.
+ship_event = {
+    id = xzaw_fleet_formation.1
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        OR = {
+            owner = { has_origin = origin_xz_abundance_war }
+            owner = { is_country_type = f7_wing }
+            owner = { is_country_type = f7_pack }
+        }
+    }
+    immediate = {
+        if = {
+            limit = { owner = { has_origin = origin_xz_abundance_war } }
+            fleet = { set_formation_scale = 3.0 }
+        }
+        else_if = {
+            limit = { owner = { is_country_type = f7_wing } }
+            fleet = { set_formation_scale = 4.0 }
+        }
+        else_if = {
+            limit = { owner = { is_country_type = f7_pack } }
+            fleet = {
+                if = {
+                    limit = { has_fleet_flag = f7_fang }
+                    set_formation_scale = 8.0
+                }
+                else = { set_formation_scale = 4.0 }
+            }
+        }
+    }
+}

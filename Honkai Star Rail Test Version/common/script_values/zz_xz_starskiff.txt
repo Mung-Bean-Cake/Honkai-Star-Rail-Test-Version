@@ -1,0 +1,44 @@
+xz_r3_staff = {
+ base = 0
+ complex_trigger_modifier = {
+  trigger = total_workforce_with_job_tag
+  parameters = { tags = { xz_sky_staff } bonus_workforce = no }
+  mode = add
+ }
+}
+xz_skiff_cap = {
+ base = 0
+ modifier = { is_variable_set = xz_r3_staff_total add = this.xz_r3_staff_total }
+ divide = 200
+ floor = yes
+ add = 1
+ modifier = { has_tradition = tr_xzaw_infi_trade_network add = 5 }
+}
+xz_r3_count = {
+ base = 0
+ complex_trigger_modifier = {
+  trigger = count_owned_ship
+  parameters = { limit = { is_ship_size = xz_starskiff } }
+  mode = add
+ }
+}
+xz_skiff_excess = {
+ base = 0
+ complex_trigger_modifier = {
+  trigger = count_owned_ship
+  parameters = { limit = { is_ship_size = xz_starskiff } }
+  mode = add
+ }
+ subtract = value:xz_skiff_cap
+ min = 0
+}
+xz_skiff_production = {
+ base = 0
+ complex_trigger_modifier = {
+  trigger = planet_resource_compare
+  parameters = { resource = $RESOURCE$ type = produces }
+  mode = add
+  mult = 10
+ }
+ min = 0
+}

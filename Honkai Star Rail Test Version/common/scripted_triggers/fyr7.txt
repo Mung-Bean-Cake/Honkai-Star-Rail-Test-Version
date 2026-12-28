@@ -1,0 +1,108 @@
+f7_ark = { is_xz_arkship = yes exists = owner owner = { has_origin = origin_xz_abundance_war } }
+f7_double = { count_ship_in_system = { count >= 2 limit = { f7_ark = yes } } }
+f7_active = { has_planet_flag = f7_pen is_colony = yes is_occupied_flag = no exists = owner owner = { OR = { is_country_type = f7_pack is_country_type = f7_wing } } }
+f7_military = { OR = { is_ship_size = fyr_taowu is_ship_size = fyr_qishou is_ship_size = fyr_zhandou is_ship_size = fyr_shirou } }
+f7_response_ship = { OR = { is_ship_size = fyr_nayun is_ship_size = fyr_yunzhou is_ship_size = fyr_taowu is_ship_size = fyr_qishou is_ship_size = fyr_zhandou is_ship_size = fyr_shirou } }
+f7_side = { OR = { is_country_type = f7_pack is_country_type = f7_wing } }
+f7_normal = { is_country_type = default is_nomadic = no NOT = { has_origin = origin_xz_abundance_war } }
+f7_ai = { f7_normal = yes is_ai = yes any_owned_colony = { carrier = { is_scope_type = planet } } }
+f7_free = { is_in_combat = no NOR = { has_fleet_flag = f7_mission has_fleet_flag = f7_escort } }
+f9_home = {
+    OR = {
+        AND = { exists = starbase starbase = { is_owned_by = event_target:f7_pack is_controlled_by = event_target:f7_pack } }
+        any_system_planet = { f7_active = yes }
+    }
+}
+f9_war = { has_global_flag = f9_abundance_war }
+f9_target = { f7_ark = yes is_disabled = no exists = fleet }
+f9_ready = {
+    f7_free = yes exists = solar_system
+    NOT = { has_fleet_flag = f9_sortie }
+    OR = {
+        AND = { owner = { is_country_type = f7_wing } any_owned_ship = { OR = { is_ship_size = fyr_nayun is_ship_size = fyr_yunzhou } } }
+        AND = { owner = { is_country_type = f7_pack } any_owned_ship = { f7_military = yes } }
+    }
+}
+# The dedicated Windchaser raid fleet: available at the Fengrao cluster with its full striking strength.
+f7_raid_ready = {
+    f9_ready = yes
+    has_fleet_flag = f7_raid
+    solar_system = { is_same_value = event_target:f7_sky }
+    count_owned_ship = { count >= 10 limit = { is_ship_size = fyr_qishou } }
+    count_owned_ship = { count >= 30 limit = { is_ship_size = fyr_zhandou } }
+    count_owned_ship = { count >= 20 limit = { is_ship_size = fyr_yunzhou } }
+}
+f9_hunting = { any_owned_fleet = { has_fleet_flag = f9_sortie } }
+f9_can_raid = {
+    NOT = { has_global_flag = fyrcoal_active }
+    exists = event_target:f7_pack exists = event_target:f7_wing
+    NOT = { has_global_flag = f9_attack }
+    event_target:f7_wing = { any_owned_fleet = { f7_raid_ready = yes } }
+    any_country = { has_origin = origin_xz_abundance_war any_owned_ship = { f9_target = yes exists = solar_system } }
+}
+
+# A system in the defence zone: any Abundance-cluster region, or any system owned by Buli Pack.
+f7_defense_zone = {
+    OR = {
+        has_star_flag = f7_territory
+        has_star_flag = f7_pass
+        has_star_flag = f7_sky
+        AND = { exists = owner owner = { is_same_value = event_target:f7_pack } }
+    }
+}
+
+# Any mobile fleet not belonging to the Fengrao side counts as an intruder,
+# even if the player has not formally declared war yet.
+# Any foreign movable fleet present in the system: travelling OR parked/idle.
+# No is_mobile/is_fleet_idle state filter is used. Foreign starbase fleets are excluded
+# here because they are handled by the hostile-starbase branch.
+f7_intruder_fleet = {
+    exists = owner
+    # Exclude immobile starbases (handled as stations), but INCLUDE mobile arkships even
+    # though their vanilla ship class is shipclass_starbase.
+    NOT = { is_ship_class = shipclass_starbase NOT = { is_mobile = yes } }
+    NOT = { owner = { is_same_value = event_target:f7_pack } }
+    NOT = { owner = { is_same_value = event_target:f7_wing } }
+    # Hostile intruders as before, ordinary AI countries, ALL Xianzhou-origin countries
+    # and ALL nomadic countries/players present in the Fengrao zone.
+    OR = {
+        owner = { is_hostile = event_target:f7_pack }
+        owner = { is_ai = yes f7_normal = yes }
+        owner = { has_origin = origin_xz_abundance_war }
+        owner = { is_nomadic = yes }
+    }
+}
+
+# Country scope: owners whose starbases Fengrao forces may attack.
+# Ordinary hostile relations, ordinary AI countries, and AI nomads (for waystations only
+# via the station trigger below). Xianzhou-origin nomads are never included by the AI rule.
+f7_attackable_ai_station_owner = {
+    OR = {
+        is_hostile = event_target:f7_pack
+        AND = { is_ai = yes f7_normal = yes }
+        AND = { has_origin = origin_xz_abundance_war NOT = { f7_side = yes } }
+        AND = { is_nomadic = yes NOT = { f7_side = yes } }
+    }
+}
+
+# A star system in the Fengrao cluster proper (Longting, outer passes and Qiongsang).
+f7_cluster_system = {
+    OR = {
+        has_star_flag = f7_territory
+        has_star_flag = f7_pass
+        has_star_flag = f7_sky
+    }
+}
+
+# Planet scope: a colony held by a non-Fengrao country inside the Fengrao cluster.
+# The beast-swarm country is part of Fengrao and is not an invader. Occupied colonies are
+# already in the conquest pipeline and are not selected again.
+f7_reclaim_target_planet = {
+    is_colony = yes
+    is_occupied_flag = no
+    exists = owner
+    NOT = { owner = { f7_side = yes } }
+    NOT = { owner = { is_country_type = f7_beast } }
+    exists = solar_system
+    solar_system = { f7_cluster_system = yes }
+}

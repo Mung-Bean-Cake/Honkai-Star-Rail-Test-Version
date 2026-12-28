@@ -1,0 +1,47 @@
+xz_skiff_harvest = {
+ user_scope = fleet
+ scope = planet
+ automation = {
+  priority = 2
+  default_on = yes
+  tooltip = xz_skiff_harvest_desc
+ }
+ on_completed = on_xz_skiff_harvest
+ tooltip = xz_skiff_harvest_desc
+ icon = GFX_fleet_action_button_logistic_harvest_resources
+ icon_selected = GFX_fleet_action_button_logistic_harvest_resources
+ possible = {
+  custom_tooltip = { fail_text = xz_skiff_unavailable xz_skiff_valid_target = yes }
+ }
+ button_visible = { any_owned_ship = { is_ship_size = xz_starskiff } }
+ button_clickable = { always = yes }
+ activity_key = xz_skiff_harvest_activity_key
+ context_menu_name = xz_skiff_harvest
+ required_progress = 30
+ progress_activity_key = xz_skiff_harvest_progress_activity_key
+ required_progress_key = xz_skiff_harvest_required_progress_key
+ cooldown = 0
+ category = xz_skiff_collection
+ category_limit = 1
+ category_limit_fail_text = xz_skiff_busy
+ context_menu_ordering = weight
+ uses_vfx_type = harvest_effect
+ slot = 3
+ overrides_gained_resources = yes
+ completion_message_type = TOAST_HARVEST_RESOURCES_COMPLETE
+ completion_message_localization = xz_skiff_done
+ ai = {
+  weight = {
+   base = 15
+   inline_script = {
+    script = scripted_actions/ai_distance_modifiers
+    LOCAL_SYSTEM_CHECK = "any_system_planet = { is_same_value = ROOT }"
+   }
+   modifier = { factor = 1.5 is_colony = yes planet_resource_compare = { resource = alloys type = produces value > 25 } }
+   modifier = { factor = 1.5 is_colony = yes planet_resource_compare = { resource = energy type = produces value > 75 } }
+  }
+  max_jumps = 40
+  good_enough_weight = 100
+  ai_minister = interior
+ }
+}

@@ -1,0 +1,53 @@
+@base_tradition_agenda_cost = 7000
+
+#
+agenda_aha_time = {
+	agenda_cooldown = 1
+	agenda_cost = 1032
+	allow = {
+		has_country_flag = allow_show_time
+	}
+	potential = {
+		not = {has_country_flag = auto_aha_time}
+		has_country_flag = allow_show_time
+	}
+	modifier = {
+		
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {not = {any_owned_leader = {has_leader_flag = aha}}}
+				country_event = {id = xiaoqiaosi.1000}
+			}
+
+			if = {
+				limit = {any_owned_leader = {has_leader_flag = aha} not = { has_country_flag = first_aha_time}}
+				country_event = {id = xiaoqiaosi.996}
+			}
+			if = {
+				limit = {any_owned_leader = {has_leader_flag = aha} has_country_flag = first_aha_time}
+				country_event = {id = xiaoqiaosi.997}
+			}
+		}
+	}
+}
+agenda_auto_aha_time = {
+	agenda_cooldown = 1
+	agenda_cost = 10
+	allow = {
+		has_country_flag = allow_show_time
+	}
+	potential = {
+		has_country_flag = allow_show_time
+		owner = {any_owned_leader = {has_leader_flag = aha}}
+	}
+	modifier = {
+		
+	}
+	effect = {
+		hidden_effect = {
+			owner = {country_event = {id = xiaoqiaosi.995}}
+		}
+	}
+}

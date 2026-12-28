@@ -1,0 +1,43 @@
+namespace = xzaw_arkship_storage_capacity
+
+# Event-driven refresh: apply the permanent modifier at the current weighted
+# arkship count, or remove it when the country owns no Xianzhou arkships.
+event = {
+    id = xzaw_arkship_storage_capacity.1
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        remove_modifier = xzaw_arkship_storage_capacity
+        if = {
+            limit = { any_owned_ship = { is_xz_arkship = yes } }
+            add_modifier = {
+                modifier = xzaw_arkship_storage_capacity
+                days = -1
+                mult = value:xzaw_arkship_storage_capacity_weight
+            }
+        }
+    }
+}
+
+# Ship-scoped hooks for on_ship_built / on_ship_upgraded: only an arkship
+# reaching one of these hooks asks its owner to recalculate immediately.
+ship_event = {
+    id = xzaw_arkship_storage_capacity.2
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = { is_xz_arkship = yes }
+    immediate = {
+        owner = { country_event = { id = xzaw_arkship_storage_capacity.1 } }
+    }
+}
+
+# Destruction/disbandment hooks run while the final ship count may still be
+# settling. Recalculate on the following day instead of polling every month.
+event = {
+    id = xzaw_arkship_storage_capacity.3
+    hide_window = yes
+    is_triggered_only = yes
+    immediate = {
+        country_event = { id = xzaw_arkship_storage_capacity.1 days = 1 }
+    }
+}

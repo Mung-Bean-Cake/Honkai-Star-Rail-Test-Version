@@ -1,0 +1,459 @@
+xz_arkship_tier_1 = {
+	preserve_movement_animation_progress = yes
+	# Arkship specific stuff
+	graphical_culture = { "xz_arkship" }
+	hero_ship = {						# Use the Hero Ship UI, not the Juggernaut's.
+		hero_ship_fleet_background = "GFX_arkship_fleetview_military"
+		custom_class_text_color = R
+	}
+	is_starting_arkship = yes
+	class = shipclass_starbase			# Needs to be a Starbase to have starbase modules and buildings.
+	carries_colony = pc_ark				# Enables Arkship custom UI.
+	display_attack_neutral_fleet_button = no
+	automation_icon = GFX_fleet_order_auto_explore_arkship
+	arkship_picture = "arkship_military"
+	planet_view_header = "GFX_arkship_planetview_header_civilian"
+	can_disable = yes					# Arkships can be disabled.
+	stay_disabled = yes					# Arkships stay disabled until explicitly re-enabled from script.
+	never_lost = yes
+	collects_stockpile_from = {			# Arkships can collect resources from Waystations or Logistic Ships.
+		shipclass_starbase
+		shipclass_constructor
+	}
+	collects_stockpile_to_country = yes
+	accepts_all_modifiers = yes
+
+	use_shipnames_from = juggernaut
+
+	potential_construction = {
+		always = no
+	}
+	possible_construction = {
+		always = no
+	}
+
+	# Audio
+	on_click_sound = "arkship_military_selection"
+
+	# 2D Art
+	icon = ship_size_military_arkship_tier_3
+	icon_frame = 16
+	ship_class_icon_frame = 64
+	map_icon_override = {
+		normal = GFX_ship_icons_type_arkship
+		mixed = GFX_ship_icons_type_arkship_mixed
+		cloaked = GFX_ship_icons_type_arkship_cloaked
+		encamped = GFX_ship_icons_type_arkship_encamped
+	}
+
+	# 3D Art
+	entity = xz_luofu_root_entity
+	section_slots = {
+        "mid" = { locator = "part1" }
+        "1" = { locator = "module_01" }
+        "2" = { locator = "module_02" }
+        "3" = { locator = "module_03" }
+        "4" = { locator = "module_04" }
+        "5" = { locator = "module_05" }
+        "6" = { locator = "module_06" }
+        "7" = { locator = "module_07" }
+        "8" = { locator = "module_08" }
+        "9" = { locator = "module_09" }
+        "10" = { locator = "module_10" }
+        "11" = { locator = "module_11" }
+        "12" = { locator = "module_12" }
+        "13" = { locator = "module_13" }
+        "14" = { locator = "module_14" }
+        "15" = { locator = "module_15" }
+        "16" = { locator = "module_16" }
+        "17" = { locator = "module_17" }
+        "18" = { locator = "module_18" }
+        "19" = { locator = "module_19" }
+        "20" = { locator = "module_20" }
+        "21" = { locator = "module_21" }
+        "22" = { locator = "module_22" }
+        "23" = { locator = "module_23" }
+        "24" = { locator = "module_24" }
+        "25" = { locator = "module_25" }
+        "26" = { locator = "module_26" }
+        "spinal_mount_1" = { locator = "spinal_mount" }
+        "spinal_mount_2" = { locator = "spinal_mount_2" }
+        "spinal_mount_3" = { locator = "spinal_mount_3" }
+        "spinal_mount_4" = { locator = "spinal_mount_4" }
+    }
+
+	# Ship setup
+	formation_priority = @arkship_formation_priority_4
+	max_speed = @arkship_max_speed_100
+	acceleration = @arkship_acceleration_20_percent
+	rotation_speed = @arkship_rotation_speed_15_percent
+	construction_offset_mult = @arkship_construction_offset_4
+	collision_radius = 400
+	max_hitpoints = 700000
+	modifier = {
+		ship_evasion_add = @arkship_evasion_5
+		ship_armor_add = @arkship_armor_5000
+		ship_shield_add = @arkship_shield_5000
+		ship_shield_regen_add_static = @arkship_shield_regen_17_5
+		starbase_module_capacity_add = 30
+		starbase_building_capacity_add = 32
+		planet_max_districts_add = 71
+		ship_sensor_range_add = 1
+	}
+	ship_modifier = {
+		ship_starbase_stockpile_collection_rate_add = @arkship_collection_rate_add_625
+		ship_fire_rate_mult = @arkship_innate_mult_15_percent
+		ship_weapon_range_mult = @arkship_innate_mult_15_percent
+	}
+	size_multiplier = @arkship_size_120
+	fleet_slot_size = @arkship_slot_size_32
+
+	is_designable = no
+	num_target_locators = 0
+	is_space_station = no
+	can_have_federation_design = no
+	is_civilian = no
+
+	available_to_everyone = yes
+
+	enable_default_design = yes	#if yes, countries will have an auto-generated design at start
+
+	prerequisites = { "tech_military_arkship" }
+
+	combat_disengage_chance = @arkship_disengage_chance_2
+
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+
+	resources = {
+		category = starbase_arkships
+		upkeep = {
+			alloys = @arkship_upkeep_alloys_1_5
+			energy = @arkship_upkeep_energy_1_5
+		}
+		logistics = {
+			trade = @arkship_upkeep_logistics_0
+		}
+	}
+
+	min_upgrade_cost = {
+		alloys = 1
+	}
+
+	ai_ship_data = {
+	}
+}
+
+xz_arkship_tier_2 = {
+	preserve_movement_animation_progress = yes
+	# Arkship specific stuff
+	graphical_culture = { "xz_arkship" }
+	hero_ship = {						# Use the Hero Ship UI, not the Juggernaut's.
+		hero_ship_fleet_background = "GFX_arkship_fleetview_military"
+		custom_class_text_color = R
+	}
+	base_ship_size = "xz_arkship_tier_1"
+	class = shipclass_starbase			# Needs to be a Starbase to have starbase modules and buildings.
+	carries_colony = pc_ark				# Enables Arkship custom UI.
+	display_attack_neutral_fleet_button = no
+	automation_icon = GFX_fleet_order_auto_explore_arkship
+	arkship_picture = "arkship_military"
+	planet_view_header = "GFX_arkship_planetview_header_civilian"
+	can_disable = yes					# Arkships can be disabled.
+	stay_disabled = yes					# Arkships stay disabled until explicitly re-enabled from script.
+	never_lost = yes
+	collects_stockpile_from = {			# Arkships can collect resources from Waystations or Logistic Ships.
+		shipclass_starbase
+		shipclass_constructor
+	}
+	collects_stockpile_to_country = yes
+	accepts_all_modifiers = yes
+
+	use_shipnames_from = juggernaut
+
+	potential_construction = {
+		always = no
+	}
+	possible_construction = {
+		always = no
+	}
+
+	# Audio
+	on_click_sound = "arkship_military_selection"
+
+	# 2D Art
+	icon = ship_size_military_arkship_tier_3
+	icon_frame = 16
+	ship_class_icon_frame = 64
+	map_icon_override = {
+		normal = GFX_ship_icons_type_arkship
+		mixed = GFX_ship_icons_type_arkship_mixed
+		cloaked = GFX_ship_icons_type_arkship_cloaked
+		encamped = GFX_ship_icons_type_arkship_encamped
+	}
+
+	# 3D Art
+	entity = xz_luofu_root_entity
+	section_slots = {
+        "mid" = { locator = "part1" }
+        "1" = { locator = "module_01" }
+        "2" = { locator = "module_02" }
+        "3" = { locator = "module_03" }
+        "4" = { locator = "module_04" }
+        "5" = { locator = "module_05" }
+        "6" = { locator = "module_06" }
+        "7" = { locator = "module_07" }
+        "8" = { locator = "module_08" }
+        "9" = { locator = "module_09" }
+        "10" = { locator = "module_10" }
+        "11" = { locator = "module_11" }
+        "12" = { locator = "module_12" }
+        "13" = { locator = "module_13" }
+        "14" = { locator = "module_14" }
+        "15" = { locator = "module_15" }
+        "16" = { locator = "module_16" }
+        "17" = { locator = "module_17" }
+        "18" = { locator = "module_18" }
+        "19" = { locator = "module_19" }
+        "20" = { locator = "module_20" }
+        "21" = { locator = "module_21" }
+        "22" = { locator = "module_22" }
+        "23" = { locator = "module_23" }
+        "24" = { locator = "module_24" }
+        "25" = { locator = "module_25" }
+        "26" = { locator = "module_26" }
+        "spinal_mount_1" = { locator = "spinal_mount" }
+        "spinal_mount_2" = { locator = "spinal_mount_2" }
+        "spinal_mount_3" = { locator = "spinal_mount_3" }
+        "spinal_mount_4" = { locator = "spinal_mount_4" }
+    }
+
+	# Ship setup
+	formation_priority = @arkship_formation_priority_4
+	max_speed = @arkship_max_speed_100
+	acceleration = @arkship_acceleration_20_percent
+	rotation_speed = @arkship_rotation_speed_15_percent
+	construction_offset_mult = @arkship_construction_offset_4
+	collision_radius = 400
+	max_hitpoints = 700000
+	modifier = {
+		ship_evasion_add = @arkship_evasion_5
+		ship_armor_add = @arkship_armor_5000
+		ship_shield_add = @arkship_shield_5000
+		ship_shield_regen_add_static = @arkship_shield_regen_17_5
+		starbase_module_capacity_add = 30
+		starbase_building_capacity_add = 32
+		planet_max_districts_add = 91
+		ship_sensor_range_add = 1
+	}
+	ship_modifier = {
+		ship_starbase_stockpile_collection_rate_add = @arkship_collection_rate_add_625
+		ship_fire_rate_mult = @arkship_innate_mult_15_percent
+		ship_weapon_range_mult = @arkship_innate_mult_15_percent
+	}
+	size_multiplier = @arkship_size_120
+	fleet_slot_size = @arkship_slot_size_32
+
+	is_designable = no
+	num_target_locators = 0
+	is_space_station = no
+	can_have_federation_design = no
+	is_civilian = no
+
+	available_to_everyone = yes
+
+	enable_default_design = yes	#if yes, countries will have an auto-generated design at start
+
+	prerequisites = { "tech_arkship_tier_2" }
+
+	combat_disengage_chance = @arkship_disengage_chance_2
+
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+
+	base_buildtime = @arkship_build_time_900
+	resources = {
+		category = starbase_arkships
+		cost = {
+			alloys = @arkship_cost_alloys_5000
+			influence = @arkship_cost_influence_250
+		}
+		upkeep = {
+			alloys = @arkship_upkeep_alloys_3
+			energy = @arkship_upkeep_energy_3
+		}
+		logistics = {
+			trade = @arkship_upkeep_logistics_0
+		}
+	}
+
+	min_upgrade_cost = {
+		alloys = 1
+	}
+
+	ai_ship_data = {
+	}
+}
+
+xz_arkship_tier_3 = {
+	preserve_movement_animation_progress = yes
+	# Arkship specific stuff
+	graphical_culture = { "xz_arkship" }
+	hero_ship = {						# Use the Hero Ship UI, not the Juggernaut's.
+		hero_ship_fleet_background = "GFX_arkship_fleetview_military"
+		custom_class_text_color = R
+	}
+	base_ship_size = "xz_arkship_tier_1"
+	class = shipclass_starbase			# Needs to be a Starbase to have starbase modules and buildings.
+	carries_colony = pc_ark				# Enables Arkship custom UI.
+	display_attack_neutral_fleet_button = no
+	automation_icon = GFX_fleet_order_auto_explore_arkship
+	arkship_picture = "arkship_military"
+	planet_view_header = "GFX_arkship_planetview_header_civilian"
+	can_disable = yes					# Arkships can be disabled.
+	stay_disabled = yes					# Arkships stay disabled until explicitly re-enabled from script.
+	never_lost = yes
+	collects_stockpile_from = {			# Arkships can collect resources from Waystations or Logistic Ships.
+		shipclass_starbase
+		shipclass_constructor
+	}
+	collects_stockpile_to_country = yes
+	accepts_all_modifiers = yes
+
+	use_shipnames_from = juggernaut
+
+	potential_construction = {
+		always = no
+	}
+	possible_construction = {
+		always = no
+	}
+
+	# Audio
+	on_click_sound = "arkship_military_selection"
+
+	# 2D Art
+	icon = ship_size_military_arkship_tier_3
+	icon_frame = 16
+	ship_class_icon_frame = 64
+	map_icon_override = {
+		normal = GFX_ship_icons_type_arkship
+		mixed = GFX_ship_icons_type_arkship_mixed
+		cloaked = GFX_ship_icons_type_arkship_cloaked
+		encamped = GFX_ship_icons_type_arkship_encamped
+	}
+
+	# 3D Art
+	entity = xz_luofu_root_entity
+	section_slots = {
+        "mid" = { locator = "part1" }
+        "1" = { locator = "module_01" }
+        "2" = { locator = "module_02" }
+        "3" = { locator = "module_03" }
+        "4" = { locator = "module_04" }
+        "5" = { locator = "module_05" }
+        "6" = { locator = "module_06" }
+        "7" = { locator = "module_07" }
+        "8" = { locator = "module_08" }
+        "9" = { locator = "module_09" }
+        "10" = { locator = "module_10" }
+        "11" = { locator = "module_11" }
+        "12" = { locator = "module_12" }
+        "13" = { locator = "module_13" }
+        "14" = { locator = "module_14" }
+        "15" = { locator = "module_15" }
+        "16" = { locator = "module_16" }
+        "17" = { locator = "module_17" }
+        "18" = { locator = "module_18" }
+        "19" = { locator = "module_19" }
+        "20" = { locator = "module_20" }
+        "21" = { locator = "module_21" }
+        "22" = { locator = "module_22" }
+        "23" = { locator = "module_23" }
+        "24" = { locator = "module_24" }
+        "25" = { locator = "module_25" }
+        "26" = { locator = "module_26" }
+        "spinal_mount_1" = { locator = "spinal_mount" }
+        "spinal_mount_2" = { locator = "spinal_mount_2" }
+        "spinal_mount_3" = { locator = "spinal_mount_3" }
+        "spinal_mount_4" = { locator = "spinal_mount_4" }
+    }
+
+	# Ship setup
+	formation_priority = @arkship_formation_priority_4
+	max_speed = @arkship_max_speed_100
+	acceleration = @arkship_acceleration_20_percent
+	rotation_speed = @arkship_rotation_speed_15_percent
+	construction_offset_mult = @arkship_construction_offset_4
+	collision_radius = 400
+	max_hitpoints = 700000
+	modifier = {
+		ship_evasion_add = @arkship_evasion_5
+		ship_armor_add = @arkship_armor_5000
+		ship_shield_add = @arkship_shield_5000
+		ship_shield_regen_add_static = @arkship_shield_regen_17_5
+		starbase_module_capacity_add = 30
+		starbase_building_capacity_add = 32
+		planet_max_districts_add = 111
+		ship_sensor_range_add = 1
+	}
+	ship_modifier = {
+		ship_starbase_stockpile_collection_rate_add = @arkship_collection_rate_add_625
+		ship_fire_rate_mult = @arkship_innate_mult_15_percent
+		ship_weapon_range_mult = @arkship_innate_mult_15_percent
+	}
+	size_multiplier = @arkship_size_120
+	fleet_slot_size = @arkship_slot_size_32
+
+	is_designable = no
+	num_target_locators = 0
+	is_space_station = no
+	can_have_federation_design = no
+	is_civilian = no
+
+	available_to_everyone = yes
+
+	enable_default_design = yes	#if yes, countries will have an auto-generated design at start
+
+	prerequisites = { "tech_arkship_tier_3" }
+
+	combat_disengage_chance = @arkship_disengage_chance_2
+
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+
+	base_buildtime = @arkship_build_time_1080
+	resources = {
+		category = starbase_arkships
+		cost = {
+			alloys = @arkship_cost_alloys_5000
+			influence = @arkship_cost_influence_250
+		}
+		upkeep = {
+			alloys = @arkship_upkeep_alloys_4_5
+			energy = @arkship_upkeep_energy_4_5
+		}
+		logistics = {
+			trade = @arkship_upkeep_logistics_0
+		}
+	}
+
+	min_upgrade_cost = {
+		alloys = 1
+	}
+
+	ai_ship_data = {
+	}
+}

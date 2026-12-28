@@ -1,0 +1,440 @@
+# Colony scope. Remove unwanted vanilla decks (military / forever cruise) automatically seeded by pc_ark.
+# The three economic vanilla ark decks (city / generator / basic) are intentionally kept for Xianzhou.
+xzr_remove_old_decks = {
+  if = { limit = { has_district = district_ark_military } while = { count = 120 if = { limit = { has_district = district_ark_military } remove_district = district_ark_military } } }
+  if = { limit = { has_district = district_ark_forever_cruise } while = { count = 120 if = { limit = { has_district = district_ark_forever_cruise } remove_district = district_ark_forever_cruise } } }
+}
+xzr_seed_sky = {
+ if = {
+  limit = { NOT = { has_district = district_xz_sky } }
+  add_district = district_xz_sky
+ }
+ # [xzaw_update] One each of the three vanilla economic arkship decks.
+ if = { limit = { NOT = { has_district = district_ark_city } } add_district = district_ark_city }
+ if = { limit = { NOT = { has_district = district_ark_generator } } add_district = district_ark_generator }
+ if = { limit = { NOT = { has_district = district_ark_basic } } add_district = district_ark_basic }
+ xzr_remove_old_decks = yes
+}
+
+# Called only on a new ship or the starting capital, never on a completed member.
+xzr32_prepare_ship = {
+ starbase = {
+  set_starbase_module = { slot = 1 module = arkship_engineering_bay }
+  set_starbase_module = { slot = 2 module = arkship_docking_bay }
+  set_starbase_building = { slot = 1 building = arkship_xzaw_base_hub }
+  set_starbase_building = { slot = 2 building = arkship_xzaw_advanced_hub }
+  set_starbase_building = { slot = 3 building = arkship_xzaw_unity_hub }
+ }
+ colony = {
+  clear_blockers = yes
+  clear_deposits = yes
+  remove_all_buildings = yes
+  remove_all_districts = yes
+  add_district = district_xz_sky
+  add_district = district_xz_sky
+  add_district = district_xz_forge
+  add_district = district_xz_divine
+  add_district = district_xz_realm
+  add_district = district_xz_cloud
+  add_district = district_xz_alchemy
+  # [xzaw_update] One each of the three vanilla economic arkship decks.
+  add_district = district_ark_city
+  add_district = district_ark_generator
+  add_district = district_ark_basic
+  if = {
+   limit = { owner = { is_machine_empire = yes } }
+   add_building = building_machine_capital
+   add_building = building_machine_assembly_plant
+  }
+  else_if = {
+   limit = { owner = { is_hive_empire = yes } }
+   add_building = building_hive_capital
+   add_building = building_spawning_pool
+  }
+  else = {
+   add_building = building_capital
+   add_building = { building = building_holo_theatres zone = zone_xz_alchemy }
+  }
+  while = {
+   count = 60
+   if = {
+    limit = { pop_amount < 6000 }
+    create_pop_group = { size = 100 species = owner_main_species }
+   }
+  }
+ }
+}
+
+# Arkship automation (auto-explore/auto-harvest etc.) needs a fleet commander, exactly
+# like vanilla home_arkship_initial_setup assigns one. Xianzhou's create_fleet paths did
+# not assign any leader. Fleet scope.
+xzr32_ensure_arkship_leader = {
+ # Set the wide Xianzhou formation when each new-game arkship fleet is created.
+ set_formation_scale = 3.0
+ if = {
+  limit = { NOT = { exists = leader } any_owned_ship = { is_xz_arkship = yes exists = colony } }
+  owner = {
+   create_leader = {
+    class = commander
+    name = random
+    species = owner_main_species
+    randomize_traits = no
+    traits = { 1 = random_common }
+   }
+  }
+  set_leader = last_created_leader
+  log = "XZR32 assigned commander to arkship fleet"
+ }
+}
+
+xzr32_init_luofu = {
+ set_name = "NAME_XZAW_LUOFU"
+ fleet = {
+  set_name = "NAME_XZAW_LUOFU"
+  set_fleet_stance = evasive
+  set_fleet_flag = xzaw_luofu_fleet
+ }
+ colony = { set_name = "NAME_XZAW_LUOFU" }
+ xzr32_prepare_ship = yes
+ set_ship_flag = xzr_luofu
+ fleet = { xzr32_ensure_arkship_leader = yes }
+ log = "XZR32 initialized luofu"
+}
+
+# System -> fleet -> newly created ship. The caller is a country event.
+xzr32_create_luofu = {
+ create_fleet = {
+  name = "NAME_XZAW_LUOFU"
+  effect = {
+   set_owner = root
+   create_ship = {
+    name = "NAME_XZAW_LUOFU"
+    prefix = no
+    random_existing_design = xz_arkship_tier_1
+    graphical_culture = xz_arkship
+    create_colony = yes
+   }
+   set_location = { target = prev distance = 80 angle = random }
+   every_owned_ship = {
+    limit = { is_ship_size = xz_arkship_tier_1 exists = colony }
+    xzr32_init_luofu = yes
+   }
+  }
+ }
+}
+
+xzr32_init_fanghu = {
+ set_name = "NAME_XZAW_FANGHU"
+ fleet = {
+  set_name = "NAME_XZAW_FANGHU"
+  set_fleet_stance = evasive
+  set_fleet_flag = xzaw_fanghu_fleet
+ }
+ colony = { set_name = "NAME_XZAW_FANGHU" }
+ xzr32_prepare_ship = yes
+ set_ship_flag = xzr_fanghu
+ fleet = { xzr32_ensure_arkship_leader = yes }
+ log = "XZR32 initialized fanghu"
+}
+
+# System -> fleet -> newly created ship. The caller is a country event.
+xzr32_create_fanghu = {
+ create_fleet = {
+  name = "NAME_XZAW_FANGHU"
+  effect = {
+   set_owner = root
+   create_ship = {
+    name = "NAME_XZAW_FANGHU"
+    prefix = no
+    random_existing_design = xz_arkship_tier_1
+    graphical_culture = xz_arkship
+    create_colony = yes
+   }
+   set_location = { target = prev distance = 125 angle = 0 }
+   every_owned_ship = {
+    limit = { is_ship_size = xz_arkship_tier_1 exists = colony }
+    xzr32_init_fanghu = yes
+   }
+  }
+ }
+}
+
+xzr32_outlying_fanghu = {
+ if = {
+  limit = { NOT = { any_owned_ship = { has_ship_flag = xzr_fanghu } } }
+  capital_scope.solar_system = {
+   xzr32_create_fanghu = yes
+  }
+ }
+}
+
+xzr32_init_xuling = {
+ set_name = "NAME_XZAW_XULING"
+ fleet = {
+  set_name = "NAME_XZAW_XULING"
+  set_fleet_stance = evasive
+  set_fleet_flag = xzaw_xuling_fleet
+ }
+ colony = { set_name = "NAME_XZAW_XULING" }
+ xzr32_prepare_ship = yes
+ set_ship_flag = xzr_xuling
+ fleet = { xzr32_ensure_arkship_leader = yes }
+ log = "XZR32 initialized xuling"
+}
+
+# System -> fleet -> newly created ship. The caller is a country event.
+xzr32_create_xuling = {
+ create_fleet = {
+  name = "NAME_XZAW_XULING"
+  effect = {
+   set_owner = root
+   create_ship = {
+    name = "NAME_XZAW_XULING"
+    prefix = no
+    random_existing_design = xz_arkship_tier_1
+    graphical_culture = xz_arkship
+    create_colony = yes
+   }
+   set_location = { target = prev distance = 125 angle = 45 }
+   every_owned_ship = {
+    limit = { is_ship_size = xz_arkship_tier_1 exists = colony }
+    xzr32_init_xuling = yes
+   }
+  }
+ }
+}
+
+xzr32_outlying_xuling = {
+ if = {
+  limit = { NOT = { any_owned_ship = { has_ship_flag = xzr_xuling } } }
+  capital_scope.solar_system = {
+   xzr32_create_xuling = yes
+  }
+ }
+}
+
+xzr32_init_yaoqing = {
+ set_name = "NAME_XZAW_YAOQING"
+ fleet = {
+  set_name = "NAME_XZAW_YAOQING"
+  set_fleet_stance = evasive
+  set_fleet_flag = xzaw_yaoqing_fleet
+ }
+ colony = { set_name = "NAME_XZAW_YAOQING" }
+ xzr32_prepare_ship = yes
+ set_ship_flag = xzr_yaoqing
+ fleet = { xzr32_ensure_arkship_leader = yes }
+ log = "XZR32 initialized yaoqing"
+}
+
+# System -> fleet -> newly created ship. The caller is a country event.
+xzr32_create_yaoqing = {
+ create_fleet = {
+  name = "NAME_XZAW_YAOQING"
+  effect = {
+   set_owner = root
+   create_ship = {
+    name = "NAME_XZAW_YAOQING"
+    prefix = no
+    random_existing_design = xz_arkship_tier_1
+    graphical_culture = xz_arkship
+    create_colony = yes
+   }
+   set_location = { target = prev distance = 125 angle = 90 }
+   every_owned_ship = {
+    limit = { is_ship_size = xz_arkship_tier_1 exists = colony }
+    xzr32_init_yaoqing = yes
+   }
+  }
+ }
+}
+
+xzr32_outlying_yaoqing = {
+ if = {
+  limit = { NOT = { any_owned_ship = { has_ship_flag = xzr_yaoqing } } }
+  capital_scope.solar_system = {
+   xzr32_create_yaoqing = yes
+  }
+ }
+}
+
+xzr32_init_zhuming = {
+ set_name = "NAME_XZAW_ZHUMING"
+ fleet = {
+  set_name = "NAME_XZAW_ZHUMING"
+  set_fleet_stance = evasive
+  set_fleet_flag = xzaw_zhuming_fleet
+ }
+ colony = { set_name = "NAME_XZAW_ZHUMING" }
+ xzr32_prepare_ship = yes
+ set_ship_flag = xzr_zhuming
+ fleet = { xzr32_ensure_arkship_leader = yes }
+ log = "XZR32 initialized zhuming"
+}
+
+# System -> fleet -> newly created ship. The caller is a country event.
+xzr32_create_zhuming = {
+ create_fleet = {
+  name = "NAME_XZAW_ZHUMING"
+  effect = {
+   set_owner = root
+   create_ship = {
+    name = "NAME_XZAW_ZHUMING"
+    prefix = no
+    random_existing_design = xz_arkship_tier_1
+    graphical_culture = xz_arkship
+    create_colony = yes
+   }
+   set_location = { target = prev distance = 125 angle = 135 }
+   every_owned_ship = {
+    limit = { is_ship_size = xz_arkship_tier_1 exists = colony }
+    xzr32_init_zhuming = yes
+   }
+  }
+ }
+}
+
+xzr32_outlying_zhuming = {
+ if = {
+  limit = { NOT = { any_owned_ship = { has_ship_flag = xzr_zhuming } } }
+  capital_scope.solar_system = {
+   xzr32_create_zhuming = yes
+  }
+ }
+}
+
+xzr32_init_yuque = {
+ set_name = "NAME_XZAW_YUQUE"
+ fleet = {
+  set_name = "NAME_XZAW_YUQUE"
+  set_fleet_stance = evasive
+  set_fleet_flag = xzaw_yuque_fleet
+ }
+ colony = { set_name = "NAME_XZAW_YUQUE" }
+ xzr32_prepare_ship = yes
+ set_ship_flag = xzr_yuque
+ fleet = { xzr32_ensure_arkship_leader = yes }
+ log = "XZR32 initialized yuque"
+}
+
+# System -> fleet -> newly created ship. The caller is a country event.
+xzr32_create_yuque = {
+ create_fleet = {
+  name = "NAME_XZAW_YUQUE"
+  effect = {
+   set_owner = root
+   create_ship = {
+    name = "NAME_XZAW_YUQUE"
+    prefix = no
+    random_existing_design = xz_arkship_tier_1
+    graphical_culture = xz_arkship
+    create_colony = yes
+   }
+   set_location = { target = prev distance = 125 angle = 180 }
+   every_owned_ship = {
+    limit = { is_ship_size = xz_arkship_tier_1 exists = colony }
+    xzr32_init_yuque = yes
+   }
+  }
+ }
+}
+
+xzr32_outlying_yuque = {
+ if = {
+  limit = { NOT = { any_owned_ship = { has_ship_flag = xzr_yuque } } }
+  capital_scope.solar_system = {
+   xzr32_create_yuque = yes
+  }
+ }
+}
+
+xzr32_init_daiyu = {
+ set_name = "NAME_XZAW_DAIYU"
+ fleet = {
+  set_name = "NAME_XZAW_DAIYU"
+  set_fleet_stance = evasive
+  set_fleet_flag = xzaw_daiyu_fleet
+ }
+ colony = { set_name = "NAME_XZAW_DAIYU" }
+ xzr32_prepare_ship = yes
+ set_ship_flag = xzr_daiyu
+ fleet = { xzr32_ensure_arkship_leader = yes }
+ log = "XZR32 initialized daiyu"
+}
+
+# System -> fleet -> newly created ship. The caller is a country event.
+xzr32_create_daiyu = {
+ create_fleet = {
+  name = "NAME_XZAW_DAIYU"
+  effect = {
+   set_owner = root
+   create_ship = {
+    name = "NAME_XZAW_DAIYU"
+    prefix = no
+    random_existing_design = xz_arkship_tier_1
+    graphical_culture = xz_arkship
+    create_colony = yes
+   }
+   set_location = { target = prev distance = 125 angle = 225 }
+   every_owned_ship = {
+    limit = { is_ship_size = xz_arkship_tier_1 exists = colony }
+    xzr32_init_daiyu = yes
+   }
+  }
+ }
+}
+
+xzr32_outlying_daiyu = {
+ if = {
+  limit = { NOT = { any_owned_ship = { has_ship_flag = xzr_daiyu } } }
+  capital_scope.solar_system = {
+   xzr32_create_daiyu = yes
+  }
+ }
+}
+
+
+xzr32_init_yuanqiao = {
+ set_name = "NAME_XZAW_YUANQIAO"
+ fleet = {
+  set_name = "NAME_XZAW_YUANQIAO"
+  set_fleet_stance = evasive
+  set_fleet_flag = xzaw_yuanqiao_fleet
+ }
+ colony = { set_name = "NAME_XZAW_YUANQIAO" }
+ xzr32_prepare_ship = yes
+ set_ship_flag = xzr_yuanqiao
+ fleet = { xzr32_ensure_arkship_leader = yes }
+ log = "XZR32 initialized yuanqiao"
+}
+
+# System -> fleet -> newly created ship. The caller is a country event.
+xzr32_create_yuanqiao = {
+ create_fleet = {
+  name = "NAME_XZAW_YUANQIAO"
+  effect = {
+   set_owner = root
+   create_ship = {
+    name = "NAME_XZAW_YUANQIAO"
+    prefix = no
+    random_existing_design = xz_arkship_tier_1
+    graphical_culture = xz_arkship
+    create_colony = yes
+   }
+   set_location = { target = prev distance = 125 angle = 315 }
+   every_owned_ship = {
+    limit = { is_ship_size = xz_arkship_tier_1 exists = colony }
+    xzr32_init_yuanqiao = yes
+   }
+  }
+ }
+}
+
+xzr32_outlying_yuanqiao = {
+ if = {
+  limit = { NOT = { any_owned_ship = { has_ship_flag = xzr_yuanqiao } } }
+  capital_scope.solar_system = {
+   xzr32_create_yuanqiao = yes
+  }
+ }
+}

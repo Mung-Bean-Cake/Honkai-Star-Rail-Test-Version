@@ -1,0 +1,120 @@
+tr_xzaw_adopt = { #采用仙舟传统树效果
+	possible = {
+		has_origin = origin_xz_abundance_war
+	}
+	modifier = {
+		station_gatherers_produces_mult = 0.20
+	}
+	on_enabled = {
+		hidden_effect = {
+			add_research_option = tech_xzaw_mineral_and_energy
+		}
+	}
+	unlocks_agenda = agenda_xzaw_advantage
+	custom_tooltip = tr_xzaw_adopt_desc
+}
+
+tr_xzaw_finish = { #w完成仙舟传统树
+	
+	modifier = {
+		planet_housing_add = 700
+		planet_jobs_upkeep_mult = -0.05
+		ascension_perks_add = 1
+	}
+}
+
+tr_xzaw_infi_dexterity_bird_logistics = { #机巧物流中心
+	possible = { #前置采用仙舟传统树
+		has_tradition = tr_xzaw_adopt
+	}
+	#custom_tooltip = tr_xzaw_infi_dexterity_bird_logistics_desc
+	modifier = {
+		planet_structures_cost_mult = -0.15
+		planet_buildings_upkeep_mult = -0.15
+		planet_districts_upkeep_mult = -0.20
+		planet_building_build_speed_mult = 0.20
+	}
+	on_enabled = {
+		hidden_effect = {
+			add_research_option = tech_xzaw_kuozhang
+			add_research_option = tech_xzaw_gongzao_1
+		}
+	}
+}
+
+tr_xzaw_infi_war_factory = { #仙舟战争工厂
+	possible = { #前置采用机巧物流中心
+		has_tradition = tr_xzaw_infi_dexterity_bird_logistics
+	}
+	#custom_tooltip = tr_xzaw_infi_dexterity_bird_logistics
+	custom_tooltip_with_modifiers = xz_war_r3
+	modifier = {
+		
+		
+		starbase_shipyard_build_cost_mult = -0.50
+		starbase_shipyard_build_speed_mult = 4.00
+		ships_upkeep_mult = -0.70
+	}
+	on_enabled = {
+		hidden_effect = {
+			xz_r3_sync = yes
+			add_research_option = tech_xzaw_gongzao_2
+			add_research_option = tech_xzaw_yunqi
+			add_research_option = tech_xzaw_xz_thunder_crossbow
+			add_research_option = tech_xzaw_xz_guanxing_ballista
+			add_research_option = tech_xzaw_xz_thunder_crossbow_titan
+			add_research_option = tech_xzaw_fanxing_yuzu
+			set_country_flag = xzaw_fanxing_option_granted
+		}
+	}
+}
+
+tr_xzaw_infi_xingcha_transportation = { #星槎航道网络
+	possible = { #前置采用仙舟传统树
+		has_tradition = tr_xzaw_adopt
+	}
+	modifier = {
+		ship_speed_mult = 0.25
+		ship_ftl_jumpdrive_range_mult = 0.25
+		ship_winddown_mult = -0.25
+		ship_windup_mult = -0.25
+	}
+	on_enabled = {
+		hidden_effect = {
+			add_research_option = tech_xzaw_dandingsi_1
+		}
+	}
+	custom_tooltip = tr_xzaw_infi_xingcha_transportation_desc
+}
+
+tr_xzaw_infi_trade_network = { #仙舟贸易网络
+	possible = { #前置采用机巧物流中心
+		has_tradition = tr_xzaw_infi_dexterity_bird_logistics
+	}
+	#custom_tooltip_with_modifiers = tr_xzaw_infi_trade_network_desc
+	custom_tooltip_with_modifiers = xz_trade_r3
+	modifier = {
+		planet_jobs_produces_mult = 0.10
+	}
+	on_enabled = { hidden_effect = { xz_r3_sync = yes } }
+}
+
+tr_xzaw_infi_divine_department = { #太卜司气运场
+	possible = { #前置采用星槎航道网络
+		has_tradition = tr_xzaw_infi_xingcha_transportation
+	}
+	#custom_tooltip_with_modifiers = tr_xzaw_infi_divine_department_desc
+	modifier = {
+		intel_decryption_add = 4
+		intel_encryption_add = 4
+		physics_tech_cost_mult = -0.15
+		society_tech_cost_mult = -0.15
+		engineering_tech_cost_mult = -0.15
+		all_technology_research_speed = 0.20
+	}
+	on_enabled = {
+		hidden_effect = {
+			add_research_option = tech_xzaw_taipu
+		}
+	}
+}

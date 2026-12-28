@@ -1,0 +1,23 @@
+# Purple Taotie Feast point-defence muzzle and hit effects (cloned from vanilla red laser PD entities).
+entity = {
+	name = "fyr_taotie_muzzle_entity"
+	pdxmesh = "locator_mesh"
+	
+	default_state = "idle"
+	state = { name = "idle" state_time = 0.1 looping = no
+		event = { time = 0 particle = "fyr_taotie_muzzle_particle" keep_particle = yes }
+		event = { trigger_once = yes sound = { soundeffect = "point_defense_fire" } }
+		event = { trigger_once = yes sound = { soundeffect = "distance_point_defense_fire" } }	
+	}
+}
+
+entity = {
+	name = "fyr_taotie_hit_entity"
+	cull_radius = 50.0
+	default_state = "idle"
+	state = { name = "idle" 
+		event = { time = 0.0 particle = "fyr_taotie_hit_effect" }
+	}
+	state = { name = "stop" state_time = 0.5 looping = no }
+}
+

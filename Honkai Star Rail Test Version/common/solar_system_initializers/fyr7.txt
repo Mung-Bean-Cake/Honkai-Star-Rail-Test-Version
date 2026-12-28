@@ -1,0 +1,368 @@
+f7_pasture = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_territory }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 55 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_continental size = 18 orbit_distance = 45 orbit_angle = 100 has_ring = no
+        flags = { f7_seed }
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 60 orbit_angle = 165 has_ring = no
+    }
+}
+# The central system's royal seat. Its savannah world is colonised separately
+# from the ranches and does not receive the f7_seed/f7_pen ranch flags.
+f7_court = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_territory }
+    # Double Longting's containment bounds (380/480 -> 760/960) without moving
+    # any existing body. With the final orbit at 700, these explicit margins
+    # give inner_radius = 700 + 60 and outer_radius = 760 + 200.
+    inner_radius_offset = 60
+    outer_radius_offset = 200
+    # Longting: original orbits scaled x2 (molten 110, royal court 200, gas giant 320).
+    # Existing worlds/belts keep their positions; new outer gas giants, a new
+    # outermost belt, shattered worlds and wreck hulks extend the system.
+    asteroid_belt = { type = rocky_asteroid_belt radius = 60 }
+    asteroid_belt = { type = icy_asteroid_belt radius = 370 }
+    asteroid_belt = { type = rocky_asteroid_belt radius = 390 }
+    asteroid_belt = { type = rocky_asteroid_belt radius = { min = 625 max = 710 } }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+        # Eight derelict capital-ship wrecks scattered inside the outermost belt.
+        init_effect = {
+            create_ambient_object = { type = "f7_court_battleship_wreck_object" location = this }
+            last_created_ambient_object = { set_location = { target = prev distance = 646 angle = 18 } }
+            create_ambient_object = { type = "f7_court_battleship_wreck_object" location = this }
+            last_created_ambient_object = { set_location = { target = prev distance = 688 angle = 137 } }
+            create_ambient_object = { type = "f7_court_battleship_wreck_object" location = this }
+            last_created_ambient_object = { set_location = { target = prev distance = 665 angle = 245 } }
+            create_ambient_object = { type = "f7_court_juggernaut_wreck_object" location = this }
+            last_created_ambient_object = { set_location = { target = prev distance = 675 angle = 78 } }
+            create_ambient_object = { type = "f7_court_juggernaut_wreck_object" location = this }
+            last_created_ambient_object = { set_location = { target = prev distance = 695 angle = 300 } }
+            create_ambient_object = { type = "f7_court_cruiser_wreck_object" location = this }
+            last_created_ambient_object = { set_location = { target = prev distance = 638 angle = 190 } }
+            create_ambient_object = { type = "f7_court_cruiser_wreck_object" location = this }
+            last_created_ambient_object = { set_location = { target = prev distance = 655 angle = 335 } }
+            create_ambient_object = { type = "f7_court_cruiser_wreck_object" location = this }
+            last_created_ambient_object = { set_location = { target = prev distance = 702 angle = 50 } }
+        }
+    }
+    # Gaia world 1 (~30)
+    planet = {
+        class = pc_gaia size = 30 orbit_distance = 75 orbit_angle = 30 has_ring = no
+    }
+    # Original molten world, orbit doubled to 110.
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 35 orbit_angle = 70 has_ring = no
+    }
+    # Added gas giant 1, with a habitable continental moon.
+    planet = {
+        class = pc_gas_giant size = 30 orbit_distance = 30 orbit_angle = 260 has_ring = yes
+        moon = {
+            class = pc_continental size = 18 orbit_distance = 35 orbit_angle = 45 has_ring = no
+        }
+    }
+    # Gaia world 2 (~30)
+    planet = {
+        class = pc_gaia size = 30 orbit_distance = 30 orbit_angle = 155 has_ring = no
+    }
+    # Borisin Royal Court: original orbit doubled to 200, remains a savannah world.
+    planet = {
+        class = pc_savannah size = 22 orbit_distance = 30 orbit_angle = 100 has_ring = no
+        flags = { f7_court }
+    }
+    # Added gas giant 2
+    planet = {
+        class = pc_gas_giant size = 30 orbit_distance = 35 orbit_angle = 15 has_ring = no
+    }
+    # Gaia world 3 (~30)
+    planet = {
+        class = pc_gaia size = 30 orbit_distance = 30 orbit_angle = 250 has_ring = no
+    }
+    # Added gas giant 3
+    planet = {
+        class = pc_gas_giant size = 30 orbit_distance = 25 orbit_angle = 120 has_ring = no
+    }
+    # Original gas giant, orbit doubled to 320.
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 30 orbit_angle = 165 has_ring = no
+    }
+    # Added gas giant 4, outermost planet.
+    planet = {
+        class = pc_gas_giant size = 30 orbit_distance = 30 orbit_angle = 205 has_ring = no
+    }
+    # Three new outer gas giants, appended after orbit 350 without moving any
+    # earlier body: cumulative orbits 450, 520 and 590.
+    planet = {
+        class = pc_gas_giant size = 30 orbit_distance = 100 orbit_angle = 45 has_ring = yes
+    }
+    planet = {
+        class = pc_gas_giant size = 30 orbit_distance = 70 orbit_angle = 225 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 30 orbit_distance = 70 orbit_angle = 315 has_ring = yes
+    }
+    # Several shattered planets inside the new outer belt (625-710), at orbits
+    # 640, 660, 680 and 700. The final orbit 700 plus the explicit margins
+    # above produces doubled saved system bounds 760 / 960.
+    planet = {
+        class = pc_shattered size = { min = 10 max = 20 } orbit_distance = 50 orbit_angle = 22 has_ring = no
+    }
+    planet = {
+        class = pc_shattered size = { min = 10 max = 20 } orbit_distance = 20 orbit_angle = 151 has_ring = no
+    }
+    planet = {
+        class = pc_shattered size = { min = 10 max = 20 } orbit_distance = 20 orbit_angle = 254 has_ring = no
+    }
+    planet = {
+        class = pc_shattered size = { min = 10 max = 20 } orbit_distance = 20 orbit_angle = 318 has_ring = no
+    }
+}
+f7_field = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_territory }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 55 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_continental size = 18 orbit_distance = 45 orbit_angle = 100 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 60 orbit_angle = 165 has_ring = no
+    }
+}
+
+# Modu (f7_n11): dedicated enlarged system template, exactly 2x the old f7_field layout.
+# Orbit increments are doubled (55/45/60 -> 110/90/120, outermost orbit 160 -> 320).
+# Together with doubled containment margins (inner offset 30 -> 60, outer offset 100 -> 200),
+# the saved system bounds double from inner/outer 190/290 to 380/580.
+f7_modu = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_territory }
+    inner_radius_offset = 60
+    outer_radius_offset = 200
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 110 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_continental size = 18 orbit_distance = 90 orbit_angle = 100 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 120 orbit_angle = 165 has_ring = no
+    }
+}
+
+f7_field_tropical = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_territory }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 55 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_tropical size = 18 orbit_distance = 45 orbit_angle = 100 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 60 orbit_angle = 165 has_ring = no
+    }
+}
+
+f7_field_ocean = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_territory }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 55 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_ocean size = 18 orbit_distance = 45 orbit_angle = 100 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 60 orbit_angle = 165 has_ring = no
+    }
+}
+
+f7_field_gaia = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_territory }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 55 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_gaia size = 18 orbit_distance = 45 orbit_angle = 100 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 60 orbit_angle = 165 has_ring = no
+    }
+}
+# Non-habitable garrison marches used by the outer ring. They are still
+# f7_territory: f7_nations gives every such system a Borisin nest starbase.
+f7_march = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_territory }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 55 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_barren size = 18 orbit_distance = 45 orbit_angle = 100 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 60 orbit_angle = 165 has_ring = no
+    }
+}
+f7_pass = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_pass }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 55 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_barren size = 18 orbit_distance = 45 orbit_angle = 100 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 60 orbit_angle = 165 has_ring = no
+    }
+}
+f7_sky = {
+    usage = misc_system_init
+    usage_odds = 0
+    name = "NAME_f7_sky" class = sc_fyr_quaternary flags = { f7_sky }
+    # Fourth star sits at the system barycenter. It is the first star entry,
+    # so system-scoped create_starbase anchors Qiongsang on this central star.
+    planet = {
+        class = pc_g_star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    asteroid_belt = { type = rocky_asteroid_belt radius = { min = 100 max = 130 } }
+    asteroid_belt = { type = icy_asteroid_belt radius = { min = 170 max = 195 } }
+    asteroid_belt = { type = rocky_asteroid_belt radius = { min = 900 max = 935 } }
+    asteroid_belt = { type = icy_asteroid_belt radius = { min = 965 max = 1035 } }
+    planet = {
+        class = pc_b_star size = 28 orbit_distance = 520 orbit_angle = 30 has_ring = no
+        moon = {
+            class = pc_barren size = 12 orbit_distance = 65 orbit_angle = 70
+        }
+        moon = {
+            class = pc_gas_giant size = 20 orbit_distance = 42 orbit_angle = 120
+        }
+
+        moon = {
+            class = pc_gaia size = { min = 18 max = 24 } orbit_distance = { min = 24 max = 36 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+        moon = {
+            count = { min = 1 max = 3 }
+            class = pc_gas_giant size = { min = 18 max = 30 } orbit_distance = { min = 22 max = 32 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+        moon = {
+            count = { min = 1 max = 2 }
+            class = pc_shattered size = { min = 10 max = 20 } orbit_distance = { min = 18 max = 28 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+    }
+    planet = {
+        class = pc_a_star size = 28 orbit_distance = 0 orbit_angle = 120 has_ring = no
+        moon = {
+            class = pc_barren size = 12 orbit_distance = 65 orbit_angle = 70
+        }
+        moon = {
+            class = pc_gas_giant size = 20 orbit_distance = 42 orbit_angle = 120
+        }
+
+        moon = {
+            class = pc_gaia size = { min = 18 max = 24 } orbit_distance = { min = 24 max = 36 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+        moon = {
+            count = { min = 1 max = 3 }
+            class = pc_gas_giant size = { min = 18 max = 30 } orbit_distance = { min = 22 max = 32 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+        moon = {
+            count = { min = 1 max = 2 }
+            class = pc_shattered size = { min = 10 max = 20 } orbit_distance = { min = 18 max = 28 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+    }
+    planet = {
+        class = pc_f_star size = 28 orbit_distance = 0 orbit_angle = 120 has_ring = no
+        moon = {
+            class = pc_barren size = 12 orbit_distance = 65 orbit_angle = 70
+        }
+        moon = {
+            class = pc_gas_giant size = 20 orbit_distance = 42 orbit_angle = 120
+        }
+
+        moon = {
+            class = pc_gaia size = { min = 18 max = 24 } orbit_distance = { min = 24 max = 36 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+        moon = {
+            count = { min = 1 max = 3 }
+            class = pc_gas_giant size = { min = 18 max = 30 } orbit_distance = { min = 22 max = 32 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+        moon = {
+            count = { min = 1 max = 2 }
+            class = pc_shattered size = { min = 10 max = 20 } orbit_distance = { min = 18 max = 28 } orbit_angle = { min = 1 max = 359 } has_ring = no
+        }
+    }
+    planet = {
+        class = pc_asteroid size = 1 orbit_distance = 560 orbit_angle = 40 has_ring = no
+        init_effect = { set_planet_entity = { entity = "invisible_turret_entity" } prevent_anomaly = yes }
+    }
+}
+f7_ark = {
+    usage = misc_system_init
+    usage_odds = 0
+    class = rl_standard_stars
+    flags = { f7_ark }
+    planet = {
+        class = star size = 30 orbit_distance = 0 orbit_angle = 0 has_ring = no
+    }
+    planet = {
+        class = pc_molten size = 12 orbit_distance = 55 orbit_angle = 70 has_ring = no
+    }
+    planet = {
+        class = pc_barren size = 18 orbit_distance = 45 orbit_angle = 100 has_ring = no
+    }
+    planet = {
+        class = pc_gas_giant size = 25 orbit_distance = 60 orbit_angle = 165 has_ring = no
+    }
+}

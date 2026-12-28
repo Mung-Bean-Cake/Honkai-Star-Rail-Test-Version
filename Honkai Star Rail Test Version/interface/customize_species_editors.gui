@@ -1,0 +1,5047 @@
+@sub_window_pos_y = -125
+@sub_window_pos_y_1440 = -250
+@sub_window_height = 650
+@sub_window_height_1440 = 850
+@sub_window_width = 1030
+@sub_window_width_large = 1370
+@sub_window_width_mega = 1800
+@sub_window_pos_x_1650 = 50
+@sub_window_pos_x_1650_large = 110
+guiTypes = {
+	positionType = {
+		name = "ship_browser_3d_view_size"
+		position = { x = 1358 y = 528 }
+		if_scaled_resolution = {
+			min_width = 2560
+			position = { x = 1788 y = 528 }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 1788 y = 728 }
+			}
+		}
+	}
+	containerWindowType = {
+		name = "dummy_editor"
+		size = { width = 500 height = 100 }
+		orientation = center
+		background = {
+			name = "background"
+			spriteType = "GFX_tiles_frame"
+		}
+		buttonType = {
+			name = "cancel"
+			font = "font_text_14"
+			spriteType = "GFX_galactic_object_button"
+			buttonText = "CLOSE"
+			position = { x = -17 y = 70 }
+			shortcut = "ESCAPE"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			font = "font_text_14"
+			spriteType = "GFX_galactic_object_button"
+			buttonText = "NEXT"
+			position = { x = 250 y = 70 }
+			shortcut = "RETURN"
+			clicksound = "confirm_click"
+		}
+		instantTextBoxType = {
+			name = "label"
+			font = "font_header_20"
+			text = "NOT IMPLEMENTED"
+			position = { x = 0 y = 5 }
+			maxWidth = 230
+			maxHeight = 24
+			format = center
+			alwaysTransparent = yes
+		}
+	}
+	###################
+	# Appearance
+	###################
+	containerWindowType = {
+		name = "species_portrait_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "PORTRAIT"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		containerWindowType = {
+			name = "categories_background"
+			size = { width = 250 height = -55 }
+			position = { x = 7 y = 45 }
+			background = {
+				name = "categories_background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+		}
+		smoothListboxType = {
+			name = "categories"
+			position = { x = 12 y = 51 }
+			size = { x = 240 y = 538 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { x = 240 y = 738 }
+			}
+			scrollbarType = "standardlistbox_slider_thick"
+			borderSize = { x = 0 y = 0 }
+			autohide_scrollbar = no
+			spacing = 1
+			offset = { x = -4 y = 0 }
+		}
+		containerWindowType = {
+			name = "portraits_container_background"
+			position = { x = 265 y = 45 }
+			size = { width = 761 height = -55 }
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+		}
+		containerWindowType = {
+			name = "portraits_container"
+			position = { x = 270 y = 51 }
+			size = { width = 754 height = -61 }
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "background"
+				spriteType = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "portraits"
+				position = { x = 0 y = 0 }
+				size = { width = 750 height = -20 }
+				slotSize = { width = 93 height = 130 }
+				max_slots_horizontal = 8
+				format = UPPER_LEFT
+			}
+		}
+		buttonType = {
+			name = "back" # hide
+			spriteType = "GFX_invisible"
+			position = { x = 0 y = 0 }
+			alwaysTransparent = yes
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	###
+	containerWindowType = {
+		name = "species_portrait_category_entry"
+		size = { width = 240 height = 30 }
+		background = {
+			name = "background"
+			spriteType = "GFX_invisible"
+			clicksound = "click_outliner"
+		}
+		buttonType = {
+			name = "selected"
+			position = { x = -1 y = -3 }
+			size = { x = 240 y = 36 }
+			spriteType = "GFX_glow_tile_orange"
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "label"
+			font = "font_text_18"
+			text = "CAT_NAME"
+			position = { x = 10 y = 0 }
+			maxWidth = 220
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+	}
+	###################
+	# Species Name
+	###################
+	containerWindowType = {
+		name = "species_name_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "SPECIES_NAME"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		@bg_x = 13
+		@eb_x = 23
+		@eb_y = 55
+		@label_x = 15
+		@label_y = 25
+		@bg_width = 225
+		@eb_width = 215
+		@empire_bg_width = 305
+		@empire_eb_width = 295
+		### SPECIES NAME
+		containerWindowType = {
+			name = "species_name_editor_new"
+			position = { x = 4 y = 50 }
+			size = { width = 650 height = 320 }
+			background = {
+				name = "background"
+				spriteType = "GFX_subwindow_tile_plain_solid"
+			}
+			containerWindowType = {
+				name = "species_name_container"
+				position = { x = 0 y = 0 }
+				instantTextBoxType = {
+					name = "species_name_label"
+					font = "font_text_20"
+					text = "SPECIES_NAME"
+					position = { x = @label_x y = @label_y }
+					maxWidth = 360
+					text_color_code = "H"
+					alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "species_name_editbox_bg"
+					position = { x = @bg_x y = @eb_y }
+					size = { x = @bg_width y = 28 }
+					spriteType = "GFX_tiles_dark_area_cut_8"
+					alwaysTransparent = yes
+				}
+				editBoxType = {
+					name = "species_name"
+					position = { x = @eb_x y = @eb_y }
+					size = { x = @eb_width y = 24 }
+					font = "font_text_20"
+					max_characters = 100
+				}
+			}
+			buttonType = {
+				name = "randomize_species_name"
+				position = { x = 245 y = 50 }
+				spriteType = "GFX_button_randomize"
+				pdx_tooltip = "EDIT_SPECIES_NAME_RANDOMIZE_TOOLTIP"
+				clicksound = "randomizer_click"
+			}
+			### SPECIES NAME PLURAL
+			containerWindowType = {
+				name = "species_name_plural_container"
+				position = { x = 0 y = 90 }
+				#size = { width = 940 height = 320 }
+				instantTextBoxType = {
+					name = "species_name_plural_label"
+					font = "font_text_20"
+					text = "SPECIES_PLURAL"
+					position = { x = @label_x y = @label_y }
+					maxWidth = 360
+					text_color_code = "H"
+					alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "species_name_plural_editbox_bg"
+					position = { x = @bg_x y = @eb_y }
+					size = { x = @bg_width y = 28 }
+					spriteType = "GFX_tiles_dark_area_cut_8"
+					alwaysTransparent = yes
+				}
+				editBoxType = {
+					name = "species_plural"
+					position = { x = @eb_x y = @eb_y }
+					size = { x = @eb_width y = 24 }
+					font = "font_text_20"
+					max_characters = 100
+				}
+			}
+			### SPECIES NAME ADJECTIVE
+			containerWindowType = {
+				name = "species_name_adjective_container"
+				position = { x = 0 y = 180 }
+				instantTextBoxType = {
+					name = "species_name_adjective_label"
+					font = "font_text_20"
+					text = "SPECIES_ADJECTIVE"
+					position = { x = @label_x y = @label_y }
+					maxWidth = 360
+					text_color_code = "H"
+					alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "species_name_adjective_editbox_bg"
+					position = { x = @bg_x y = @eb_y }
+					size = { x = @bg_width y = 28 }
+					spriteType = "GFX_tiles_dark_area_cut_8"
+					alwaysTransparent = yes
+				}
+				editBoxType = {
+					name = "species_adjective"
+					position = { x = @eb_x y = @eb_y }
+					size = { x = @eb_width y = 24 }
+					font = "font_text_20"
+					max_characters = 100
+				}
+			}
+			buttonType = {
+				name = "generate_adjective"
+				position = { x = 245 y = 230 }
+				spriteType = "GFX_button_update"
+				pdx_tooltip = "EDIT_SPECIES_NAME_GENERATE_ADJECTIVE"
+			}
+			### SPECIES BIOGRAPHY
+			containerWindowType = {
+				name = "species_biography_container"
+				position = { x = 305 y = 90 }
+				size = { width = 400 height = 250 }
+				instantTextBoxType = {
+					name = "species_biography_label"
+					font = "font_text_20"
+					text = "BIOGRAPHY"
+					position = { x = 0 y = @label_y }
+					maxWidth = 360
+					text_color_code = "H"
+					alwaysTransparent = yes
+				}
+				containerWindowType = {
+					name = "black_background_box_01"
+					size = { width = 335 height = 165 }
+					position = { x = 0 y = @eb_y }
+					background = {
+						name = "black"
+						spriteType = "GFX_tiles_dark_area_cut_8"
+						alwaysTransparent = yes
+					}
+				}
+				editBoxType = {
+					name = "bio"
+					position = { x = 0 y = @eb_y }
+					size = { x = 330 y = 165 }
+					font = "font_text_14"
+					allow_multi_line = yes
+					max_characters = 1000 #it is important to set this limit by number of chars to diminish amount of calculations for limited height
+					limited_height = yes
+				}
+			}
+			### Species Gender
+			containerWindowType = {
+				name = "gender"
+				size = { width = 140 height = 120 }
+				position = { x = 305 y = 0 }
+				instantTextBoxType = {
+					name = "gender_label"
+					font = "font_text_20"
+					text = "GENDER"
+					position = { x = 0 y = @label_y }
+					maxWidth = 200
+					format = left
+					alwaysTransparent = yes
+					text_color_code = "H"
+					#text_color_code = "R"
+				}
+				# Default setting with randomized gender
+				buttonType = {
+					name = "DEFAULT_GENDER"
+					quadTextureSprite = "GFX_button_gender_all"
+					position = { x = -4 y = 55 }
+					clicksound = "select_click"
+				}
+				buttonType = {
+					name = "male"
+					quadTextureSprite = "GFX_button_male"
+					position = { x = 31 y = 55 }
+					clicksound = "select_click"
+				}
+				buttonType = {
+					name = "female"
+					quadTextureSprite = "GFX_button_female"
+					position = { x = 66 y = 55 }
+					clicksound = "select_click"
+				}
+				buttonType = {
+					name = "indeterminable"
+					quadTextureSprite = "GFX_button_no_gender"
+					position = { x = 101 y = 55 }
+					clicksound = "select_click"
+				}
+				instantTextBoxType = {
+					name = "gender_selected"
+					font = "font_text_14"
+					text = ""
+					position = { x = 0 y = 100 }
+					maxWidth = 200
+					format = left
+					alwaysTransparent = yes
+				}
+			}
+		}
+		containerWindowType = {
+			name = "empire_name_editor_new"
+			position = { x = 656 y = 50 }
+			size = { width = 369 height = 320 }
+			background = {
+				name = "background"
+				spriteType = "GFX_subwindow_tile_plain_solid"
+			}
+			### EMPIRE NAME
+			containerWindowType = {
+				name = "empire_name_container"
+				position = { x = 0 y = 0 }
+				instantTextBoxType = {
+					name = "empire_name_label"
+					font = "font_text_20"
+					text = "EMPIRE_NAME"
+					position = { x = @label_x y = @label_y }
+					maxWidth = 360
+					text_color_code = "H"
+					alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "empire_name_editbox_bg"
+					position = { x = @bg_x y = @eb_y }
+					size = { x = @empire_bg_width y = 28 }
+					spriteType = "GFX_tiles_dark_area_cut_8"
+					alwaysTransparent = yes
+				}
+				editBoxType = {
+					name = "empire_name"
+					position = { x = @eb_x y = @eb_y }
+					size = { x = @empire_eb_width y = 24 }
+					font = "font_text_20"
+					max_characters = 100
+				}
+			}
+			buttonType = {
+				name = "randomize_empire_name"
+				position = { x = 325 y = 50 }
+				spriteType = "GFX_button_randomize"
+				pdx_tooltip = "EDIT_SPECIES_NAME_RANDOMIZE_TOOLTIP"
+				clicksound = "randomizer_click"
+			}
+			### EMPIRE NAME ADJECTIVE
+			containerWindowType = {
+				name = "empire_name_adjective_container"
+				position = { x = 0 y = 90 }
+				#size = { width = 940 height = 320 }
+				instantTextBoxType = {
+					name = "empire_name_adjective_label"
+					font = "font_text_20"
+					text = "EMPIRE_ADJECTIVE"
+					position = { x = @label_x y = @label_y }
+					maxWidth = 360
+					text_color_code = "H"
+					alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "empire_name_plural_editbox_bg"
+					position = { x = @bg_x y = @eb_y }
+					size = { x = @empire_bg_width y = 28 }
+					spriteType = "GFX_tiles_dark_area_cut_8"
+					alwaysTransparent = yes
+				}
+				editBoxType = {
+					name = "empire_adjective"
+					position = { x = @eb_x y = @eb_y }
+					size = { x = @empire_eb_width y = 24 }
+					font = "font_text_20"
+					max_characters = 100
+				}
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	#######################
+	# Name Lists
+	#######################
+	containerWindowType = {
+		name = "empire_name_list_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "CUSTOMIZE_NAME_LISTS"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		instantTextBoxType = {
+			name = "lbl1"
+			font = "font_text_18"
+			text = "SHIP_PREFIX"
+			appendText = ":"
+			position = { x = 25 y = 25 }
+			maxWidth = 240
+			maxHeight = 28
+			fixedSize = yes
+			vertical_alignment = center
+			text_color_code = "H"
+		}
+		containerWindowType = {
+			name = "prefix_background"
+			size = { width = 240 height = 28 }
+			position = { x = 25 y = 52 }
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_dark_area_cut_8"
+			}
+		}
+		editBoxType = {
+			name = "prefix"
+			position = { x = 25 y = 52 }
+			size = { x = 240 y = 28 }
+			font = "font_text_18"
+			max_characters = 13
+			borderSize = { x = 10 y = 3 }
+		}
+		containerWindowType = {
+			name = "available"
+			size = { width = 255 height = 500 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 255 height = 700 }
+			}
+			position = { x = 20 y = 85 }
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			smoothListboxType = {
+				name = "entries"
+				position = { x = 5 y = 10 }
+				size = { x = 235 y = 480 }
+				if_scaled_resolution = {
+					min_height = 1440
+					size = { x = 235 y = 680 }
+				}
+				scrollbarType = "standardlistbox_slider_thick"
+				borderSize = { x = 0 y = 0 }
+				offset = { x = -4 y = 0 }
+				spacing = 0
+			}
+		}
+		### EXAMPLES
+		containerWindowType = {
+			name = "leaders"
+			size = { width = 360 height = 260 }
+			position = { x = 280 y = 55 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 360 height = 360 }
+			}
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "header"
+				font = "font_text_20"
+				text = "LEADER_NAMES"
+				position = { x = 15 y = 10 }
+				maxWidth = 230
+				maxHeight = 24
+				format = left
+				alwaysTransparent = yes
+				#text_color_code = "E"
+			}
+			instantTextBoxType = {
+				name = "names"
+				font = "font_text_14"
+				text = "???"
+				position = { x = 15 y = 45 }
+				maxWidth = 330
+				maxHeight = 205
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 305
+				}
+				fixedSize = yes
+				format = left
+				text_color_code = "L"
+			}
+		}
+		containerWindowType = {
+			name = "planets"
+			size = { width = 360 height = 260 }
+			position = { x = 280 y = 325 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 360 height = 360 }
+				position = { x = 280 y = 425 }
+			}
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "header"
+				font = "font_text_20"
+				text = "PLANET_NAMES"
+				position = { x = 15 y = 10 }
+				maxWidth = 230
+				maxHeight = 24
+				format = left
+				alwaysTransparent = yes
+				#text_color_code = "E"
+			}
+			instantTextBoxType = {
+				name = "names"
+				font = "font_text_14"
+				text = "???"
+				position = { x = 15 y = 45 }
+				maxWidth = 330
+				maxHeight = 205
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 305
+				}
+				fixedSize = yes
+				format = left
+				text_color_code = "L"
+			}
+		}
+		containerWindowType = {
+			name = "ships"
+			size = { width = 360 height = 260 }
+			position = { x = -20 y = 55 }
+			orientation = upper_right
+			origo = upper_right
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 360 height = 360 }
+			}
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "header"
+				font = "font_text_20"
+				text = "SHIP_NAMES"
+				position = { x = 15 y = 10 }
+				maxWidth = 230
+				maxHeight = 24
+				format = left
+				alwaysTransparent = yes
+				#text_color_code = "E"
+			}
+			instantTextBoxType = {
+				name = "names"
+				font = "font_text_14"
+				text = "???"
+				position = { x = 15 y = 45 }
+				maxWidth = 330
+				maxHeight = 205
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 305
+				}
+				fixedSize = yes
+				format = left
+				text_color_code = "L"
+			}
+		}
+		containerWindowType = {
+			name = "fleets"
+			size = { width = 360 height = 260 }
+			position = { x = -20 y = 325 }
+			orientation = upper_right
+			origo = upper_right
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 360 height = 360 }
+				position = { x = -20 y = 425 }
+			}
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "header"
+				font = "font_text_20"
+				text = "FLEET_NAMES"
+				position = { x = 15 y = 10 }
+				maxWidth = 230
+				maxHeight = 24
+				format = left
+				alwaysTransparent = yes
+				#text_color_code = "E"
+			}
+			instantTextBoxType = {
+				name = "names"
+				font = "font_text_14"
+				text = "???"
+				position = { x = 15 y = 45 }
+				maxWidth = 330
+				maxHeight = 205
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 305
+				}
+				fixedSize = yes
+				format = left
+				text_color_code = "L"
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	containerWindowType = {
+		name = "empire_name_list_editor_secondary"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "CUSTOMIZE_NAME_LISTS"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		containerWindowType = {
+			name = "available"
+			size = { width = 255 height = 530 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 255 height = 730 }
+			}
+			position = { x = 20 y = 55 }
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			smoothListboxType = {
+				name = "entries"
+				position = { x = 5 y = 10 }
+				size = { x = 235 y = 510 }
+				if_scaled_resolution = {
+					min_height = 1440
+					size = { x = 235 y = 710 }
+				}
+				scrollbarType = "standardlistbox_slider_thick"
+				borderSize = { x = 0 y = 0 }
+				offset = { x = -4 y = 0 }
+				spacing = 0
+			}
+		}
+		### EXAMPLES
+		containerWindowType = {
+			name = "leaders"
+			size = { width = 360 height = 260 }
+			position = { x = 280 y = 55 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 360 height = 360 }
+			}
+			background = {
+				name = "bg"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "header"
+				font = "font_header_20"
+				position = { x = 15 y = 10 }
+				maxWidth = 230
+				text = "NAME_LISTS_EXAMPLES"
+				format = left
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "names"
+				font = "font_text_14"
+				text = "???"
+				position = { x = 15 y = 45 }
+				maxWidth = 330
+				maxHeight = 205
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 305
+				}
+				fixedSize = yes
+				format = left
+				text_color_code = "L"
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	containerWindowType = {
+		name = "namelist_group_entry"
+		size = { width = 240 height = 30 }
+		background = {
+			name = "background"
+			spriteType = "GFX_invisible"
+			clicksound = "click_outliner"
+		}
+		containerWindowType = {
+			name = "selected"
+			position = { x = -1 y = -3 }
+			size = { width = 100% height = 36 }
+			background = {
+				name = "selected_bg"
+				spriteType = "GFX_glow_tile_orange"
+				alwaysTransparent = yes
+			}
+		}
+		instantTextBoxType = {
+			name = "label"
+			font = "font_text_18"
+			text = "CAT_NAME"
+			position = { x = 10 y = 0 }
+			maxWidth = 230
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+	}
+	#######################
+	# Traits (Species)
+	#######################
+	containerWindowType = {
+		name = "species_traits_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "species_traits_editor"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		instantTextBoxType = {
+			name = "species_selected_traits"
+			font = "font_text_16"
+			text = "SELECT_TRAITS_FOR_SPECIES"
+			position = { x = 20 y = 50 }
+			maxWidth = 300
+			maxHeight = 16
+			format = left
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "trait_points_lables"
+			font = "font_text_18"
+			text = "POINTS_LEFT"
+			position = { x = 20 y = 75 }
+			maxWidth = 330
+			maxHeight = 24
+			format = left
+			text_color_code = "E"
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "trait_points"
+			font = "font_text_18"
+			text = "12"
+			position = { x = 340 y = 75 }
+			maxWidth = 30
+			maxHeight = 24
+			format = left
+			text_color_code = "G"
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "trait_picks_lables"
+			font = "font_text_18"
+			text = "PICKS_LEFT"
+			position = { x = 20 y = 100 }
+			maxWidth = 330
+			maxHeight = 24
+			format = left
+			alwaysTransparent = yes
+			text_color_code = "E"
+		}
+		instantTextBoxType = {
+			name = "trait_picks"
+			font = "font_text_18"
+			text = "12"
+			position = { x = 340 y = 100 }
+			maxWidth = 30
+			maxHeight = 24
+			format = left
+			text_color_code = "G"
+			alwaysTransparent = yes
+		}
+		containerWindowType = {
+			name = "details"
+			size = { width = 410 height = 460 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 410 height = 660 }
+			}
+			position = { x = 7 y = 125 }
+			background = {
+				name = "details_frame"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "trait_name"
+				font = "font_text_20"
+				text = ""
+				position = { x = 15 y = 10 }
+				maxWidth = 385
+				maxHeight = 24
+				fixedSize = yes
+				format = left
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "trait_description"
+				font = "font_text_14"
+				text = ""
+				position = { x = 15 y = 35 }
+				maxWidth = 385
+				maxHeight = 415
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 615
+				}
+				format = left
+				scrollbarType = "standardlistbox_slider_thick_small"
+			}
+		}
+		containerWindowType = {
+			name = "available_background"
+			size = { width = 290 height = -65 }
+			position = { x = 431 y = 53 }
+			background = {
+				name = "available_background"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "available"
+			size = { width = 290 height = -75 }
+			position = { x = 441 y = 63 }
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "available"
+				spriteType = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "entries"
+				position = { x = 0 y = 0 }
+				size = { width = 270 height = -10 }
+				slotSize = { width = 270 height = 45 }
+				format = UPPER_LEFT
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {
+			name = "current_background"
+			size = { width = 290 height = -65 }
+			position = { x = -10 y = 53 }
+			orientation = upper_right
+			origo = upper_right
+			background = {
+				name = "available_background"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "current"
+			size = { width = 290 height = -75 }
+			position = { x = 0 y = 63 }
+			orientation = upper_right
+			origo = upper_right
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "entries"
+				position = { x = 0 y = 0 }
+				size = { width = 270 height = -10 }
+				slotSize = { width = 270 height = 45 }
+				format = UPPER_LEFT
+				max_slots_horizontal = 1
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	###
+	containerWindowType = {
+		name = "customization_selected_trait_entry"
+		size = { width = 270 height = 40 }
+		background = {
+			name = "bg"
+			spriteType = "GFX_planet_bg_tile"
+			clicksound = "interface"
+		}
+		iconType = {
+			name = "icon"
+			quadTextureSprite = "GFX_traits"
+			position = { x = 5 y = 5 }
+			alwaysTransparent = yes
+		}
+		overlappingElementsBoxType = {
+			name = "traits_overlapping_box"
+			position = { x = 5 y = 5 }
+			size = { x = 32 y = 32 }
+			first_on_top = yes
+		}
+		instantTextBoxType = {
+			name = "name"
+			font = "font_text_18"
+			text = "Resilient"
+			position = { x = 45 y = 0 }
+			maxWidth = 200
+			maxHeight = 40
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+		}
+		instantTextBoxType = {
+			name = "cost"
+			font = "font_text_18"
+			text = "-1"
+			position = { x = 230 y = 0 }
+			maxWidth = 30
+			maxHeight = 40
+			format = right
+			vertical_alignment = center
+			text_color_code = "Y"
+			alwaysTransparent = yes
+		}
+	}
+	#######################
+	# Name & Class
+	#######################
+	containerWindowType = {
+		name = "planet_class_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+		}
+		instantTextBoxType = {
+			name = "label"
+			font = "font_header_20"
+			text = "planet_class_editor"
+			position = { x = -250 y = 7 }
+			orientation = center_up
+			maxWidth = 500
+			maxHeight = 24
+			format = center
+		}
+		containerWindowType = {
+			name = "homeworld_box"
+			size = { width = 315 height = 80 }
+			position = { x = 25 y = 45 }
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "lbl1"
+				font = "font_header_20"
+				text = "HOMEWORLD_NAME"
+				position = { x = 0 y = 10 }
+				maxWidth = 315
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "name_background"
+				size = { width = 250 height = 28 }
+				position = { x = 15 y = 40 }
+				background = {
+					name = "name_background"
+					quadTextureSprite = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			editBoxType = {
+				name = "name"
+				position = { x = 15 y = 40 }
+				size = { x = 230 y = 28 }
+				font = "font_text_18"
+				max_characters = 100
+				borderSize = { x = 10 y = 3 }
+			}
+		}
+		buttonType = {
+			name = "randomize_name"
+			position = { x = 292 y = 80 }
+			spriteType = "GFX_button_randomize"
+			pdx_tooltip = "EDIT_SPECIES_NAME_RANDOMIZE_TOOLTIP"
+			clicksound = "randomizer_click"
+		}
+		containerWindowType = {
+			name = "system_box"
+			size = { width = 315 height = 80 }
+			position = { x = 340 y = 45 }
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "lbl1"
+				font = "font_header_20"
+				text = "SYSTEM_NAME"
+				position = { x = 0 y = 10 }
+				maxWidth = 315
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "name_background"
+				size = { width = 285 height = 28 }
+				position = { x = 15 y = 40 }
+				background = {
+					name = "name_background"
+					quadTextureSprite = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			editBoxType = {
+				name = "name"
+				position = { x = 15 y = 40 }
+				size = { x = 265 y = 28 }
+				font = "font_text_18"
+				max_characters = 100
+				borderSize = { x = 10 y = 3 }
+			}
+		}
+		### details
+		containerWindowType = {
+			name = "details"
+			size = { width = 244 height = 460 }
+			position = { x = 25 y = 125 }
+			margin { top = 5 right = 5 bottom = 5 left = 5 }
+			background = {
+				name = "bg"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			iconType = {
+				name = "header_hex_bg_1"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = 0 y = 25 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_hex_bg_2"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = 0 y = 47 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "name"
+				font = "font_text_18"
+				text = ""
+				position = { x = 0 y = 2 }
+				maxWidth = 234
+				maxHeight = 64
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+				#text_color_code = "E"
+			}
+			containerWindowType = {
+				name = "preference_trait"
+				size = { width = 100% height = 34 }
+				position = { x = 10 y = 70 }
+				background = {
+					name = "preference_trait_hitbox"
+					spriteType = "GFX_invisible"
+				}
+				iconType = {
+					name = "icon"
+					spriteType = "GFX_traits"
+					position = { x = 0 y = 2 }
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "name"
+					font = "font_text_16"
+					text = ""
+					position = { x = 35 y = 0 }
+					maxWidth = 179
+					maxHeight = 34
+					fixedSize = yes
+					format = left
+					vertical_alignment = center
+					alwaysTransparent = yes
+				}
+			}
+			instantTextBoxType = {
+				name = "desc"
+				font = "font_text_16"
+				text = ""
+				position = { x = 10 y = 110 }
+				maxWidth = 210
+				maxHeight = 330
+				format = left
+				text_color_code = "L"
+				scrollbarType = "standardlistbox_slider_thick_small"
+			}
+		}
+		containerWindowType = {
+			name = "3d_icons"
+			size = { width = 987 height = 460 }
+			position = { x = 29 y = 125 }
+			#verticalScrollbar = "right_vertical_slider_thick"
+			#smooth_scrolling = yes
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_invisible"
+			}
+			@icon_size = 134
+			@planet_row_0 = 0
+			@planet_row_1 = 48
+			@planet_row_2 = 182
+			@planet_row_3 = 316
+			@planet_col_1 = 294
+			@planet_col_2 = 540
+			@planet_col_3 = 786
+			containerWindowType = {
+				name = "planet_type_01"
+				position = { x = 240 y = @planet_row_0 }
+				size = { width = 244 height = 100% }
+				margin { top = 5 right = 5 bottom = 5 left = 5 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_frame_light"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 25 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "planet_type_01_line"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "type_header_01"
+					font = "font_header_20"
+					text = "climate_dry"
+					position = { x = 0 y = 6 }
+					maxWidth = 234
+					maxHeight = 32
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					text_color_code = "Y"
+				}
+			}
+			containerWindowType = {
+				name = "planet_type_02"
+				position = { x = 486 y = @planet_row_0 }
+				size = { width = 244 height = 100% }
+				margin { top = 5 right = 5 bottom = 5 left = 5 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_frame_light"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 25 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "planet_type_02_line"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "type_header_02"
+					font = "font_header_20"
+					text = "climate_wet"
+					position = { x = 0 y = 6 }
+					maxWidth = 234
+					maxHeight = 32
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					text_color_code = "G"
+				}
+			}
+			containerWindowType = {
+				name = "planet_type_03"
+				position = { x = 732 y = @planet_row_0 }
+				size = { width = 244 height = 100% }
+				margin { top = 5 right = 5 bottom = 5 left = 5 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_frame_light"
+				}
+				iconType = {
+					name = "header_hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = 0 y = 25 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "planet_type_03_line"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 36 }
+					orientation = center_up
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "type_header_03"
+					font = "font_header_20"
+					text = "climate_cold"
+					position = { x = 0 y = 6 }
+					maxWidth = 234
+					maxHeight = 32
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					text_color_code = "E"
+				}
+			}
+			instantTextBoxType = {
+				name = "TYPE_HEADER_04"
+				font = "font_header_20"
+				text = "climate_volcanic"
+				position = { x = 737 y = 11 }
+				maxWidth = 234
+				maxHeight = 32
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+				text_color_code = "R"
+			}
+			# Dry
+			buttonType = {
+				name = "pc_arid"
+				position = { x = @planet_col_1 y = @planet_row_1 }
+				spriteType = "GFX_ui_planet_icon_dry"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_arid$ $dry$"
+				pdx_tooltip_delayed = "pc_arid_desc"
+			}
+			buttonType = {
+				name = "pc_desert"
+				position = { x = @planet_col_1 y = @planet_row_2 }
+				spriteType = "GFX_ui_planet_icon_dry"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_desert$ $dry$"
+				pdx_tooltip_delayed = "pc_desert_desc"
+			}
+			buttonType = {
+				name = "pc_savannah"
+				position = { x = @planet_col_1 y = @planet_row_3 }
+				spriteType = "GFX_ui_planet_icon_dry"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_savannah$ $dry$"
+				pdx_tooltip_delayed = "pc_savannah_desc"
+			}
+			# Wet
+			buttonType = {
+				name = "pc_continental"
+				position = { x = @planet_col_2 y = @planet_row_1 }
+				spriteType = "GFX_ui_planet_icon_wet"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_continental$ $wet$"
+				pdx_tooltip_delayed = "pc_continental_desc"
+			}
+			buttonType = {
+				name = "pc_ocean"
+				position = { x = @planet_col_2 y = @planet_row_2 }
+				spriteType = "GFX_ui_planet_icon_wet"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_ocean$ $wet$"
+				pdx_tooltip_delayed = "pc_ocean_desc"
+			}
+			buttonType = {
+				name = "pc_tropical"
+				position = { x = @planet_col_2 y = @planet_row_3 }
+				spriteType = "GFX_ui_planet_icon_wet"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_tropical$ $wet$"
+				pdx_tooltip_delayed = "pc_tropical_desc"
+			}
+			# Cold
+			buttonType = {
+				name = "pc_alpine"
+				position = { x = @planet_col_3 y = @planet_row_1 }
+				spriteType = "GFX_ui_planet_icon_frozen"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_alpine$ $cold$"
+				pdx_tooltip_delayed = "pc_alpine_desc"
+			}
+			buttonType = {
+				name = "pc_arctic"
+				position = { x = @planet_col_3 y = @planet_row_2 }
+				spriteType = "GFX_ui_planet_icon_frozen"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_arctic$ $cold$"
+				pdx_tooltip_delayed = "pc_arctic_desc"
+			}
+			buttonType = {
+				name = "pc_tundra"
+				position = { x = @planet_col_3 y = @planet_row_3 }
+				spriteType = "GFX_ui_planet_icon_frozen"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_tundra$ $cold$"
+				pdx_tooltip_delayed = "pc_tundra_desc"
+			}
+			# Volcanic
+			buttonType = {
+				name = "pc_volcanic"
+				position = { x = @planet_col_3 y = @planet_row_2 }
+				spriteType = "GFX_ui_planet_icon_dry"
+				size = { x = @icon_size y = @icon_size }
+				clicksound = "select_click"
+				pdx_tooltip = "$pc_volcanic$ $dry$"
+				pdx_tooltip_delayed = "pc_volcanic_desc"
+			}
+			containerWindowType = {
+				#This window will be moved to whatever button has the currently selected planet class
+				name = "selected"
+				position = { x = 0 y = 0 }
+				size = { width = @icon_size height = @icon_size }
+				background = {
+					name = "selected_bg"
+					spriteType = "GFX_invisible"
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "selection_planet"
+					quadTextureSprite = "GFX_selection_planet"
+					position = { x = 0 y = 0 }
+					orientation = center
+					centerPosition = yes
+					alwaysTransparent = yes
+				}
+			}
+		}
+		#UIOD_WIP
+		containerWindowType = {
+			name = "3d_icons_arkships"
+			size = { width = -25 height = 460 }
+			position = { x = 269 y = 125 }
+			verticalScrollbar = "right_vertical_slider"
+			background = {
+				name = "3d_icons_arkships"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "TYPE_HEADER_01"
+				font = "font_header_20"
+				text = "arkship_cap"
+				position = { x = 275 y = 10 }
+				maxWidth = 100
+				maxHeight = 20
+				format = center
+				text_color_code = "E"
+			}
+			containerWindowType = {
+				name = "civilian_arkship_tier_1"
+				position = { x = 5 y = 5 }
+				size = { width = -23 height = 112 }
+				background = {
+					name = "background"
+					spriteType = "GFX_invisible"
+				}
+				containerWindowType = {
+					name = "selected_overlay"
+					position = { x = 4 y = 4 }
+					size = { width = -4 height = -4 }
+					background = {
+						name = "selected_bg"
+						spriteType = "GFX_glow_tile_orange_no_padding"
+						alwaysTransparent = yes
+					}
+				}
+				buttonType = {
+					name = "button"
+					quadTextureSprite = "GFX_ship_design_entry_bg_arkships"
+					position = { x = 5 y = 5 }
+					size = { x = 696 y = 102 }
+					oversound = "mouse_over"
+					clicksound = "select_click"
+				}
+				containerWindowType = {
+					name = "name_background"
+					position = { x = 20 y = 20 }
+					size = { width = 200 height = -20 }
+					background = {
+						name = "name_background"
+						spriteType = "GFX_tiles_dark_area_cut_8"
+						alwaysTransparent = yes
+					}
+				}
+				instantTextBoxType = {
+					name = "name"
+					font = "font_text_18"
+					text = "civilian_arkship_name"
+					position = { x = 20 y = 20 }
+					maxWidth = 200
+					maxHeight = 72
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					alwaysTransparent = yes
+					#text_color_code = "E"
+				}
+			}
+			containerWindowType = {
+				name = "science_arkship_tier_1"
+				position = { x = 5 y = 117 }
+				size = { width = -23 height = 112 }
+				background = {
+					name = "background"
+					spriteType = "GFX_invisible"
+				}
+				containerWindowType = {
+					name = "selected_overlay"
+					position = { x = 4 y = 4 }
+					size = { width = -4 height = -4 }
+					background = {
+						name = "selected_bg"
+						spriteType = "GFX_glow_tile_orange_no_padding"
+						alwaysTransparent = yes
+					}
+				}
+				buttonType = {
+					name = "button"
+					quadTextureSprite = "GFX_ship_design_entry_bg_arkships"
+					position = { x = 5 y = 5 }
+					size = { x = 696 y = 102 }
+					oversound = "mouse_over"
+					clicksound = "select_click"
+				}
+				containerWindowType = {
+					name = "name_background"
+					position = { x = 20 y = 20 }
+					size = { width = 200 height = -20 }
+					background = {
+						name = "name_background"
+						spriteType = "GFX_tiles_dark_area_cut_8"
+						alwaysTransparent = yes
+					}
+				}
+				instantTextBoxType = {
+					name = "name"
+					font = "font_text_18"
+					text = "science_arkship_name"
+					position = { x = 20 y = 20 }
+					maxWidth = 200
+					maxHeight = 72
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					alwaysTransparent = yes
+					#text_color_code = "E"
+				}
+			}
+			containerWindowType = {
+				name = "military_arkship_tier_1"
+				position = { x = 5 y = 229 }
+				size = { width = -23 height = 112 }
+				background = {
+					name = "background"
+					spriteType = "GFX_invisible"
+				}
+				containerWindowType = {
+					name = "selected_overlay"
+					position = { x = 4 y = 4 }
+					size = { width = -4 height = -4 }
+					background = {
+						name = "selected_bg"
+						spriteType = "GFX_glow_tile_orange_no_padding"
+						alwaysTransparent = yes
+					}
+				}
+				buttonType = {
+					name = "button"
+					quadTextureSprite = "GFX_ship_design_entry_bg_arkships"
+					position = { x = 5 y = 5 }
+					size = { x = 696 y = 102 }
+					oversound = "mouse_over"
+					clicksound = "select_click"
+				}
+				containerWindowType = {
+					name = "name_background"
+					position = { x = 20 y = 20 }
+					size = { width = 200 height = -20 }
+					background = {
+						name = "name_background"
+						spriteType = "GFX_tiles_dark_area_cut_8"
+						alwaysTransparent = yes
+					}
+				}
+				instantTextBoxType = {
+					name = "name"
+					font = "font_text_18"
+					text = "military_arkship_name"
+					position = { x = 20 y = 20 }
+					maxWidth = 200
+					maxHeight = 72
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					alwaysTransparent = yes
+					#text_color_code = "E"
+				}
+			}
+			containerWindowType = {
+				name = "xz_arkship_tier_1"
+				position = { x = 5 y = 341 }
+				size = { width = -23 height = 112 }
+				background = {
+					name = "background"
+					spriteType = "GFX_invisible"
+				}
+				containerWindowType = {
+					name = "selected_overlay"
+					position = { x = 4 y = 4 }
+					size = { width = -4 height = -4 }
+					background = {
+						name = "selected_bg"
+						spriteType = "GFX_glow_tile_orange_no_padding"
+						alwaysTransparent = yes
+					}
+				}
+				buttonType = {
+					name = "button"
+					quadTextureSprite = "GFX_ship_design_entry_bg_arkships"
+					position = { x = 5 y = 5 }
+					size = { x = 696 y = 102 }
+					oversound = "mouse_over"
+					clicksound = "select_click"
+				}
+				containerWindowType = {
+					name = "name_background"
+					position = { x = 20 y = 20 }
+					size = { width = 200 height = -20 }
+					background = {
+						name = "name_background"
+						spriteType = "GFX_tiles_dark_area_cut_8"
+						alwaysTransparent = yes
+					}
+				}
+				instantTextBoxType = {
+					name = "name"
+					font = "font_text_18"
+					text = "xz_arkship_name"
+					position = { x = 20 y = 20 }
+					maxWidth = 200
+					maxHeight = 72
+					fixedSize = yes
+					format = center
+					vertical_alignment = center
+					alwaysTransparent = yes
+					#text_color_code = "E"
+				}
+			}
+		}
+		containerWindowType = {
+			name = "initializer_box"
+			size = { width = 350 height = 80 }
+			position = { x = -25 y = 45 }
+			orientation = upper_right
+			origo = upper_right
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "lbl1"
+				font = "font_header_20"
+				text = "SELECT_SYSTEM_INITIALIZER_LABEL"
+				position = { x = 0 y = 10 }
+				maxWidth = 350
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+				alwaysTransparent = yes
+			}
+			dropDownBoxType = {
+				name = "initializer_dropdown"
+				position = { x = 15 y = 40 }
+				size = { width = 320 height = 28 }
+				background = {
+					name = "dropdown_button_bg"
+					spriteType = "GFX_ui_dropdown_button_320"
+					pdx_tooltip = "SELECT_TARGET_EMPIRE"
+					no_clicksound = yes
+				}
+				instantTextBoxType = {
+					name = "selected_initializer_name"
+					font = "font_text_18"
+					text = "Test"
+					position = { x = 10 y = 0 }
+					maxWidth = 250
+					maxHeight = 28
+					fixedSize = yes
+					vertical_alignment = center
+					alwaysTransparent = yes
+				}
+				expandedWindow = { # The dropdown list
+					name = "initializer_dropdown_content"
+					position = { x = -10 y = 30 }
+					size = { width = 340 height = 465 }
+					background = {
+						name = "dropdown_list_bg"
+						spriteType = "GFX_subwindow_tile_plain_solid"
+					}
+					smoothListBoxType = {
+						name = "initializer_dropdown_list"
+						position = { x = 10 y = 10 }
+						size = { x = 315 y = 445 }
+						spacing = 5
+						scrollbarType = "standardlistbox_slider_thick_small"
+					}
+				}
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	###
+	# System initializer dropdown entry
+	###
+	containerWindowType = {
+		name = "system_initializer_dropdown_entry"
+		size = { width = 320 height = 26 }
+		background = {
+			name = "entry_bg"
+			spriteType = "GFX_invisible"
+		}
+		buttonType = {
+			name = "select"
+			font = "font_text_16"
+			spriteType = "GFX_ui_dropdown_item_320"
+			buttonText = "ENTRY"
+			text_offset = { x = 10 y = 0 }
+			format = left
+		}
+	}
+	#######################
+	# City Appearance
+	#######################
+	containerWindowType = {
+		name = "planet_city_gfx_culture_editor"
+		position = { x = @sub_window_pos_x_1650_large y = @sub_window_pos_y }
+		size = { width = @sub_window_width_large height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width_large height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "CITY_GRAPHICS"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		containerWindowType = {
+			name = "planet_city_background"
+			position = { x = 0 y = 45 }
+			size = { width = 100%% height = -65 }
+			background = {
+				name = "planet_city_background"
+				quadTextureSprite = "GFX_planet_bg_tile_frame"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "cities_window"
+			position = { x = 8 y = 45 }
+			size = { width = -1 height = -65 }
+			margin = { top = 6 bottom = 6 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "cities_window"
+				quadTextureSprite = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "cities_grid"
+				position = { x = 0 y = 4 }
+				size = { width = 100%% height = -20 }
+				slotSize = { width = 338 height = 138 }
+				max_slots_horizontal = 4
+				format = UPPER_LEFT
+			}
+		}
+		### background
+		containerWindowType = {
+			name = "rooms_window"
+			position = { x = 8 y = 45 }
+			size = { width = -1 height = -65 }
+			margin = { top = 6 bottom = 6 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "rooms_window"
+				quadTextureSprite = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "rooms_grid"
+				position = { x = 0 y = 4 }
+				size = { width = 100%% height = -20 }
+				slotSize = { width = 338 height = 138 }
+				max_slots_horizontal = 4
+				format = UPPER_LEFT
+			}
+		}
+		buttonType = {
+			name = "city_tab_button"
+			buttonFont = "font_text_14"
+			spriteType = "GFX_standard_button_180_34_button"
+			buttonText = "EMPIRE_CREATION_CITY_APPEARANCE"
+			position = { x = -204 y = -60 }
+			orientation = center_down
+		}
+		buttonType = {
+			name = "room_tab_button"
+			buttonFont = "font_text_14"
+			spriteType = "GFX_standard_button_180_34_button"
+			buttonText = "EMPIRE_CREATION_ROOM_APPEARANCE"
+			position = { x = 0 y = -60 }
+			orientation = center_down
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	### City appearance entry
+	containerWindowType = {
+		name = "city_portrait_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 334 height = 134 }
+		clipping = yes
+		background = {
+			name = "city_portrait_entry"
+			spriteType = "GFX_invisible"
+			alwaysTransparent = yes
+		}
+		buttonType = {
+			name = "button"
+			quadTextureSprite = "GFX_portrait_planet"
+			position = { x = 0 y = -14 }
+			orientation = center
+			centerPosition = yes
+			scale = 0.415
+			clicksound = "select_click"
+		}
+		containerWindowType = {
+			name = "culture_background"
+			position = { x = 1 y = 1 }
+			size = { width = -1 height = 25 }
+			background = {
+				name = "culture_background"
+				spriteType = "GFX_black_box_bg"
+				alwaysTransparent = yes
+			}
+		}
+		instantTextBoxType = {
+			name = "culture"
+			font = "font_text_14"
+			text = "asdf"
+			position = { x = 5 y = 0 }
+			maxWidth = 330
+			maxHeight = 25
+			format = center
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+		buttonType = {
+			name = "missing_dlc_overlay"
+			quadTextureSprite = "GFX_city_culture_locked_overlay"
+			position = { x = 0 y = 0 }
+			orientation = center
+			centerPosition = yes
+			scale = 1.02
+		}
+		containerWindowType = {
+			name = "frame"
+			position = { x = -4 y = -4 }
+			size = { width = 342 height = 142 }
+			background = {
+				name = "selected_bg"
+				spriteType = "GFX_clean_frame_area"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "selected"
+			position = { x = -5 y = -5 }
+			size = { width = 344 height = 144 }
+			background = {
+				name = "selected_bg"
+				spriteType = "GFX_glow_tile_orange"
+				alwaysTransparent = yes
+			}
+		}
+	}
+	### Room appearance entry
+	containerWindowType = {
+		name = "diplomacy_room_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 334 height = 134 }
+		clipping = yes
+		buttonType = {
+			name = "button"
+			quadTextureSprite = "GFX_portrait_gamesetup_mask"
+			position = { x = 0 y = 0 }
+			orientation = center
+			centerPosition = yes
+			scale = 0.38
+			clicksound = "select_click"
+		}
+		containerWindowType = {
+			name = "frame"
+			position = { x = -4 y = -4 }
+			size = { width = 342 height = 142 }
+			background = {
+				name = "selected_bg"
+				spriteType = "GFX_clean_frame_area"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "selected"
+			position = { x = -5 y = -5 }
+			size = { width = 344 height = 144 }
+			background = {
+				name = "selected_bg"
+				spriteType = "GFX_glow_tile_orange"
+				alwaysTransparent = yes
+			}
+		}
+	}
+	#######################
+	# Origin
+	#######################
+	containerWindowType = {
+		name = "empire_origin_editor"
+		position = { x = @sub_window_pos_x_1650_large y = @sub_window_pos_y }
+		size = { width = @sub_window_width_large height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width_large height = @sub_window_height_1440 }
+			}
+		}
+		if_scaled_resolution = {
+			min_width = 2560
+			size = { width = @sub_window_width_mega height = @sub_window_height }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width_mega height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "ORIGIN"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		containerWindowType = {
+			name = "origins_background"
+			position = { x = 0 y = 45 }
+			size = { width = 100%% height = -65 }
+			background = {
+				name = "origins_background"
+				quadTextureSprite = "GFX_planet_bg_tile_frame"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "origins_window"
+			position = { x = 8 y = 55 }
+			size = { width = -457 height = -75 }
+			margin = { top = 2 bottom = 2 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "background"
+				spriteType = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "origins"
+				position = { x = 5 y = 3 }
+				size = { width = 100%% height = -20 }
+				slotSize = { width = 220 height = 150 }
+				max_slots_horizontal = 4
+				format = UPPER_LEFT
+				if_scaled_resolution = {
+					min_width = 2560
+					max_slots_horizontal = 6
+				}
+			}
+		}
+		containerWindowType = {
+			name = "desc_window"
+			position = { x = -16 y = 61 }
+			size = { width = 435 height = -81 }
+			orientation = upper_right
+			origo = upper_right
+			margin = { top = 2 bottom = 2 }
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_dark_area_cut_8"
+			}
+			iconType = {
+				name = "selected_origin_icon"
+				quadTextureSprite = "GFX_government_civic"
+				position = { x = 10 y = 10 }
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "selected_origin_name"
+				font = "font_text_20"
+				position = { x = 50 y = 12 }
+				maxWidth = 415
+				maxHeight = 24
+				format = left
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "selected_origin_desc"
+				font = "font_text_16"
+				position = { x = 15 y = 47 }
+				maxWidth = 415
+				maxHeight = 440
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 649
+				}
+				format = left
+				scrollbarType = "standardlistbox_slider_thick_small"
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	#######################
+	# Origin entry
+	#######################
+	containerWindowType = {
+		name = "empire_origin_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 218 height = 148 }
+		clipping = yes
+		background = {
+			name = "bg"
+			spriteType = "GFX_tiles_dark_area_cut_8"
+			clicksound = "select_click"
+		}
+		containerWindowType = {
+			name = "picture_frame"
+			position = { x = 1 y = 1 }
+			size = { width = 216 height = 115 }
+			clipping = yes
+			iconType = {
+				name = "picture"
+				spriteType = GFX_subwindow_tile_plain_solid
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "selected"
+			position = { x = -4 y = -4 }
+			size = { width = 226 height = 156 }
+			background = {
+				name = "background"
+				spriteType = "GFX_glow_tile_orange"
+				alwaysTransparent = yes
+			}
+		}
+		instantTextBoxType = {
+			name = "name"
+			font = "font_text_16"
+			text = "default"
+			position = { x = 4 y = 116 }
+			maxWidth = 210
+			maxHeight = 32
+			fixedSize = yes
+			format = center
+			vertical_alignment = center
+		}
+		buttonType = {
+			name = "missing_dlc_overlay"
+			quadTextureSprite = "GFX_origin_locked_overlay"
+			orientation = center_up
+			position = { x = -127 y = 1 }
+		}
+	}
+	#######################
+	# Government & Ethics
+	#######################
+	containerWindowType = {
+		name = "empire_ethics_and_government_editor"
+		position = { x = @sub_window_pos_x_1650_large y = @sub_window_pos_y }
+		size = { width = @sub_window_width_large height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width_large height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "ETHICS_AND_GOVERNMENT"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		### GOVERNMENT TYPE ###
+		containerWindowType = {
+			name = "government_type_background"
+			size = { width = 646 height = 80 }
+			position = { x = 334 y = 45 }
+			clipping = yes
+			background = {
+				name = "government_type_background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			iconType = {
+				name = "hex_bg_1"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -150 y = 42 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "hex_bg_2"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = 0 y = 42 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "hex_bg_3"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = 150 y = 42 }
+				orientation = center_up
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+		}
+		instantTextBoxType = {
+			name = "government_type"
+			font = "large_title_font"
+			text = "GOVERNMENT"
+			position = { x = 340 y = 50 }
+			maxWidth = 634
+			maxHeight = 70
+			fixedSize = yes
+			format = center
+			vertical_alignment = center
+			text_color_code = "H"
+		}
+		### GOVERNMENT AUTHORITY ###
+		containerWindowType = {
+			name = "authority_panel"
+			size = { width = 320 height = -65 }
+			position = { x = 10 y = 45 }
+			clipping = yes
+			background = {
+				name = "authority_background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			containerWindowType = {
+				name = "authority_header"
+				position = { x = 0 y = 5 }
+				size = { width = 320 height = 50 }
+				iconType = {
+					name = "hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = -273 y = -11 }
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "header_line"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 34 }
+					orientation = center_up
+					centerPosition = yes
+				}
+				instantTextBoxType = {
+					name = "label"
+					font = "font_header_20"
+					text = "GOVERNMENT_AUTHORITY_AND_TYPE"
+					position = { x = 0 y = 7 }
+					maxWidth = 320
+					maxHeight = 24
+					format = center
+					alwaysTransparent = yes
+				}
+			}
+		}
+		gridBoxType = {
+			name = "authority_grid"
+			position = { x = 20 y = 93 }
+			size = { width = 300 height = 50 }
+			slotSize = { width = 60 height = 58 }
+			max_slots_horizontal = 5
+			format = UPPER_LEFT
+			add_horizontal = yes
+		}
+		### ETHICS ###
+		containerWindowType = {
+			name = "ethics_panel"
+			size = { width = 320 height = -65 }
+			position = { x = 334 y = 125 }
+			clipping = yes
+			background = {
+				name = "ethics_panel_background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			containerWindowType = {
+				name = "ethics_header"
+				position = { x = 0 y = 5 }
+				size = { width = 320 height = 50 }
+				iconType = {
+					name = "hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = -273 y = -11 }
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "header_line"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 34 }
+					orientation = center_up
+					centerPosition = yes
+				}
+				instantTextBoxType = {
+					name = "label"
+					font = "font_header_20"
+					text = "empire_ethics_editor"
+					position = { x = 0 y = 7 }
+					maxWidth = 320
+					maxHeight = 24
+					format = center
+					alwaysTransparent = yes
+				}
+			}
+		}
+		containerWindowType = {
+			name = "ethics"
+			position = { x = 340 y = 180 }
+			size = { width = 310 height = 390 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 310 height = 590 }
+			}
+			background = {
+				name = "ethics_background"
+				spriteType = "GFX_invisible"
+			}
+			instantTextBoxType = {
+				name = "ethic_points_left"
+				font = "font_header_20"
+				text = "POINTS_LEFT_ETHICS"
+				position = { x = -155 y = 200 }
+				orientation = center_up
+				maxWidth = 310
+				maxHeight = 24
+				format = center
+				alwaysTransparent = yes
+			}
+			### NON-FANATIC ETHICS ###
+			buttonType = {
+				name = "ethic_militarist"
+				spriteType = "GFX_ethics_militarist"
+				position = { x = -15 y = 35 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_xenophobe"
+				spriteType = "GFX_ethics_xenophobe"
+				position = { x = 15 y = 50 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_egalitarian"
+				spriteType = "GFX_ethics_egalitarian"
+				position = { x = 30 y = 80 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_materialist"
+				spriteType = "GFX_ethics_materialist"
+				position = { x = 15 y = 110 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_pacifist"
+				spriteType = "GFX_ethics_pacifist"
+				position = { x = -15 y = 125 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_xenophile"
+				spriteType = "GFX_ethics_xenophile"
+				position = { x = -45 y = 110 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_authoritarian"
+				spriteType = "GFX_ethics_authoritarian"
+				position = { x = -60 y = 80 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_spiritualist"
+				spriteType = "GFX_ethics_spiritualist"
+				position = { x = -45 y = 50 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			### FANATIC ETHICS ###
+			buttonType = {
+				name = "ethic_fanatic_militarist"
+				spriteType = "GFX_ethics_fanatic_militarist"
+				position = { x = -15 y = 0 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_fanatic_xenophobe"
+				spriteType = "GFX_ethics_fanatic_xenophobe"
+				position = { x = 40 y = 25 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_fanatic_egalitarian"
+				spriteType = "GFX_ethics_fanatic_egalitarian"
+				position = { x = 65 y = 80 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_fanatic_materialist"
+				spriteType = "GFX_ethics_fanatic_materialist"
+				position = { x = 40 y = 135 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_fanatic_pacifist"
+				spriteType = "GFX_ethics_fanatic_pacifist"
+				position = { x = -15 y = 160 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_fanatic_xenophile"
+				spriteType = "GFX_ethics_fanatic_xenophile"
+				position = { x = -70 y = 135 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_fanatic_authoritarian"
+				spriteType = "GFX_ethics_fanatic_authoritarian"
+				position = { x = -95 y = 80 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_fanatic_spiritualist"
+				spriteType = "GFX_ethics_fanatic_spiritualist"
+				position = { x = -70 y = 25 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "ethic_gestalt_consciousness"
+				spriteType = "GFX_ethics_gestalt_consciousness"
+				position = { x = -15 y = 80 }
+				orientation = center_up
+				clicksound = "interface"
+			}
+			### SELECTED ETHICS ###
+			iconType = {
+				name = "ethic_col_selected"
+				spriteType = "GFX_ethic_selected"
+			}
+			iconType = {
+				name = "ethic_xen_selected"
+				spriteType = "GFX_ethic_selected"
+			}
+			iconType = {
+				name = "ethic_mil_selected"
+				spriteType = "GFX_ethic_selected"
+			}
+			iconType = {
+				name = "ethic_spi_selected"
+				spriteType = "GFX_ethic_selected"
+			}
+			iconType = {
+				name = "ethic_hive_selected"
+				spriteType = "GFX_ethic_selected"
+			}
+		}
+		#UIOD_WIP
+		containerWindowType = {
+			name = "nomad_toggle_container"
+			position = { x = 590 y = 180 }
+			size = { width = 45 height = 45 }
+			iconType = {
+				name = "selected"
+				spriteType = "GFX_gamesetup_gov_sel"
+				orientation = center
+				centerPosition = yes
+				alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "nomad_toggle"
+				spriteType = "GFX_toggle_nomad"
+				orientation = center
+				centerPosition = yes
+				clicksound = "interface"
+			}
+			buttonType = {
+				name = "missing_dlc_overlay"
+				quadTextureSprite = "GFX_government_locked_overlay"
+				position = { x = -12 y = -12 }
+				size = { x = 68 y = 68 }
+			}
+		}
+		containerWindowType = {
+			name = "authority_description"
+			position = { x = 658 y = 125 }
+			size = { width = 322 height = -65 }
+			margin = { left = 6 right = 6 }
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "desc"
+				font = "font_text_16"
+				text = ""
+				position = { x = 10 y = 14 }
+				maxWidth = 288
+				maxHeight = 430
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 630
+				}
+				scrollbarType = "standardlistbox_slider_thick_small"
+			}
+		}
+		### GOVERNMENT CIVICS ###
+		containerWindowType = {
+			name = "civics"
+			size = { width = 376 height = -65 }
+			position = { x = -10 y = 45 }
+			orientation = upper_right
+			origo = upper_right
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			containerWindowType = {
+				name = "civics_header"
+				position = { x = 0 y = 5 }
+				size = { width = 376 height = 50 }
+				iconType = {
+					name = "hex_bg"
+					spriteType = "GFX_hex_center_bg"
+					position = { x = -273 y = -11 }
+					orientation = center_up
+					alwaysTransparent = yes
+				}
+				iconType = {
+					name = "header_line"
+					spriteType = "GFX_ui_line_center_tiny"
+					position = { x = 0 y = 34 }
+					orientation = center_up
+					centerPosition = yes
+				}
+				instantTextBoxType = {
+					name = "label"
+					font = "font_header_20"
+					text = "GOVERNMENT_CIVICS"
+					position = { x = 0 y = 7 }
+					maxWidth = 376
+					maxHeight = 24
+					format = center
+					alwaysTransparent = yes
+				}
+			}
+			smoothListboxType = {
+				name = "selected_entries"
+				position = { x = 13 y = 85 }
+				size = { x = 346 y = 444 }
+				scrollbarType = "standardlistbox_slider_thick"
+				borderSize = { x = 0 y = 0 }
+				spacing = 0
+			}
+			smoothListboxType = {
+				name = "available_entries"
+				position = { x = 13 y = 90 }
+				size = { x = 344 y = 444 }
+				if_scaled_resolution = {
+					min_height = 1440
+					size = { x = 344 y = 644 }
+				}
+				scrollbarType = "standardlistbox_slider_thick"
+				borderSize = { x = 0 y = 0 }
+				spacing = 0
+			}
+		}
+		instantTextBoxType = {
+			name = "civic_points_left"
+			font = "font_text_20"
+			text = "POINTS_LEFT_CIVICS"
+			position = { x = -381 y = 94 }
+			orientation = upper_right
+			maxWidth = 366
+			maxHeight = 24
+			format = center
+		}
+		### APPLY / CANCEL BUTTONS ###
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	### government authority entry
+	containerWindowType = {
+		name = "government_entry"
+		size = { width = 60 height = 60 }
+		background = {
+			name = "background"
+			spriteType = "gfx_message_bg"
+		}
+		iconType = {
+			name = "selected"
+			spriteType = "GFX_gamesetup_gov_sel"
+			orientation = center
+			centerPosition = yes
+			alwaysTransparent = yes
+		}
+		buttonType = {
+			name = "icon"
+			orientation = center
+			position = { x = -22 y = -22 } # icon is size 44x44
+			spriteType = "GFX_government_authority"
+			clicksound = "select_click"
+		}
+		buttonType = {
+			name = "missing_dlc_overlay"
+			quadTextureSprite = "GFX_government_locked_overlay"
+			position = { x = -4 y = -4 }
+		}
+	}
+	## government civic entry
+	containerWindowType = {
+		name = "customization_selected_civic_entry"
+		size = { width = 346 height = 30 }
+		background = {
+			name = "bg"
+			spriteType = "GFX_planet_bg_tile"
+			clicksound = "tab_click"
+		}
+		iconType = {
+			name = "icon"
+			quadTextureSprite = "GFX_government_civic"
+			position = { x = 3 y = 2 }
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "selected"
+			quadTextureSprite = "GFX_government_civic_selected"
+			position = { x = 0 y = -1 }
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "name"
+			font = "font_text_18"
+			text = ""
+			position = { x = 40 y = 0 }
+			maxWidth = 270
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "cost"
+			font = "font_text_18"
+			text = ""
+			position = { x = -45 y = 0 }
+			orientation = upper_right
+			maxWidth = 30
+			maxHeight = 30
+			fixedSize = yes
+			format = right
+			vertical_alignment = center
+			alwaysTransparent = yes
+			text_color_code = "Y"
+		}
+	}
+	###################
+	# Advisor Voice
+	###################
+	containerWindowType = {
+		name = "empire_advisor_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "EMPIRE_ADVISOR"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		containerWindowType = {
+			name = "voice_modes"
+			position = { x = -287 y = 45 }
+			size = { width = 574 height = 100 }
+			orientation = center_up
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "automatic"
+				position = { x = 7 y = 6 }
+				size = { width = 280 height = 88 }
+				background = {
+					name = "background"
+					spriteType = "GFX_button_situation_log_advisor_voice_mode"
+					clicksound = "interface"
+				}
+				containerWindowType = {
+					name = "selected"
+					position = { x = 4 y = 5 }
+					size = { width = 272 height = 78 }
+					background = {
+						name = "background"
+						spriteType = "GFX_button_situation_log_advisor_voice_mode_selected"
+						alwaysTransparent = yes
+					}
+				}
+				instantTextBoxType = {
+					name = "label"
+					font = "font_header_20"
+					text = "SETTINGS_VOICE_TYPE_auto_advisor_voice_type"
+					position = { x = 11 y = 12 }
+					maxWidth = 258
+					maxHeight = 30
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "desc"
+					font = "font_text_14"
+					text = "SETTINGS_VOICE_TYPE_auto_advisor_voice_type_DESC"
+					position = { x = 15 y = 39 }
+					maxWidth = 250
+					maxHeight = 50
+					fixedSize = yes
+					format = center
+					text_color_code = "L"
+					alwaysTransparent = yes
+				}
+			}
+			containerWindowType = {
+				name = "specified"
+				position = { x = 287 y = 6 }
+				size = { width = 280 height = 88 }
+				background = {
+					name = "background"
+					spriteType = "GFX_button_situation_log_advisor_voice_mode"
+					clicksound = "interface"
+				}
+				containerWindowType = {
+					name = "selected"
+					position = { x = 4 y = 5 }
+					size = { width = 272 height = 78 }
+					background = {
+						name = "background"
+						spriteType = "GFX_button_situation_log_advisor_voice_mode_selected"
+						alwaysTransparent = yes
+					}
+				}
+				instantTextBoxType = {
+					name = "label"
+					font = "font_header_20"
+					text = "SETTINGS_VOICE_TYPE_specified_advisor_voice_type"
+					position = { x = 11 y = 12 }
+					maxWidth = 258
+					maxHeight = 30
+					fixedSize = yes
+					format = center
+					alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "desc"
+					font = "font_text_14"
+					text = "SETTINGS_VOICE_TYPE_specified_advisor_voice_type_DESC"
+					position = { x = 15 y = 39 }
+					maxWidth = 250
+					maxHeight = 50
+					fixedSize = yes
+					format = center
+					text_color_code = "L"
+					alwaysTransparent = yes
+				}
+			}
+		}
+		containerWindowType = {
+			name = "voice_types_frame"
+			position = { x = -390 y = 151 }
+			size = { width = 780 height = -60 }
+			orientation = center_up
+			background = {
+				name = "voice_types_frame"
+				quadTextureSprite = "GFX_planet_bg_tile_frame"
+			}
+		}
+		containerWindowType = {
+			name = "voice_types"
+			position = { x = -386 y = 151 }
+			size = { width = 772 height = -60 }
+			orientation = center_up
+			clipping = yes
+			margin = { top = 6 bottom = 6 }
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "voice_types_background"
+				quadTextureSprite = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "gridbox"
+				position = { x = 10 y = 4 }
+				size = { width = 752 height = -20 }
+				slotSize = { width = 250 height = 38 }
+				max_slots_horizontal = 3
+				format = UPPER_LEFT
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	containerWindowType = {
+		name = "empire_advisor_voice_type_entry"
+		size = { width = 252 height = 36 }
+		background = {
+			name = "background"
+			spriteType = "GFX_invisible"
+			clicksound = "select_click"
+		}
+		containerWindowType = {
+			name = "black_box"
+			position = { x = 3 y = 1 }
+			size = { width = 246 height = 34 }
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_dark_area_cut_8"
+				alwaysTransparent = yes
+			}
+		}
+		buttonType = {
+			name = "selected"
+			spriteType = "GFX_glow_tile_orange"
+			position = { x = -2 y = -4 }
+			size = { x = 257 y = 43 }
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "icon"
+			quadTextureSprite = "GFX_government_civic"
+			position = { x = 6 y = 3 }
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "label"
+			font = "font_text_18"
+			position = { x = 42 y = 0 }
+			maxWidth = 208
+			maxHeight = 36
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+	}
+	###################
+	# Empire Name
+	###################
+	containerWindowType = {
+		name = "empire_name_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "EMPIRE_NAME"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		instantTextBoxType = {
+			name = "name_header"
+			font = "font_text_20"
+			text = "NAME"
+			position = { x = 30 y = 60 }
+			maxWidth = 400
+			maxHeight = 24
+			alwaysTransparent = yes
+		}
+		containerWindowType = {
+			name = "name_background"
+			position = { x = 30 y = 90 }
+			size = { width = 510 height = 28 }
+			background = {
+				name = "name_background"
+				spriteType = "GFX_tiles_dark_area_cut_8"
+			}
+		}
+		editBoxType = {
+			name = "name"
+			position = { x = 30 y = 90 }
+			size = { x = 510 y = 28 }
+			font = "font_text_18"
+			max_characters = 100
+			borderSize = { x = 10 y = 3 }
+		}
+		instantTextBoxType = {
+			name = "adjective_header"
+			font = "font_text_20"
+			position = { x = 30 y = 130 }
+			maxWidth = 400
+			text = "ADJECTIVE"
+			alwaysTransparent = yes
+		}
+		containerWindowType = {
+			name = "adjective_background"
+			position = { x = 30 y = 160 }
+			size = { width = 510 height = 28 }
+			background = {
+				name = "adjective_background"
+				spriteType = "GFX_tiles_dark_area_cut_8"
+			}
+		}
+		editBoxType = {
+			name = "adjective"
+			position = { x = 30 y = 160 }
+			size = { x = 510 y = 28 }
+			font = "font_text_18"
+			max_characters = 100
+			borderSize = { x = 10 y = 3 }
+		}
+		buttonType = {
+			name = "randomize_name"
+			position = { x = 545 y = 85 }
+			spriteType = "GFX_button_randomize"
+			pdx_tooltip = "EDIT_SPECIES_NAME_RANDOMIZE_TOOLTIP"
+			clicksound = "randomizer_click"
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	#######################
+	# Flag
+	#######################
+	containerWindowType = {
+		name = "empire_flag_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "empire_flag_editor"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		containerWindowType = {
+			name = "categories_background"
+			position = { x = 5 y = 45 }
+			size = { width = 160 height = 540 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 160 height = 740 }
+			}
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+		}
+		smoothListboxType = {
+			name = "categories"
+			position = { x = 10 y = 51 }
+			size = { x = 150 y = 528 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { x = 150 y = 728 }
+			}
+			scrollbarType = "standardlistbox_slider_thick"
+			borderSize = { x = 1 y = 0 }
+			autohide_scrollbar = no
+			spacing = 1
+			offset = { x = -4 y = 0 }
+		}
+		containerWindowType = {
+			name = "symbols_background"
+			position = { x = 165 y = 45 }
+			size = { width = 572 height = 540 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 572 height = 740 }
+			}
+			background = {
+				name = "symbols_background"
+				quadTextureSprite = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "symbols_window"
+			position = { x = 165 y = 45 }
+			size = { width = 570 height = 540 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 570 height = 740 }
+			}
+			margin = { top = 6 bottom = 6 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "bg"
+				spriteType = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "symbols"
+				position = { x = 16 y = 8 }
+				size = { width = 540 height = -20 }
+				slotSize = { width = 60 height = 60 }
+				max_slots_horizontal = 9
+				format = UPPER_LEFT
+			}
+		}
+		buttonType = {
+			name = "primary_color"
+			font = "font_text_14"
+			spriteType = "GFX_standard_button_240_24"
+			buttonText = "PRIMARY_COLOR"
+			position = { x = 747 y = 21 }
+			clicksound = "click_outliner"
+		}
+		buttonType = {
+			name = "secondary_color"
+			font = "font_text_14"
+			spriteType = "GFX_standard_button_240_24"
+			buttonText = "SECONDARY_COLOR"
+			position = { x = 747 y = 51 }
+			clicksound = "click_outliner"
+		}
+		buttonType = {
+			name = "border_color"
+			font = "font_text_14"
+			spriteType = "GFX_standard_button_240_24"
+			buttonText = "BORDER_COLOR"
+			pdx_tooltip = "MAP_BORDER_COLOR_TOOLTIP"
+			position = { x = 747 y = 115 }
+			clicksound = "click_outliner"
+		}
+		buttonType = {
+			name = "fill_color"
+			font = "font_text_14"
+			spriteType = "GFX_standard_button_240_24"
+			buttonText = "FILL_COLOR"
+			pdx_tooltip = "MAP_FILL_COLOR_TOOLTIP"
+			position = { x = 747 y = 144 }
+			clicksound = "click_outliner"
+		}
+		containerWindowType = {
+			name = "primary_color_preview"
+			position = { x = 979 y = 36 }
+			size = { width = 18 height = 18 }
+			backGround = {
+				name = "bg"
+				spriteType = "GFX_flag_swatch_border"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "swatch"
+				quadTextureSprite = "GFX_flag_colorpicker"
+				position = { x = 1 y = 1 }
+				scale = 0.8
+			}
+		}
+		containerWindowType = {
+			name = "secondary_color_preview"
+			position = { x = 979 y = 66 }
+			size = { width = 18 height = 18 }
+			backGround = {
+				name = "bg"
+				spriteType = "GFX_flag_swatch_border"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "swatch"
+				quadTextureSprite = "GFX_flag_colorpicker"
+				position = { x = 1 y = 1 }
+				scale = 0.8
+			}
+		}
+		containerWindowType = {
+			name = "border_color_preview"
+			position = { x = 979 y = 130 }
+			size = { width = 18 height = 18 }
+			backGround = {
+				name = "bg"
+				spriteType = "GFX_flag_swatch_border"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "swatch"
+				quadTextureSprite = "GFX_flag_colorpicker"
+				position = { x = 1 y = 1 }
+				scale = 0.8
+			}
+		}
+		containerWindowType = {
+			name = "fill_color_preview"
+			position = { x = 979 y = 159 }
+			size = { width = 18 height = 18 }
+			backGround = {
+				name = "bg"
+				spriteType = "GFX_flag_swatch_border"
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "swatch"
+				quadTextureSprite = "GFX_flag_colorpicker"
+				position = { x = 1 y = 1 }
+				scale = 0.8
+			}
+		}
+		checkboxType = {
+			name = "use_map_color"
+			spriteType = "GFX_checkbox_20_20_01"
+			position = { x = 764 y = 92 }
+			pdx_tooltip = "USE_MAP_COLOR_TOOLTIP"
+		}
+		instantTextBoxType = {
+			name = "use_map_color_label"
+			font = "font_text_14"
+			text = "USE_MAP_COLOR"
+			position = { x = 794 y = 92 }
+			maxWidth = 200
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+		containerWindowType = {
+			name = "colors_background"
+			position = { x = 737 y = 185 }
+			size = { width = 283 height = 150 }
+			background = {
+				name = "background"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+		}
+		gridBoxType = {
+			name = "colors"
+			position = { x = 747 y = 195 }
+			size = { width = 262 height = 130 }
+			slotSize = { width = 22 height = 22 }
+			max_slots_horizontal = 12
+			format = UPPER_LEFT
+		}
+		containerWindowType = {
+			name = "patterns_background"
+			position = { x = 737 y = 335 }
+			size = { width = 283 height = 250 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 283 height = 450 }
+			}
+			background = {
+				name = "patterns_background"
+				quadTextureSprite = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "patterns_window"
+			position = { x = 737 y = 335 }
+			size = { width = 281 height = 250 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 281 height = 450 }
+			}
+			margin = { top = 8 bottom = 8 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "bg"
+				spriteType = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "patterns"
+				position = { x = 16 y = 8 }
+				size = { width = 248 height = -20 }
+				slotSize = { width = 64 height = 64 }
+				max_slots_horizontal = 4
+				format = UPPER_LEFT
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	###
+	containerWindowType = {
+		name = "flag_symbol_category_entry"
+		size = { width = 150 height = 29 }
+		background = {
+			name = "bg"
+			spriteType = "GFX_invisible"
+			clicksound = "click_outliner"
+		}
+		containerWindowType = {
+			name = "selected"
+			size = { width = 150 height = 34 }
+			position = { x = 0 y = -1 }
+			background = {
+				name = "bg"
+				spriteType = "GFX_glow_tile_orange"
+			}
+		}
+		instantTextBoxType = {
+			name = "name"
+			font = "font_text_18"
+			text = "CATEGORY"
+			position = { x = 10 y = 0 }
+			maxWidth = 140
+			maxHeight = 29
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			alwaysTransparent = yes
+		}
+	}
+	###
+	containerWindowType = {
+		name = "flag_texture_entry"
+		size = { width = 60 height = 60 }
+		buttonType = {
+			name = "flag"
+			quadTextureSprite = "GFX_flag_no_mask"
+			scale = 5
+			clicksound = "select_click"
+		}
+		iconType = {
+			name = "highlight"
+			spriteType = "GFX_flag_highlight"
+			position = { x = 0 y = 0 }
+			alwaysTransparent = yes
+			scale = 0.6
+		}
+	}
+	###
+	containerWindowType = {
+		name = "color_entry"
+		size = { width = 23 height = 23 }
+		buttonType = {
+			name = "select_color"
+			quadTextureSprite = "GFX_flag_colorpicker" # "GFX_gamesetup_colorpicker"
+			clicksound = "select_click"
+		}
+		iconType = {
+			name = "highlight"
+			spriteType = "GFX_flag_colorpicker_highlight" # "GFX_gamesetup_colorpicker_highlight"
+			position = { x = -1 y = -1 }
+			alwaysTransparent = yes
+		}
+	}
+	#######################
+	# Ruler Appearance
+	#######################
+	containerWindowType = {
+		name = "species_ruler_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "species_ruler_editor"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+			}
+		}
+		### name
+		containerWindowType = {
+			name = "name_box"
+			size = { width = 400 height = 100 }
+			position = { x = 0 y = 0 }
+			instantTextBoxType = {
+				name = "lbl1"
+				font = "font_text_20"
+				text = "NAME"
+				position = { x = 30 y = 60 }
+				maxWidth = 250
+				maxHeight = 28
+				fixedSize = yes
+				vertical_alignment = center
+				text_color_code = "H"
+				#alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "name_background"
+				size = { width = 310 height = 28 }
+				position = { x = 30 y = 90 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			editBoxType = {
+				name = "name"
+				position = { x = 30 y = 90 }
+				size = { x = 310 y = 28 }
+				font = "font_text_18"
+				max_characters = 100
+				borderSize = { x = 10 y = 3 }
+			}
+			buttonType = {
+				name = "randomize_name"
+				position = { x = 340 y = 85 }
+				spriteType = "GFX_button_randomize"
+				pdx_tooltip = "EDIT_SPECIES_NAME_RANDOMIZE_TOOLTIP"
+				clicksound = "randomizer_click"
+			}
+			instantTextBoxType = {
+				name = "ruler_titles_heading"
+				font = "font_text_20"
+				text = "RULER_TITLE"
+				position = { x = 395 y = 60 }
+				maxWidth = 250
+				maxHeight = 28
+				fixedSize = yes
+				vertical_alignment = center
+				text_color_code = "H"
+				#alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "lbl2"
+				font = "font_text_16"
+				text = "RULER_TITLE"
+				position = { x = 395 y = 88 }
+				maxWidth = 250
+				maxHeight = 22
+				fixedSize = yes
+				vertical_alignment = center
+				#alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "ruler_background"
+				size = { width = 280 height = 28 }
+				position = { x = 400 y = 110 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			editBoxType = {
+				name = "ruler_title"
+				position = { x = 400 y = 110 }
+				size = { x = 280 y = 28 }
+				font = "font_text_18"
+				max_characters = 100
+				borderSize = { x = 10 y = 3 }
+			}
+			instantTextBoxType = {
+				name = "ruler_title_na"
+				font = "font_text_18"
+				text = "LABEL_NA"
+				position = { x = 410 y = 110 }
+				maxWidth = 280
+				maxHeight = 28
+				fixedSize = yes
+				vertical_alignment = center
+				text_color_code = "g"
+			}
+			instantTextBoxType = {
+				name = "heir_title_heading"
+				font = "font_text_20"
+				text = "HEIR_TITLE"
+				position = { x = 705 y = 60 }
+				maxWidth = 250
+				maxHeight = 28
+				fixedSize = yes
+				vertical_alignment = center
+				text_color_code = "H"
+				#alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "lbl3"
+				font = "font_text_16"
+				text = "HEIR_TITLE"
+				position = { x = 705 y = 88 }
+				maxWidth = 250
+				maxHeight = 22
+				fixedSize = yes
+				vertical_alignment = center
+				#alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "heir_background"
+				size = { width = 280 height = 28 }
+				position = { x = 710 y = 110 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			editBoxType = {
+				name = "heir_title"
+				position = { x = 710 y = 110 }
+				size = { x = 280 y = 28 }
+				font = "font_text_18"
+				max_characters = 100
+				borderSize = { x = 10 y = 3 }
+			}
+			instantTextBoxType = {
+				name = "heir_title_na"
+				font = "font_text_18"
+				text = "LABEL_NA"
+				position = { x = 720 y = 110 }
+				maxWidth = 200
+				maxHeight = 28
+				fixedSize = yes
+				vertical_alignment = center
+				text_color_code = "g"
+			}
+			containerWindowType = {
+				name = "female_container"
+				position = { x = 395 y = 150 }
+				containerWindowType = {
+					name = "female_ruler_title_container"
+					position = { x = 0 y = 0 }
+					instantTextBoxType = {
+						name = "ruler_title_female"
+						font = "font_text_16"
+						text = "RULER_TITLE_FEMALE"
+						position = { x = 0 y = 0 }
+						maxWidth = 280
+						maxHeight = 22
+						fixedSize = yes
+						vertical_alignment = center
+						#alwaysTransparent = yes
+					}
+					containerWindowType = {
+						name = "ruler_title_female_bg"
+						size = { width = 280 height = 28 }
+						position = { x = 5 y = 22 }
+						background = {
+							name = "background"
+							spriteType = "GFX_tiles_dark_area_cut_8"
+						}
+					}
+					editBoxType = {
+						name = "ruler_title_female_editbox"
+						position = { x = 5 y = 22 }
+						size = { x = 280 y = 28 }
+						font = "font_text_18"
+						max_characters = 100
+						borderSize = { x = 10 y = 3 }
+					}
+					instantTextBoxType = {
+						name = "ruler_title_female_na"
+						font = "font_text_18"
+						text = "LABEL_NA"
+						position = { x = 15 y = 22 }
+						maxWidth = 280
+						maxHeight = 28
+						fixedSize = yes
+						vertical_alignment = center
+						text_color_code = "g"
+					}
+				}
+				containerWindowType = {
+					name = "female_heir_title_container"
+					position = { x = 310 y = 0 }
+					instantTextBoxType = {
+						name = "heir_title_female_title"
+						font = "font_text_16"
+						text = "HEIR_TITLE_FEMALE"
+						position = { x = 0 y = 0 }
+						maxWidth = 280
+						maxHeight = 22
+						fixedSize = yes
+						vertical_alignment = center
+						#alwaysTransparent = yes
+					}
+					containerWindowType = {
+						name = "heir_title_female_bg"
+						size = { width = 280 height = 28 }
+						position = { x = 5 y = 22 }
+						background = {
+							name = "background"
+							spriteType = "GFX_tiles_dark_area_cut_8"
+						}
+					}
+					editBoxType = {
+						name = "heir_title_female_editbox"
+						position = { x = 5 y = 22 }
+						size = { x = 280 y = 28 }
+						font = "font_text_18"
+						max_characters = 100
+						borderSize = { x = 10 y = 3 }
+					}
+					instantTextBoxType = {
+						name = "heir_title_female_na"
+						font = "font_text_18"
+						text = "LABEL_NA"
+						position = { x = 15 y = 22 }
+						maxWidth = 200
+						maxHeight = 28
+						fixedSize = yes
+						vertical_alignment = center
+						text_color_code = "g"
+					}
+				}
+			}
+			containerWindowType = {
+				name = "play_greeting_container"
+				position = { x = 30 y = 410 }
+				instantTextBoxType = {
+					name = "play_greeting_heading"
+					font = "font_text_20"
+					text = "PLAY_GREETING_TITLE"
+					position = { x = 0 y = 0 }
+					maxWidth = 220
+					maxHeight = 28
+					fixedSize = yes
+					vertical_alignment = center
+					text_color_code = "H"
+					#alwaysTransparent = yes
+				}
+				instantTextBoxType = {
+					name = "play_greeting_label"
+					font = "font_text_16"
+					text = "PLAY_GREETING_PHRASE"
+					position = { x = 2 y = 28 }
+					maxWidth = 218
+					maxHeight = 20
+					vertical_alignment = center
+					#alwaysTransparent = yes
+				}
+				buttonType = {
+					name = "play_greeting_button"
+					position = { x = 225 y = 5 }
+					spriteType = "GFX_button_sound"
+					buttonFont = "font_text_16"
+					pdx_tooltip = "PLAY_GREETING_TOOLTIP"
+					shortCut = "p"
+				}
+			}
+		}
+		### gender
+		containerWindowType = {
+			name = "gender"
+			size = { width = 100 height = 100 }
+			position = { x = 30 y = 120 }
+			instantTextBoxType = {
+				name = "gender_label"
+				font = "font_text_20"
+				text = "CHOOSE_SEX"
+				position = { x = 0 y = 0 }
+				maxWidth = 250
+				maxHeight = 28
+				fixedSize = yes
+				vertical_alignment = center
+				text_color_code = "H"
+				#alwaysTransparent = yes
+			}
+			buttonType = {
+				name = "male"
+				quadTextureSprite = "GFX_button_male"
+				position = { x = 0 y = 30 }
+				clicksound = "select_click"
+			}
+			buttonType = {
+				name = "female"
+				quadTextureSprite = "GFX_button_female"
+				position = { x = 35 y = 30 }
+				clicksound = "select_click"
+			}
+			buttonType = {
+				name = "indeterminable"
+				quadTextureSprite = "GFX_button_no_gender"
+				position = { x = 70 y = 30 }
+				clicksound = "select_click"
+			}
+			instantTextBoxType = {
+				name = "gender_selected"
+				font = "font_text_16"
+				text = ""
+				position = { x = 0 y = 75 }
+				maxWidth = 200
+				maxHeight = 16
+				format = left
+				#alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "leader_bio_container"
+			size = { width = 315 height = 170 }
+			position = { x = 30 y = 220 }
+			background = {
+				name = "black"
+				spriteType = "GFX_invisible"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "leader_bio_title"
+				font = "font_text_20"
+				text = "BIOGRAPHY"
+				position = { x = 0 y = 0 }
+				maxWidth = 250
+				maxHeight = 28
+				fixedSize = yes
+				vertical_alignment = center
+				text_color_code = "H"
+				#alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "leader_bio_edit_box_bg"
+				size = { width = 310 height = 140 }
+				position = { x = 0 y = 30 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			editBoxType = {
+				name = "leader_bio_edit_box"
+				position = { x = 0 y = 30 }
+				size = { x = 310 y = 140 }
+				font = "font_text_14"
+				max_characters = 1000 #it is important to set this limit by number of chars to diminish amount of calculations for limited height
+				limited_height = yes
+				allow_multi_line = yes
+				borderSize = { x = 5 y = 5 }
+				text_color_code = "L"
+			}
+		}
+		@subselect_w = 300
+		### portrait
+		containerWindowType = {
+			name = "sub_portrait"
+			size = { width = @subselect_w height = 80 }
+			position = { x = 390 y = 220 }
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "portrait_label"
+				font = "font_text_18"
+				text = "LEADER_SUB_PORTRAIT"
+				position = { x = 0 y = 8 }
+				maxWidth = @subselect_w
+				maxHeight = 20
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+			}
+			containerWindowType = {
+				name = "selected_background"
+				size = { width = 192 height = 26 }
+				position = { x = 54 y = 36 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			instantTextBoxType = {
+				name = "selected"
+				font = "font_text_20"
+				text = "12"
+				position = { x = 54 y = 36 }
+				maxWidth = 192
+				maxHeight = 26
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+			}
+			spinnerType = {
+				id = "spinner"
+				name = "spinner"
+				leftbutton = "spinner_upButton"
+				rightbutton = "spinner_downButton"
+				size = { x = 270 y = 30 }
+				position = { x = 15 y = 30 }
+				priority = 100
+				borderSize = { x = 16 y = 16 }
+				horizontal = 1
+				maxValue = 100
+				startValue = 0
+				guiButtonType = {
+					name = "spinner_upButton"
+					quadTextureSprite = "GFX_button_left"
+					position = { x = 30 y = 0 }
+					clicksound = "decrement_click"
+				}
+				guiButtonType = {
+					name = "spinner_downButton"
+					quadTextureSprite = "GFX_button_right"
+					position = { x = 30 y = 120 }
+					clicksound = "increment_click"
+				}
+			}
+		}
+		### attachment style
+		containerWindowType = {
+			name = "attachments"
+			size = { width = @subselect_w height = 80 }
+			position = { x = 700 y = 220 }
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "portrait_label"
+				font = "font_text_18"
+				text = "ATTACHMENTS"
+				position = { x = 0 y = 8 }
+				maxWidth = @subselect_w
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+			}
+			containerWindowType = {
+				name = "selected_background"
+				size = { width = 192 height = 26 }
+				position = { x = 54 y = 36 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			instantTextBoxType = {
+				name = "selected"
+				font = "font_text_20"
+				text = "12"
+				position = { x = 54 y = 36 }
+				maxWidth = 192
+				maxHeight = 26
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+			}
+			spinnerType = {
+				id = "spinner"
+				name = "spinner"
+				leftbutton = "spinner_upButton"
+				rightbutton = "spinner_downButton"
+				size = { x = 270 y = 30 }
+				position = { x = 15 y = 30 }
+				priority = 100
+				borderSize = { x = 16 y = 16 }
+				horizontal = 1
+				maxValue = 100
+				startValue = 0
+				guiButtonType = {
+					name = "spinner_upButton"
+					quadTextureSprite = "GFX_button_left"
+					position = { x = 30 y = 0 }
+					clicksound = "decrement_click"
+				}
+				guiButtonType = {
+					name = "spinner_downButton"
+					quadTextureSprite = "GFX_button_right"
+					position = { x = 30 y = 120 }
+					clicksound = "increment_click"
+				}
+			}
+		}
+		### variation
+		containerWindowType = {
+			name = "variation"
+			size = { width = @subselect_w height = 80 }
+			position = { x = 390 y = 310 }
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "portrait_label"
+				font = "font_text_18"
+				text = "VARIATION"
+				position = { x = 0 y = 8 }
+				maxWidth = @subselect_w
+				maxHeight = 20
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+			}
+			containerWindowType = {
+				name = "selected_background"
+				size = { width = 192 height = 26 }
+				position = { x = 54 y = 36 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			instantTextBoxType = {
+				name = "selected"
+				font = "font_text_20"
+				text = "12"
+				position = { x = 54 y = 36 }
+				maxWidth = 192
+				maxHeight = 26
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+			}
+			spinnerType = {
+				id = "spinner"
+				name = "spinner"
+				leftbutton = "spinner_upButton"
+				rightbutton = "spinner_downButton"
+				size = { x = 270 y = 30 }
+				position = { x = 15 y = 30 }
+				priority = 100
+				borderSize = { x = 16 y = 16 }
+				horizontal = 1
+				maxValue = 100
+				startValue = 0
+				guiButtonType = {
+					name = "spinner_upButton"
+					quadTextureSprite = "GFX_button_left"
+					position = { x = 30 y = 0 }
+					clicksound = "decrement_click"
+				}
+				guiButtonType = {
+					name = "spinner_downButton"
+					quadTextureSprite = "GFX_button_right"
+					position = { x = 30 y = 120 }
+					clicksound = "increment_click"
+				}
+			}
+		}
+		### clothes
+		containerWindowType = {
+			name = "clothes"
+			size = { width = @subselect_w height = 80 }
+			position = { x = 700 y = 310 }
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "portrait_label"
+				font = "font_text_18"
+				text = "CLOTHES"
+				position = { x = 0 y = 8 }
+				maxWidth = @subselect_w
+				maxHeight = 20
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+			}
+			containerWindowType = {
+				name = "selected_background"
+				size = { width = 192 height = 26 }
+				position = { x = 54 y = 36 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			instantTextBoxType = {
+				name = "selected"
+				font = "font_text_20"
+				text = "12"
+				position = { x = 54 y = 36 }
+				maxWidth = 192
+				maxHeight = 26
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+			}
+			spinnerType = {
+				id = "spinner"
+				name = "spinner"
+				leftbutton = "spinner_upButton"
+				rightbutton = "spinner_downButton"
+				size = { x = 270 y = 30 }
+				position = { x = 15 y = 30 }
+				priority = 100
+				borderSize = { x = 16 y = 16 }
+				horizontal = 1
+				maxValue = 100
+				startValue = 0
+				guiButtonType = {
+					name = "spinner_upButton"
+					quadTextureSprite = "GFX_button_left"
+					position = { x = 30 y = 0 }
+					clicksound = "decrement_click"
+				}
+				guiButtonType = {
+					name = "spinner_downButton"
+					quadTextureSprite = "GFX_button_right"
+					position = { x = 30 y = 120 }
+					clicksound = "increment_click"
+				}
+			}
+		}
+		### appearance evolution stages
+		containerWindowType = {
+			name = "evolution_stage"
+			position = { x = 390 y = 400 }
+			size = { width = @subselect_w height = 80 }
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "portrait_label"
+				font = "font_text_18"
+				text = "EVOLUTION_STAGE"
+				position = { x = 0 y = 8 }
+				maxWidth = @subselect_w
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+			}
+			containerWindowType = {
+				name = "selected_background"
+				size = { width = 192 height = 26 }
+				position = { x = 54 y = 36 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			instantTextBoxType = {
+				name = "selected"
+				font = "font_text_20"
+				text = "78"
+				position = { x = 54 y = 36 }
+				maxWidth = 192
+				maxHeight = 26
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+			}
+			spinnerType = {
+				id = "spinner"
+				name = "spinner"
+				leftbutton = "spinner_upButton"
+				rightbutton = "spinner_downButton"
+				size = { x = 270 y = 30 }
+				position = { x = 15 y = 30 }
+				priority = 100
+				borderSize = { x = 16 y = 16 }
+				horizontal = 1
+				maxValue = 100
+				startValue = 0
+				guiButtonType = {
+					name = "spinner_upButton"
+					quadTextureSprite = "GFX_button_left"
+					position = { x = 30 y = 0 }
+					clicksound = "decrement_click"
+				}
+				guiButtonType = {
+					name = "spinner_downButton"
+					quadTextureSprite = "GFX_button_right"
+					position = { x = 30 y = 120 }
+					clicksound = "increment_click"
+				}
+			}
+		}
+		### appearance evolution variants
+		containerWindowType = {
+			name = "evolution_variant"
+			position = { x = 700 y = 400 }
+			size = { width = @subselect_w height = 80 }
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "portrait_label"
+				font = "font_text_18"
+				text = "EVOLUTION_VARIANT"
+				position = { x = 0 y = 8 }
+				maxWidth = @subselect_w
+				maxHeight = 24
+				format = center
+				text_color_code = "H"
+			}
+			containerWindowType = {
+				name = "selected_background"
+				size = { width = 192 height = 26 }
+				position = { x = 54 y = 36 }
+				background = {
+					name = "background"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+				}
+			}
+			instantTextBoxType = {
+				name = "selected"
+				font = "font_text_20"
+				text = "78"
+				position = { x = 54 y = 36 }
+				maxWidth = 192
+				maxHeight = 26
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+			}
+			spinnerType = {
+				id = "spinner"
+				name = "spinner"
+				leftbutton = "spinner_upButton"
+				rightbutton = "spinner_downButton"
+				size = { x = 270 y = 30 }
+				position = { x = 15 y = 30 }
+				priority = 100
+				borderSize = { x = 16 y = 16 }
+				horizontal = 1
+				maxValue = 100
+				startValue = 0
+				guiButtonType = {
+					name = "spinner_upButton"
+					quadTextureSprite = "GFX_button_left"
+					position = { x = 30 y = 0 }
+					clicksound = "decrement_click"
+				}
+				guiButtonType = {
+					name = "spinner_downButton"
+					quadTextureSprite = "GFX_button_right"
+					position = { x = 30 y = 120 }
+					clicksound = "increment_click"
+				}
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	#######################
+	# Ruler Traits
+	#######################
+	containerWindowType = {
+		name = "ruler_traits_editor"
+		position = { x = @sub_window_pos_x_1650 y = @sub_window_pos_y }
+		size = { width = @sub_window_width height = @sub_window_height }
+		if_scaled_resolution = {
+			min_width = 1920
+			position = { x = 0 y = @sub_window_pos_y }
+			if_scaled_resolution = {
+				min_height = 1440
+				position = { x = 0 y = @sub_window_pos_y_1440 }
+				size = { width = @sub_window_width height = @sub_window_height_1440 }
+			}
+		}
+		orientation = center
+		origo = center_up
+		background = {
+			name = "background"
+			spriteType = "GFX_subwindow_tile_plain_solid"
+		}
+		containerWindowType = {
+			name = "header_box"
+			size = { width = 100% height = 50 }
+			iconType = {
+				name = "hex_bg"
+				spriteType = "GFX_hex_center_bg"
+				position = { x = -273 y = -11 }
+				orientation = center_up
+				alwaysTransparent = yes
+			}
+			iconType = {
+				name = "header_line"
+				spriteType = "GFX_line_center"
+				position = { x = -256 y = 26 }
+				orientation = center_up
+			}
+			instantTextBoxType = {
+				name = "headline_label"
+				font = "font_header_20"
+				text = "RULER_EDITOR_TRAITS"
+				position = { x = -250 y = 7 }
+				orientation = center_up
+				maxWidth = 500
+				maxHeight = 24
+				format = center
+				pdx_tooltip = "SELECT_TRAITS_FOR_RULER"
+			}
+		}
+		containerWindowType = {
+			name = "ruler_class_spinner_container"
+			size = { width = 310 height = 80 }
+			position = { x = 12 y = 48 }
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_invisible"
+				alwaysTransparent = yes
+			}
+			containerWindowType = {
+				name = "dark_area_bg"
+				size = { width = 300 height = 40 }
+				position = { x = 0 y = 40 }
+				background = {
+					name = "dark_area_bg"
+					spriteType = "GFX_tiles_dark_area_cut_8"
+					alwaysTransparent = yes
+				}
+			}
+			instantTextBoxType = {
+				name = "ruler_class_spinner_label"
+				font = "font_header_20"
+				text = "RULER_CLASS"
+				position = { x = 8 y = 0 }
+				maxWidth = 240
+				maxHeight = 40
+				fixedSize = yes
+				vertical_alignment = center
+				pdx_tooltip = "RULER_CLASS_SPINNER"
+				text_color_code = "H"
+				tooltip_mode_enabled = yes
+			}
+			instantTextBoxType = {
+				name = "spinner_value"
+				font = "font_header_20"
+				text = "Class"
+				position = { x = 45 y = 40 }
+				maxWidth = 210
+				maxHeight = 40
+				fixedSize = yes
+				format = center
+				vertical_alignment = center
+			}
+			spinnerType = {
+				id = "ruler_class_spinner"
+				name = "ruler_class_spinner"
+				leftbutton = "spinner_upButton"
+				rightbutton = "spinner_downButton"
+				size = { x = 288 y = 0 }
+				position = { x = 6 y = 41 }
+				horizontal = 1
+				maxValue = 3
+				startValue = 3
+				guiButtonType = {
+					name = "spinner_upButton"
+					quadTextureSprite = "GFX_button_left"
+				}
+				guiButtonType = {
+					name = "spinner_downButton"
+					quadTextureSprite = "GFX_button_right"
+				}
+			}
+		}
+		containerWindowType = {
+			name = "details"
+			size = { width = 310 height = 460 }
+			if_scaled_resolution = {
+				min_height = 1440
+				size = { width = 310 height = 660 }
+			}
+			position = { x = 7 y = 125 }
+			background = {
+				name = "leader_frame"
+				spriteType = "GFX_tiles_frame_light"
+			}
+			instantTextBoxType = {
+				name = "trait_name"
+				font = "font_header_20"
+				text = ""
+				position = { x = 15 y = 10 }
+				maxWidth = 230
+				maxHeight = 24
+				format = left
+				alwaysTransparent = yes
+			}
+			instantTextBoxType = {
+				name = "trait_description"
+				font = "font_text_14"
+				text = ""
+				position = { x = 15 y = 35 }
+				maxWidth = 285
+				maxHeight = 415
+				if_scaled_resolution = {
+					min_height = 1440
+					maxHeight = 615
+				}
+				format = left
+				scrollbarType = "standardlistbox_slider_thick_small"
+			}
+		}
+		instantTextBoxType = {
+			name = "trait_points_lables"
+			font = "font_text_20"
+			text = "POINTS_LEFT"
+			position = { x = 335 y = 93 }
+			maxWidth = 330
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+			text_color_code = "E"
+			#alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "trait_points"
+			font = "font_text_20"
+			text = "12"
+			position = { x = 680 y = 93 }
+			maxWidth = 30
+			maxHeight = 30
+			fixedSize = yes
+			format = center
+			vertical_alignment = center
+			text_color_code = "G"
+			#alwaysTransparent = yes
+		}
+		containerWindowType = {
+			name = "available_background"
+			size = { width = 403 height = -65 }
+			position = { x = 322 y = 125 }
+			background = {
+				name = "available_background"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "available"
+			size = { width = 403 height = -75 }
+			position = { x = 332 y = 135 }
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "entries"
+				position = { x = 0 y = 0 }
+				size = { width = 251 height = -12 }
+				slotSize = { width = 250 height = 85 }
+				max_slots_horizontal = 1
+			}
+		}
+		instantTextBoxType = {
+			name = "selected"
+			font = "font_text_20"
+			text = "RULER_SELECTED_TRAITS"
+			position = { x = -288 y = 93 }
+			orientation = upper_right
+			maxWidth = 260
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+		}
+		containerWindowType = {
+			name = "current_background"
+			size = { width = 290 height = -65 }
+			position = { x = -10 y = 125 }
+			orientation = upper_right
+			origo = upper_right
+			background = {
+				name = "available_background"
+				spriteType = "GFX_tiles_frame_light"
+				alwaysTransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "current"
+			size = { width = 290 height = -75 }
+			position = { x = 0 y = 135 }
+			orientation = upper_right
+			origo = upper_right
+			verticalScrollbar = "right_vertical_slider_thick"
+			smooth_scrolling = yes
+			background = {
+				name = "dark_area_bg"
+				spriteType = "GFX_invisible"
+			}
+			gridBoxType = {
+				name = "entries"
+				position = { x = 0 y = 0 }
+				size = { width = 270 height = -10 }
+				slotSize = { width = 270 height = 45 }
+				format = UPPER_LEFT
+				max_slots_horizontal = 1
+			}
+		}
+		buttonType = {
+			name = "back"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "BACK"
+			position = { x = -383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "LEFT"
+			clicksound = "back_click"
+		}
+		buttonType = {
+			name = "apply_and_close"
+			spriteType = "GFX_standard_button_240_34_button"
+			buttonFont = "font_text_14"
+			buttonText = "NEXT"
+			position = { x = 383 y = -30 }
+			orientation = center_down
+			centerPosition = yes
+			shortcut = "RIGHT"
+			clicksound = "confirm_click"
+		}
+	}
+	###
+	containerWindowType = {
+		name = "customization_selected_ruler_trait_entry"
+		size = { width = 250 height = 35 }
+		background = {
+			name = "bg"
+			spriteType = "GFX_planet_bg_tile"
+			clicksound = "interface"
+		}
+		iconType = {
+			name = "icon"
+			quadTextureSprite = "GFX_traits"
+			position = { x = 5 y = 3 }
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "name"
+			font = "font_text_18"
+			text = "Resilient"
+			position = { x = 40 y = 0 }
+			maxWidth = 190
+			maxHeight = 35
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+		}
+		instantTextBoxType = {
+			name = "cost"
+			font = "font_text_18"
+			text = "-1"
+			position = { x = 210 y = 0 }
+			maxWidth = 30
+			maxHeight = 35
+			fixedSize = yes
+			format = right
+			vertical_alignment = center
+			text_color_code = "Y"
+			alwaysTransparent = yes
+		}
+	}
+	containerWindowType = {
+		name = "customization_ruler_trait_entry"
+		size = { width = 383 height = 80 }
+		background = {
+			name = "bg"
+			spriteType = "GFX_planet_bg_tile"
+			clicksound = "interface"
+		}
+		iconType = {
+			name = "icon"
+			quadTextureSprite = "GFX_traits"
+			position = { x = 5 y = 5 }
+			alwaysTransparent = yes
+		}
+		buttonType = {
+			name = "selected_icon"
+			quadTextureSprite = "GFX_glow_tile_orange_no_padding"
+			size = { x = 383 y = 80 }
+			alwaysTransparent = yes
+		}
+		overlappingElementsBoxType = {
+			name = "traits_overlapping_box"
+			position = { x = 8 y = 12 }
+			size = { x = 32 y = 32 }
+			first_on_top = yes
+		}
+		instantTextBoxType = {
+			name = "name"
+			font = "font_text_20"
+			text = "Resilient"
+			position = { x = 50 y = 0 }
+			maxWidth = 300
+			maxHeight = 30
+			fixedSize = yes
+			format = left
+			vertical_alignment = center
+		}
+		instantTextBoxType = {
+			name = "description"
+			font = "font_text_14"
+			text = "desc"
+			position = { x = 52 y = 30 }
+			maxWidth = 320
+			maxHeight = 50
+			fixedSize = yes
+			format = left
+			text_color_code = "L"
+		}
+		instantTextBoxType = {
+			name = "cost"
+			font = "font_text_20"
+			text = "-1"
+			position = { x = -35 y = 0 }
+			orientation = upper_right
+			maxWidth = 30
+			maxHeight = 30
+			fixedSize = yes
+			format = center
+			vertical_alignment = center
+			text_color_code = "Y"
+			#alwaysTransparent = yes
+		}
+	}
+}

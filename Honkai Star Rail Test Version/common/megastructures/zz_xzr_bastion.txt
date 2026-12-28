@@ -1,0 +1,87 @@
+xz_deep_space_citadel = {
+	entity = ""
+	construction_entity = "xz41_fort_1_entity"
+	portrait = "GFX_megastructure_construction_background"
+	place_entity_on_planet_plane = no
+	build_type = inside_gravity_well
+	show_in_outliner = no
+	use_planet_resource = no
+	build_time = 108 # 90% faster than the original 1080
+	must_select_ship_design = yes
+
+	starbase = xz41_level_1
+
+	resources = {
+		category = megastructures
+		cost = {
+			unity = 250
+		}
+		cost = {
+			trigger = {
+				country_uses_bio_ships = no
+			}
+			alloys = 100
+		}
+		cost = {
+			trigger = {
+				country_uses_bio_ships = yes
+			}
+			alloys = 100
+			mult = 0.5
+		}
+		cost = {
+			trigger = {
+				country_uses_bio_ships = yes
+			}
+			food = 100
+			mult = @halved_alloy_to_food_cost_ratio
+		}
+	}
+
+	# Unlocked by the Xianzhou War Factory tradition. No War Bastion is needed to start.
+ potential = {
+  has_tradition = tr_xzaw_infi_war_factory
+ }
+ # Any star system may build one Soaring Bastion. A system containing our waystation
+ # fitted with the War Bastion module remains unlimited.
+ possible = {
+  if = {
+   limit = {
+    any_starbase_in_system = {
+     is_waystation_starbase = yes
+     owner = { is_same_value = from }
+     has_starbase_module = xz_war_bastion
+    }
+   }
+   always = yes
+  }
+  else = {
+   custom_tooltip = {
+    fail_text = xzr_bastion_required
+    count_ship_in_system = {
+     limit = { is_space_citadel_ship_size = yes }
+     count < 1
+    }
+   }
+  }
+ }
+placement_rules = {
+		planet_possible = {
+			custom_tooltip = {
+				fail_text = "BUILD_MEGASTRUCTURE_PLANET_TARGET_NEEDED"	# these loc lines are inverted
+				always = no
+			}
+		}
+	}
+
+	# root = system
+	# from = country
+	ai_weight = { factor = 0 }
+ on_build_start = {}
+	on_build_cancel = {}
+	on_build_complete = {
+		fromfrom = {
+			remove_megastructure = this
+		}
+	}
+}

@@ -1,0 +1,547 @@
+namespace = fzwar
+event = {
+    id = fzwar.1
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        NOT = { has_global_flag = f7_live } any_country = { has_origin = origin_xz_abundance_war }
+    }
+    immediate = {
+        set_global_flag = f7_live
+        f7_region = yes
+        f7_nations = yes
+        event_target:f7_pack = { country_event = { id = fyrcoal.2 days = 10800 } }
+        every_country = {
+            limit = { f7_normal = yes }
+            f7_rules = yes
+        }
+        f7_initial = yes
+        event_target:f7_wing = {
+            f7_aura = yes
+        }
+        set_global_flag = f9_initialized
+        set_global_flag = f9_calendar
+        event_target:f7_wing = { country_event = { id = fzwar.20 days = 1050 } }
+    }
+}
+country_event = {
+    id = fzwar.2
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_origin = origin_xz_abundance_war
+    }
+    immediate = {
+        f7_spread = yes
+        country_event = { id = fzwar.3 days = 2 }
+    }
+}
+country_event = {
+    id = fzwar.3
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_origin = origin_xz_abundance_war years_passed < 1 NOT = { has_country_flag = f7_split }
+    }
+    immediate = {
+        f7_spread = yes
+        if = {
+            limit = { NOT = { has_country_flag = f7_split } }
+            country_event = { id = fzwar.3 days = 5 }
+        }
+    }
+}
+fleet_event = {
+    id = fzwar.6
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        exists = solar_system solar_system = { OR = { f9_home = yes has_star_flag = f7_sky } } exists = owner owner = { f7_side = yes } exists = from from = { exists = owner owner = { f7_side = no } }
+    }
+    immediate = {
+        save_event_target_as = f7_def
+        from = {
+            save_event_target_as = f7_enemy
+        }
+        if = {
+            limit = { owner = { is_country_type = f7_pack } }
+            if = {
+                limit = { exists = event_target:f7_wing }
+                event_target:f7_wing = {
+                    if = {
+                        limit = { NOT = { has_global_flag = f7_help_wing } }
+                        random_owned_fleet = {
+                            limit = { NOT = { has_fleet_flag = f9_sortie } f7_free = yes OR = { has_fleet_flag = f7_reserve has_fleet_flag = f7_raid } }
+                            set_timed_global_flag = { flag = f7_help_wing days = 90 }
+                            remove_auto_move_target = yes
+                            clear_orders = yes
+                            set_fleet_flag = f7_mission
+                            set_timed_fleet_flag = { flag = f7_busy days = 94 }
+                            fleet_event = { id = fzwar.8 days = 95 }
+                            auto_follow_fleet = { target = event_target:f7_enemy attack_fleet = yes }
+                        }
+                    }
+                }
+            }
+        }
+        else = {
+            if = {
+                limit = { exists = event_target:f7_pack }
+                event_target:f7_pack = {
+                    if = {
+                        limit = { NOT = { has_global_flag = f7_help_pack } }
+                        random_owned_fleet = {
+                            limit = { f7_free = yes NOT = { has_fleet_flag = f7_fang } any_owned_ship = { f7_military = yes } }
+                            set_timed_global_flag = { flag = f7_help_pack days = 90 }
+                            remove_auto_move_target = yes
+                            clear_orders = yes
+                            set_fleet_flag = f7_mission
+                            set_timed_fleet_flag = { flag = f7_busy days = 94 }
+                            fleet_event = { id = fzwar.8 days = 95 }
+                            auto_follow_fleet = { target = event_target:f7_enemy attack_fleet = yes }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+event = {
+    id = fzwar.9
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_global_flag = f7_live
+    }
+    immediate = {
+        # Any non-Fengrao colony inside the cluster: surviving Wing/Pack forces bombard and land.
+        f7_reclaim_cluster_colonies = yes
+        # Wingweaver combat fleets stationed at Qiongsang patrol outer B -> A -> F stars.
+        f7_qiongsang_patrol_maintain = yes
+        # Buli Beast Lair fleet repair: refresh on every monthly pulse.
+        f7_nest_repair_refresh = yes
+        if = { limit = { NOT = { has_global_flag = f9_initialized } } f9_prepare = yes }
+        if = {
+            limit = { NOT = { has_global_flag = f9_calendar } days_passed >= 1050 exists = event_target:f7_wing }
+            set_global_flag = f9_calendar
+            event_target:f7_wing = { country_event = { id = fzwar.20 } }
+        }
+        every_country = { limit = { f7_side = yes } every_owned_fleet = { f9_guard = yes } }
+        if = {
+            limit = { exists = event_target:f7_pack }
+            event_target:f7_pack = { f7_cluster_defense = yes }
+        }
+        if = {
+            limit = { exists = event_target:f7_wing }
+            event_target:f7_wing = {
+                if = {
+                    limit = { NOT = { any_owned_starbase = { has_starbase_size = fyr_qiongsang_station } } }
+                    f7_announce_wing_fall = yes
+                    clear_global_event_target = f7_tree
+                    clear_global_event_target = f7_wing
+                    destroy_country = yes
+                }
+                else = {
+                    f7_wing_fill = yes
+                    f7_wing_fill = yes
+                    f7_raid_fill = yes
+                    f7_yunzhou_fill = yes
+                    f7_feather_fill = yes
+                    f9_tree_check = yes
+                    f7_aura = yes
+                }
+            }
+        }
+        if = {
+            limit = { exists = event_target:f7_pack }
+            event_target:f7_pack = {
+                if = {
+                    # The Borisin fall only when ALL of these hold in Longting:
+                    # the royal court is occupied/lost, and no Borisin fleet
+                    # and no Borisin starbase remains in the system.
+                    limit = {
+                        exists = event_target:f7_court
+                        event_target:f7_court = {
+                            OR = {
+                                is_occupied_flag = yes
+                                NOT = { is_owned_by = event_target:f7_pack }
+                            }
+                        }
+                        NOT = {
+                            any_owned_fleet = {
+                                exists = solar_system
+                                solar_system = { is_same_value = event_target:f7_longting_system }
+                                # Pure shirou ranch swarms are not line defenders and
+                                # must not keep the fallen country alive forever.
+                                any_owned_ship = { NOT = { is_ship_size = fyr_shirou } }
+                            }
+                        }
+                        NOT = {
+                            any_owned_starbase = {
+                                solar_system = { is_same_value = event_target:f7_longting_system }
+                            }
+                        }
+                    }
+                    f7_announce_pack_fall = yes
+                    clear_global_event_target = f7_court
+                    clear_global_event_target = f7_pack
+                    destroy_country = yes
+                }
+                else = {
+                    # Reset the monthly Instrument Beast wave counter before the four calls.
+                    set_variable = { which = f7_qishou_waves value = 0 }
+                    f7_pack_fill = yes
+                    f7_pack_fill = yes
+                    f7_pack_fill = yes
+                    f7_pack_fill = yes
+                    f7_pack_army_fill = yes
+                    if = {
+                        limit = { years_passed >= 30 }
+                        if = {
+                            limit = { NOT = { has_global_flag = f7_war } }
+                            set_global_flag = f7_war
+                            every_country = {
+                                limit = { f7_normal = yes }
+                                f7_rules = yes
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_global_flag = f7_reclaim_pending } NOR = { has_global_flag = f7_invade has_global_flag = fyrcoal_active } OR = { has_global_flag = fyrcoal_done NOT = { exists = event_target:f7_wing } NOT = { any_country = { has_origin = origin_xz_abundance_war any_owned_ship = { has_ship_flag = xzr_fanghu } } } } }
+                            f7_invade = yes
+                        }
+                    }
+                }
+            }
+        }
+        f7_rebuild_nests = yes
+    }
+}
+planet_event = {
+    id = fzwar.12
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        is_colony = yes exists = fromfrom fromfrom = { f7_side = yes }
+    }
+    immediate = {
+        f7_take = yes
+    }
+}
+colony_event = {
+    id = fzwar.13
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        exists = from from = { f7_side = yes } exists = fromfrom fromfrom = { NOT = { f7_side = yes } } carrier = { is_scope_type = planet }
+    }
+    immediate = {
+        carrier = { f7_take = yes }
+    }
+}
+country_event = {
+    id = fzwar.15
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_global_flag = f7_live f7_normal = yes
+    }
+    immediate = {
+        f7_rules = yes
+    }
+}
+fleet_event = {
+    id = fzwar.16
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        exists = owner owner = { is_country_type = f7_wing }
+    }
+    immediate = {
+        owner = { country_event = { id = fzwar.17 days = 1 } }
+    }
+}
+country_event = {
+    id = fzwar.17
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        is_country_type = f7_wing
+    }
+    immediate = {
+        f9_tree_check = yes
+        f7_aura = yes
+    }
+}
+fleet_event = {
+    id = fzwar.7
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        exists = owner owner = { f7_side = yes }
+    }
+    immediate = {
+        f9_guard = yes
+        if = { limit = { owner = { is_country_type = f7_wing } } owner = { f7_aura = yes } }
+        if = { limit = { owner = { is_country_type = f7_pack } } owner = { f7_nest_repair_refresh = yes } }
+    }
+}
+fleet_event = {
+    id = fzwar.8
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_fleet_flag = f7_mission NOT = { has_fleet_flag = f7_defend } NOR = { has_fleet_flag = f7_busy has_fleet_flag = f9_sortie has_global_flag = fyrcoal_active } exists = owner owner = { f7_side = yes }
+    }
+    immediate = {
+        if = { limit = { is_in_combat = yes } fleet_event = { id = fzwar.8 days = 30 } }
+        else = { f9_return = yes }
+    }
+}
+country_event = {
+    id = fzwar.20
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        is_country_type = f7_wing exists = event_target:f7_pack
+    }
+    immediate = {
+        country_event = { id = fzwar.20 days = 360 }
+        if = {
+            limit = { f9_can_raid = yes }
+            every_playable_country = { limit = { is_ai = no has_origin = origin_xz_abundance_war } country_event = { id = fzwar.21 } }
+            country_event = { id = fzwar.22 days = 30 }
+        }
+    }
+}
+country_event = {
+    id = fzwar.21
+    title = fzwar.21.name
+    desc = fzwar.21.desc
+    picture = GFX_evt_fyr9_hunt
+    show_sound = event_red_alert
+    is_triggered_only = yes
+    option = { name = fzwar.21.a }
+}
+country_event = {
+    id = fzwar.22
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        years_passed >= 3 f9_can_raid = yes
+    }
+    immediate = {
+        f9_start = yes
+    }
+}
+ship_event = {
+    id = fzwar.23
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_ship_flag = f9_mark has_global_flag = f9_attack
+    }
+    immediate = {
+        f9_loss = yes
+    }
+}
+country_event = {
+    id = fzwar.24
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_global_flag = f9_attack
+    }
+    immediate = {
+        if = {
+            limit = { NOT = { exists = event_target:f9_victim } }
+            f9_stop = yes
+        }
+        else_if = {
+            limit = { event_target:f9_victim = { is_disabled = yes } }
+            event_target:f9_victim = { f9_loss = yes }
+        }
+        else_if = {
+            limit = { NOT = { any_country = { f7_side = yes f9_hunting = yes } } }
+            f9_stop = yes
+        }
+        else = {
+            # Re-issue the move only if the raid fleet has no active auto-move; never reset
+            # a valid route or interfere with a fleet already fighting. This also rescues
+            # existing saves whose raid stalled because auto_follow produced no order.
+            f9_raid_advance = yes
+            country_event = { id = fzwar.24 days = 1 }
+        }
+    }
+}
+country_event = {
+    id = fzwar.25
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        is_country_type = f7_wing exists = event_target:f7_tree
+    }
+    immediate = {
+        f9_tree_check = yes
+        country_event = { id = fzwar.17 days = 1 }
+    }
+}
+fleet_event = {
+    id = fzwar.26
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        exists = owner owner = { is_country_type = f7_wing }
+    }
+    immediate = {
+        owner = { country_event = { id = fzwar.17 days = 1 } }
+    }
+}
+
+# Qiongsang is a real starbase anchor. If it is destroyed, the Wingweaver country dies at once.
+starbase_event = {
+    id = fzwar.27
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_starbase_size = fyr_qiongsang_station
+        owner = { is_country_type = f7_wing }
+    }
+    immediate = {
+        if = {
+            limit = { has_starbase_size = fyr_qiongsang_station exists = owner owner = { is_country_type = f7_wing } }
+            owner = {
+                f7_announce_wing_fall = yes
+                clear_global_event_target = f7_tree
+                clear_global_event_target = f7_wing
+                destroy_country = yes
+            }
+        }
+    }
+}
+
+# Any hostile fleet entering a f7_territory system resets that system's rebuild timer.
+fleet_event = {
+    id = fzwar.28
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        exists = event_target:f7_pack
+        exists = owner
+        NOT = { owner = { f7_side = yes } }
+        exists = solar_system
+        solar_system = { f7_defense_zone = yes }
+    }
+    immediate = {
+        if = { limit = { solar_system = { has_star_flag = f7_territory } } solar_system = { set_variable = { which = f7_rebuild_nest_months value = 0 } } }
+        # Hostile fleet arrival in the Abundance Cluster or Buli Pack territory: immediate defense.
+        event_target:f7_pack = { f7_cluster_defense = yes }
+    }
+}
+
+# Visible victory event: Wingweavers collapse when Qiongsang is destroyed.
+country_event = {
+    id = fzwar.29
+    title = fzwar.29.name
+    picture = GFX_evt_fyr13_fall
+    desc = fzwar.29.desc
+    is_triggered_only = yes
+    option = { name = fzwar.29.a }
+}
+
+# Visible victory event: the Borisin hunting-pack country is wiped out.
+country_event = {
+    id = fzwar.30
+    title = fzwar.30.name
+    picture = GFX_evt_fyr13_victory
+    desc = fzwar.30.desc
+    is_triggered_only = yes
+    option = { name = fzwar.30.a }
+}
+
+# Once-per-year Taowu reinforcement for the Borisin Hunting Pack.
+event = {
+    id = fzwar.31
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_global_flag = f7_live
+        exists = event_target:f7_pack
+    }
+    immediate = {
+        f7_yearly_taowu_fill = yes
+    }
+}
+
+# Immediate defense whenever a hostile starbase is occupied/transferred or a system changes controller.
+event = {
+    id = fzwar.32
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_global_flag = f7_live
+        exists = event_target:f7_pack
+        exists = event_target:f7_longting_system
+    }
+    immediate = {
+        event_target:f7_pack = { f7_cluster_defense = yes }
+    }
+}
+
+
+# A Wingweaver patrol fleet reached one outer-ring star of Qiongsang. Continue the patrol
+# to the next of the three outer stars; never use the central G star/starbase anchor.
+country_event = {
+    id = fzwar.34
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        has_global_flag = f7_live
+        exists = event_target:f7_sky
+        NOT = { has_global_flag = f7_longting_alert }
+        from = {
+            exists = owner owner = { is_country_type = f7_wing }
+            exists = solar_system
+            solar_system = { is_same_value = event_target:f7_sky }
+            has_fleet_flag = f7_qiongsang_patrol
+            is_in_combat = no
+        }
+    }
+    immediate = { from = { f7_qiongsang_patrol_step = yes } }
+}
+
+# Support fleets that reached a Longting planet while the high-alert rally is active do not
+# park there: each auto-move arrival orders another random planet inside Longting, excluding
+# the orbit they just reached. This applies to both Buli Pack and Wingweaver support fleets.
+country_event = {
+    id = fzwar.33
+    hide_window = yes
+    is_triggered_only = yes
+    trigger = {
+        exists = event_target:f7_longting_system
+        has_global_flag = f7_longting_alert
+        from = {
+            exists = solar_system
+            solar_system = { is_same_value = event_target:f7_longting_system }
+            has_fleet_flag = f7_defend
+            has_fleet_flag = f7_mission
+            is_in_combat = no
+        }
+    }
+    immediate = {
+        from.solar_system = {
+            random_system_planet = {
+                limit = { NOT = { is_same_value = root.from.orbit } }
+                save_event_target_as = f7_roaming_destination
+            }
+        }
+        from = {
+            if = {
+                limit = { exists = event_target:f7_roaming_destination }
+                auto_move_to_planet = {
+                    target = event_target:f7_roaming_destination
+                    clear_auto_move_on_arrival = no
+                }
+            }
+        }
+    }
+}

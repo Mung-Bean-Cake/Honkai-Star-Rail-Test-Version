@@ -1,0 +1,3551 @@
+f7_spread = {
+    if = {
+        limit = { NOT = { has_modifier = f7_dip } }
+        add_modifier = { modifier = f7_dip days = -1 }
+    }
+    if = {
+        limit = { has_country_flag = xzr_complete NOT = { has_country_flag = f7_split } }
+        random_owned_ship = {
+            limit = { has_ship_flag = xzr_luofu }
+            solar_system = {
+                save_event_target_as = f7_s0
+            }
+        }
+        random_system = {
+            limit = { has_owner = no NOR = { has_star_flag = lcluster has_star_flag = f7_territory has_star_flag = f7_sky has_star_flag = f7_pass has_star_flag = hostile_system has_star_flag = guardian }
+                distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s0 }
+            }
+            save_event_target_as = f7_s1
+        }
+        if = {
+            limit = { NOT = { exists = event_target:f7_s1 } }
+            event_target:f7_s0 = {
+                spawn_system = { min_distance = 12 max_distance = 36 initializer = f7_ark hyperlane = no }
+                last_created_system = {
+                    save_event_target_as = f7_s1
+                    if = {
+                        limit = { NOT = { has_hyperlane_to = event_target:f7_s0 } }
+                        add_hyperlane = { from = this to = event_target:f7_s0 }
+                    }
+                }
+            }
+        }
+        random_owned_ship = {
+            limit = { has_ship_flag = xzr_fanghu }
+            fleet = {
+                set_location = { target = event_target:f7_s1 distance = 48 angle = 137 }
+            }
+        }
+        random_system = {
+            limit = { has_owner = no NOR = { has_star_flag = lcluster has_star_flag = f7_territory has_star_flag = f7_sky has_star_flag = f7_pass has_star_flag = hostile_system has_star_flag = guardian }
+                distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s0 }
+                distance = { source = event_target:f7_s1 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s1 }
+            }
+            save_event_target_as = f7_s2
+        }
+        if = {
+            limit = { NOT = { exists = event_target:f7_s2 } }
+            event_target:f7_s0 = {
+                spawn_system = { min_distance = 12 max_distance = 36 initializer = f7_ark hyperlane = no }
+                last_created_system = {
+                    save_event_target_as = f7_s2
+                    if = {
+                        limit = { NOT = { has_hyperlane_to = event_target:f7_s0 } }
+                        add_hyperlane = { from = this to = event_target:f7_s0 }
+                    }
+                    if = {
+                        limit = { event_target:f7_s1 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s1 } }
+                            add_hyperlane = { from = this to = event_target:f7_s1 }
+                        }
+                    }
+                }
+            }
+        }
+        random_owned_ship = {
+            limit = { has_ship_flag = xzr_xuling }
+            fleet = {
+                set_location = { target = event_target:f7_s2 distance = 48 angle = 274 }
+            }
+        }
+        random_system = {
+            limit = { has_owner = no NOR = { has_star_flag = lcluster has_star_flag = f7_territory has_star_flag = f7_sky has_star_flag = f7_pass has_star_flag = hostile_system has_star_flag = guardian }
+                distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s0 }
+                distance = { source = event_target:f7_s1 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s1 }
+                distance = { source = event_target:f7_s2 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s2 }
+            }
+            save_event_target_as = f7_s3
+        }
+        if = {
+            limit = { NOT = { exists = event_target:f7_s3 } }
+            event_target:f7_s0 = {
+                spawn_system = { min_distance = 12 max_distance = 36 initializer = f7_ark hyperlane = no }
+                last_created_system = {
+                    save_event_target_as = f7_s3
+                    if = {
+                        limit = { NOT = { has_hyperlane_to = event_target:f7_s0 } }
+                        add_hyperlane = { from = this to = event_target:f7_s0 }
+                    }
+                    if = {
+                        limit = { event_target:f7_s1 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s1 } }
+                            add_hyperlane = { from = this to = event_target:f7_s1 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s2 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s2 } }
+                            add_hyperlane = { from = this to = event_target:f7_s2 }
+                        }
+                    }
+                }
+            }
+        }
+        random_owned_ship = {
+            limit = { has_ship_flag = xzr_yaoqing }
+            fleet = {
+                set_location = { target = event_target:f7_s3 distance = 48 angle = 51 }
+            }
+        }
+        random_system = {
+            limit = { has_owner = no NOR = { has_star_flag = lcluster has_star_flag = f7_territory has_star_flag = f7_sky has_star_flag = f7_pass has_star_flag = hostile_system has_star_flag = guardian }
+                distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s0 }
+                distance = { source = event_target:f7_s1 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s1 }
+                distance = { source = event_target:f7_s2 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s2 }
+                distance = { source = event_target:f7_s3 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s3 }
+            }
+            save_event_target_as = f7_s4
+        }
+        if = {
+            limit = { NOT = { exists = event_target:f7_s4 } }
+            event_target:f7_s0 = {
+                spawn_system = { min_distance = 12 max_distance = 36 initializer = f7_ark hyperlane = no }
+                last_created_system = {
+                    save_event_target_as = f7_s4
+                    if = {
+                        limit = { NOT = { has_hyperlane_to = event_target:f7_s0 } }
+                        add_hyperlane = { from = this to = event_target:f7_s0 }
+                    }
+                    if = {
+                        limit = { event_target:f7_s1 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s1 } }
+                            add_hyperlane = { from = this to = event_target:f7_s1 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s2 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s2 } }
+                            add_hyperlane = { from = this to = event_target:f7_s2 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s3 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s3 } }
+                            add_hyperlane = { from = this to = event_target:f7_s3 }
+                        }
+                    }
+                }
+            }
+        }
+        random_owned_ship = {
+            limit = { has_ship_flag = xzr_zhuming }
+            fleet = {
+                set_location = { target = event_target:f7_s4 distance = 48 angle = 188 }
+            }
+        }
+        random_system = {
+            limit = { has_owner = no NOR = { has_star_flag = lcluster has_star_flag = f7_territory has_star_flag = f7_sky has_star_flag = f7_pass has_star_flag = hostile_system has_star_flag = guardian }
+                distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s0 }
+                distance = { source = event_target:f7_s1 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s1 }
+                distance = { source = event_target:f7_s2 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s2 }
+                distance = { source = event_target:f7_s3 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s3 }
+                distance = { source = event_target:f7_s4 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s4 }
+            }
+            save_event_target_as = f7_s5
+        }
+        if = {
+            limit = { NOT = { exists = event_target:f7_s5 } }
+            event_target:f7_s0 = {
+                spawn_system = { min_distance = 12 max_distance = 36 initializer = f7_ark hyperlane = no }
+                last_created_system = {
+                    save_event_target_as = f7_s5
+                    if = {
+                        limit = { NOT = { has_hyperlane_to = event_target:f7_s0 } }
+                        add_hyperlane = { from = this to = event_target:f7_s0 }
+                    }
+                    if = {
+                        limit = { event_target:f7_s1 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s1 } }
+                            add_hyperlane = { from = this to = event_target:f7_s1 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s2 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s2 } }
+                            add_hyperlane = { from = this to = event_target:f7_s2 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s3 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s3 } }
+                            add_hyperlane = { from = this to = event_target:f7_s3 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s4 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s4 } }
+                            add_hyperlane = { from = this to = event_target:f7_s4 }
+                        }
+                    }
+                }
+            }
+        }
+        random_owned_ship = {
+            limit = { has_ship_flag = xzr_yuque }
+            fleet = {
+                set_location = { target = event_target:f7_s5 distance = 48 angle = 325 }
+            }
+        }
+        random_system = {
+            limit = { has_owner = no NOR = { has_star_flag = lcluster has_star_flag = f7_territory has_star_flag = f7_sky has_star_flag = f7_pass has_star_flag = hostile_system has_star_flag = guardian }
+                distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s0 }
+                distance = { source = event_target:f7_s1 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s1 }
+                distance = { source = event_target:f7_s2 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s2 }
+                distance = { source = event_target:f7_s3 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s3 }
+                distance = { source = event_target:f7_s4 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s4 }
+                distance = { source = event_target:f7_s5 type = hyperlane min_jumps = 1 max_jumps = 3 }
+                NOT = { is_same_value = event_target:f7_s5 }
+            }
+            save_event_target_as = f7_s6
+        }
+        if = {
+            limit = { NOT = { exists = event_target:f7_s6 } }
+            event_target:f7_s0 = {
+                spawn_system = { min_distance = 12 max_distance = 36 initializer = f7_ark hyperlane = no }
+                last_created_system = {
+                    save_event_target_as = f7_s6
+                    if = {
+                        limit = { NOT = { has_hyperlane_to = event_target:f7_s0 } }
+                        add_hyperlane = { from = this to = event_target:f7_s0 }
+                    }
+                    if = {
+                        limit = { event_target:f7_s1 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s1 } }
+                            add_hyperlane = { from = this to = event_target:f7_s1 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s2 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s2 } }
+                            add_hyperlane = { from = this to = event_target:f7_s2 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s3 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s3 } }
+                            add_hyperlane = { from = this to = event_target:f7_s3 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s4 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s4 } }
+                            add_hyperlane = { from = this to = event_target:f7_s4 }
+                        }
+                    }
+                    if = {
+                        limit = { event_target:f7_s5 = {
+                                NOT = { distance = { source = event_target:f7_s0 type = hyperlane min_jumps = 1 max_jumps = 2 }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { NOT = { has_hyperlane_to = event_target:f7_s5 } }
+                            add_hyperlane = { from = this to = event_target:f7_s5 }
+                        }
+                    }
+                }
+            }
+        }
+        set_country_flag = f7_split
+    }
+}
+# Fixed FYR cluster template. Modelled on the vanilla L-Cluster spawner:
+# every system is placed at a fixed angle and distance around the hub.
+# The 70-system cluster is a fixed, irregular constellation (not a wheel of rings).
+# Its normalised silhouette has an uneven boundary and irregular density;
+# n33 is Qiongsang, now at the galaxy-facing boundary vertex and the sole galaxy link;
+# n34 is Karakorum at the old outermost Qiongsang point (positions swapped 16:07).
+# Lanes are the Euclidean relative-neighborhood graph over all 70 positions:
+# non-crossing, no symmetric spokes, 70 nodes / 92 edges. The same 70 IDs still
+# carry 1 court, 20 ranches, 30 habitable field worlds, 16 garrison marches,
+# 2 passes and the four-star Qiongsang system.
+f7_spawn_fixed_hub = {
+    no_scope = {
+        # Vanilla L-cluster anchor style: a small radial band and angular band,
+        # not an exact point. The hub is spawned from the galactic core; the
+        # unchanged 70-node constellation is then spawned relative to its target.
+        # Vanilla distantstars hub uses 550-560 and 44-46. Our coordinate frame
+        # for this northeast-facing branch is the 180-degree reflected angle.
+        # The Fengrao constellation is much broader than the small L-cluster,
+        # so use 590-610 rather than 550-560 to keep the same clearance from
+        # ordinary galaxy stars (current-save collision check: >=9 units).
+        spawn_system = {
+            min_distance >= 590
+            max_distance <= 610
+            min_orientation_angle = 224
+            max_orientation_angle = 226
+            initializer = f7_court
+            hyperlane = no
+            effect = {
+                save_event_target_as = f7_n1
+                save_global_event_target_as = f7_den
+            }
+        }
+    }
+}
+
+# Two independent natural-wormhole pairs from Modu (f7_n11). Stellaris wormholes
+# are pairwise. Endpoints are the nearest eligible galaxy-rim systems to f7_n34
+# (the outer-ring boundary star facing the galaxy), ordered by Euclidean distance through the
+# f7_distance_to_n33 script value. After the first pair both endpoints have a
+# natural wormhole, so the second iteration picks the next-nearest eligible rim stars.
+f7_modu_wormholes = {
+    while = {
+        count = 2
+        ordered_rim_system = {
+            limit = {
+                is_rim_system = yes
+                NOT = { is_same_value = event_target:f7_edge }
+                NOT = { is_same_value = event_target:f7_n11 }
+                NOR = {
+                    has_natural_wormhole = yes
+                    starting_system = yes
+                    has_star_flag = empire_cluster
+                    has_star_flag = lcluster
+                    has_star_flag = f7_territory
+                    has_star_flag = f7_sky
+                    has_star_flag = f7_pass
+                    has_star_flag = f7_ark
+                }
+            }
+            position = 0
+            order_by = value:f7_distance_to_n33
+            inverse = yes
+            save_global_event_target_as = fyr_worm_rim_candidate
+        }
+        event_target:fyr_worm_rim_candidate = {
+            spawn_natural_wormhole = {
+                bypass_type = wormhole
+                random_pos = yes
+                orbit_angle = 360
+                init_effect = { save_global_event_target_as = fyr_worm_remote_bypass }
+            }
+        }
+        event_target:f7_n11 = {
+            spawn_natural_wormhole = {
+                bypass_type = wormhole
+                random_pos = yes
+                orbit_angle = 360
+                init_effect = {
+                    link_wormholes = event_target:fyr_worm_remote_bypass
+                    clear_global_event_target = fyr_worm_remote_bypass
+                }
+            }
+        }
+        clear_global_event_target = fyr_worm_rim_candidate
+    }
+}
+
+f7_region = {
+    set_spawn_system_batch = begin
+    # Vanilla L-cluster style: call the hub spawner once, using its ranged
+    # anchor (590-610 distance), then build all remaining nodes relative to hub.
+    f7_spawn_fixed_hub = yes
+
+    # Give the hub its Hunnic-style name.
+    event_target:f7_n1 = {
+        set_name = "NAME_FYR_CLUSTER_01"
+        spawn_system = {
+            min_distance >= 83.176
+            max_distance <= 83.176
+            min_orientation_angle = 287.682
+            max_orientation_angle = 287.682
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n2
+            set_name = "NAME_FYR_CLUSTER_02"
+        }
+        spawn_system = {
+            min_distance >= 123.068
+            max_distance <= 123.068
+            min_orientation_angle = 86.578
+            max_orientation_angle = 86.578
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n3
+            set_name = "NAME_FYR_CLUSTER_03"
+        }
+        spawn_system = {
+            min_distance >= 99.381
+            max_distance <= 99.381
+            min_orientation_angle = 41.423
+            max_orientation_angle = 41.423
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n4
+            set_name = "NAME_FYR_CLUSTER_04"
+        }
+        spawn_system = {
+            min_distance >= 94.943
+            max_distance <= 94.943
+            min_orientation_angle = 200.842
+            max_orientation_angle = 200.842
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n5
+            set_name = "NAME_FYR_CLUSTER_05"
+        }
+        spawn_system = {
+            min_distance >= 106.820
+            max_distance <= 106.820
+            min_orientation_angle = 52.370
+            max_orientation_angle = 52.370
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n6
+            set_name = "NAME_FYR_CLUSTER_06"
+        }
+        spawn_system = {
+            min_distance >= 117.058
+            max_distance <= 117.058
+            min_orientation_angle = 180.223
+            max_orientation_angle = 180.223
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n7
+            set_name = "NAME_FYR_CLUSTER_07"
+        }
+        spawn_system = {
+            min_distance >= 161.434
+            max_distance <= 161.434
+            min_orientation_angle = 10.206
+            max_orientation_angle = 10.206
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n8
+            set_name = "NAME_FYR_CLUSTER_08"
+        }
+        spawn_system = {
+            min_distance >= 116.732
+            max_distance <= 116.732
+            min_orientation_angle = 62.165
+            max_orientation_angle = 62.165
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n9
+            set_name = "NAME_FYR_CLUSTER_09"
+        }
+        spawn_system = {
+            min_distance >= 73.424
+            max_distance <= 73.424
+            min_orientation_angle = 65.835
+            max_orientation_angle = 65.835
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n10
+            set_name = "NAME_FYR_CLUSTER_10"
+        }
+        spawn_system = {
+            min_distance >= 132.745
+            max_distance <= 132.745
+            min_orientation_angle = 31.386
+            max_orientation_angle = 31.386
+            initializer = f7_modu
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n11
+            set_name = "NAME_FYR_CLUSTER_11"
+        }
+        spawn_system = {
+            min_distance >= 53.157
+            max_distance <= 53.157
+            min_orientation_angle = 192.229
+            max_orientation_angle = 192.229
+            initializer = f7_field
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n12
+            set_name = "NAME_FYR_CLUSTER_12"
+        }
+        spawn_system = {
+            min_distance >= 37.088
+            max_distance <= 37.088
+            min_orientation_angle = 69.008
+            max_orientation_angle = 69.008
+            initializer = f7_field
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n13
+            set_name = "NAME_FYR_CLUSTER_13"
+        }
+        spawn_system = {
+            min_distance >= 98.528
+            max_distance <= 98.528
+            min_orientation_angle = 72.048
+            max_orientation_angle = 72.048
+            initializer = f7_field
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n14
+            set_name = "NAME_FYR_CLUSTER_14"
+        }
+        spawn_system = {
+            min_distance >= 128.146
+            max_distance <= 128.146
+            min_orientation_angle = 157.551
+            max_orientation_angle = 157.551
+            initializer = f7_field
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n15
+            set_name = "NAME_FYR_CLUSTER_15"
+        }
+        spawn_system = {
+            min_distance >= 136.306
+            max_distance <= 136.306
+            min_orientation_angle = 353.550
+            max_orientation_angle = 353.550
+            initializer = f7_field_tropical
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n16
+            set_name = "NAME_FYR_CLUSTER_16"
+        }
+        spawn_system = {
+            min_distance >= 145.961
+            max_distance <= 145.961
+            min_orientation_angle = 267.528
+            max_orientation_angle = 267.528
+            initializer = f7_field_tropical
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n17
+            set_name = "NAME_FYR_CLUSTER_17"
+        }
+        spawn_system = {
+            min_distance >= 29.911
+            max_distance <= 29.911
+            min_orientation_angle = 337.267
+            max_orientation_angle = 337.267
+            initializer = f7_field_tropical
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n18
+            set_name = "NAME_FYR_CLUSTER_18"
+        }
+        spawn_system = {
+            min_distance >= 132.970
+            max_distance <= 132.970
+            min_orientation_angle = 303.518
+            max_orientation_angle = 303.518
+            initializer = f7_field_tropical
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n19
+            set_name = "NAME_FYR_CLUSTER_19"
+        }
+        spawn_system = {
+            min_distance >= 119.497
+            max_distance <= 119.497
+            min_orientation_angle = 170.024
+            max_orientation_angle = 170.024
+            initializer = f7_field_tropical
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n20
+            set_name = "NAME_FYR_CLUSTER_20"
+        }
+        spawn_system = {
+            min_distance >= 96.006
+            max_distance <= 96.006
+            min_orientation_angle = 276.664
+            max_orientation_angle = 276.664
+            initializer = f7_field_ocean
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n21
+            set_name = "NAME_FYR_CLUSTER_21"
+        }
+        spawn_system = {
+            min_distance >= 25.617
+            max_distance <= 25.617
+            min_orientation_angle = 178.492
+            max_orientation_angle = 178.492
+            initializer = f7_field_ocean
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n22
+            set_name = "NAME_FYR_CLUSTER_22"
+        }
+        spawn_system = {
+            min_distance >= 162.320
+            max_distance <= 162.320
+            min_orientation_angle = 128.899
+            max_orientation_angle = 128.899
+            initializer = f7_field_ocean
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n23
+            set_name = "NAME_FYR_CLUSTER_23"
+        }
+        spawn_system = {
+            min_distance >= 97.300
+            max_distance <= 97.300
+            min_orientation_angle = 325.843
+            max_orientation_angle = 325.843
+            initializer = f7_field_ocean
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n24
+            set_name = "NAME_FYR_CLUSTER_24"
+        }
+        spawn_system = {
+            min_distance >= 108.113
+            max_distance <= 108.113
+            min_orientation_angle = 20.144
+            max_orientation_angle = 20.144
+            initializer = f7_field_ocean
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n25
+            set_name = "NAME_FYR_CLUSTER_25"
+        }
+        spawn_system = {
+            min_distance >= 46.210
+            max_distance <= 46.210
+            min_orientation_angle = 249.104
+            max_orientation_angle = 249.104
+            initializer = f7_field_gaia
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n26
+            set_name = "NAME_FYR_CLUSTER_26"
+        }
+        spawn_system = {
+            min_distance >= 40.055
+            max_distance <= 40.055
+            min_orientation_angle = 107.365
+            max_orientation_angle = 107.365
+            initializer = f7_field_gaia
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n27
+            set_name = "NAME_FYR_CLUSTER_27"
+        }
+        spawn_system = {
+            min_distance >= 25.735
+            max_distance <= 25.735
+            min_orientation_angle = 272.150
+            max_orientation_angle = 272.150
+            initializer = f7_field_gaia
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n28
+            set_name = "NAME_FYR_CLUSTER_28"
+        }
+        spawn_system = {
+            min_distance >= 49.567
+            max_distance <= 49.567
+            min_orientation_angle = 2.955
+            max_orientation_angle = 2.955
+            initializer = f7_field_gaia
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n29
+            set_name = "NAME_FYR_CLUSTER_29"
+        }
+        spawn_system = {
+            min_distance >= 116.188
+            max_distance <= 116.188
+            min_orientation_angle = 140.493
+            max_orientation_angle = 140.493
+            initializer = f7_field_gaia
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n30
+            set_name = "NAME_FYR_CLUSTER_30"
+        }
+        spawn_system = {
+            min_distance >= 61.062
+            max_distance <= 61.062
+            min_orientation_angle = 30.945
+            max_orientation_angle = 30.945
+            initializer = f7_pass
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n31
+            set_name = "NAME_FYR_CLUSTER_31"
+        }
+        spawn_system = {
+            min_distance >= 96.200
+            max_distance <= 96.200
+            min_orientation_angle = 84.005
+            max_orientation_angle = 84.005
+            initializer = f7_pass
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n32
+            set_name = "NAME_FYR_CLUSTER_32"
+        }
+        spawn_system = {
+            min_distance >= 142.161
+            max_distance <= 142.161
+            min_orientation_angle = 42.443
+            max_orientation_angle = 42.443
+            initializer = f7_sky
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n33
+            set_name = "NAME_f7_sky"
+            save_global_event_target_as = f7_sky
+        }
+        spawn_system = {
+            min_distance >= 167.205
+            max_distance <= 167.205
+            min_orientation_angle = 136.499
+            max_orientation_angle = 136.499
+            initializer = f7_field
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n34
+            set_name = "NAME_FYR_CLUSTER_34"
+        }
+        spawn_system = {
+            min_distance >= 119.250
+            max_distance <= 119.250
+            min_orientation_angle = 256.339
+            max_orientation_angle = 256.339
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n35
+            set_name = "NAME_FYR_CLUSTER_35"
+        }
+        spawn_system = {
+            min_distance >= 68.170
+            max_distance <= 68.170
+            min_orientation_angle = 176.227
+            max_orientation_angle = 176.227
+            initializer = f7_field_tropical
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n36
+            set_name = "NAME_FYR_CLUSTER_36"
+        }
+        spawn_system = {
+            min_distance >= 43.569
+            max_distance <= 43.569
+            min_orientation_angle = 302.115
+            max_orientation_angle = 302.115
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n37
+            set_name = "NAME_FYR_CLUSTER_37"
+        }
+        spawn_system = {
+            min_distance >= 82.259
+            max_distance <= 82.259
+            min_orientation_angle = 223.843
+            max_orientation_angle = 223.843
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n38
+            set_name = "NAME_FYR_CLUSTER_38"
+        }
+        spawn_system = {
+            min_distance >= 88.299
+            max_distance <= 88.299
+            min_orientation_angle = 99.452
+            max_orientation_angle = 99.452
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n39
+            set_name = "NAME_FYR_CLUSTER_39"
+        }
+        spawn_system = {
+            min_distance >= 131.241
+            max_distance <= 131.241
+            min_orientation_angle = 244.345
+            max_orientation_angle = 244.345
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n40
+            set_name = "NAME_FYR_CLUSTER_40"
+        }
+        spawn_system = {
+            min_distance >= 68.223
+            max_distance <= 68.223
+            min_orientation_angle = 276.617
+            max_orientation_angle = 276.617
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n41
+            set_name = "NAME_FYR_CLUSTER_41"
+        }
+        spawn_system = {
+            min_distance >= 116.371
+            max_distance <= 116.371
+            min_orientation_angle = 313.921
+            max_orientation_angle = 313.921
+            initializer = f7_field
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n42
+            set_name = "NAME_FYR_CLUSTER_42"
+        }
+        spawn_system = {
+            min_distance >= 136.537
+            max_distance <= 136.537
+            min_orientation_angle = 116.451
+            max_orientation_angle = 116.451
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n43
+            set_name = "NAME_FYR_CLUSTER_43"
+        }
+        spawn_system = {
+            min_distance >= 150.535
+            max_distance <= 150.535
+            min_orientation_angle = 279.313
+            max_orientation_angle = 279.313
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n44
+            set_name = "NAME_FYR_CLUSTER_44"
+        }
+        spawn_system = {
+            min_distance >= 78.047
+            max_distance <= 78.047
+            min_orientation_angle = 312.669
+            max_orientation_angle = 312.669
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n45
+            set_name = "NAME_FYR_CLUSTER_45"
+        }
+        spawn_system = {
+            min_distance >= 118.642
+            max_distance <= 118.642
+            min_orientation_angle = 268.753
+            max_orientation_angle = 268.753
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n46
+            set_name = "NAME_FYR_CLUSTER_46"
+        }
+        spawn_system = {
+            min_distance >= 84.872
+            max_distance <= 84.872
+            min_orientation_angle = 254.490
+            max_orientation_angle = 254.490
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n47
+            set_name = "NAME_FYR_CLUSTER_47"
+        }
+        spawn_system = {
+            min_distance >= 80.735
+            max_distance <= 80.735
+            min_orientation_angle = 52.213
+            max_orientation_angle = 52.213
+            initializer = f7_field_ocean
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n48
+            set_name = "NAME_FYR_CLUSTER_48"
+        }
+        spawn_system = {
+            min_distance >= 138.015
+            max_distance <= 138.015
+            min_orientation_angle = 230.205
+            max_orientation_angle = 230.205
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n49
+            set_name = "NAME_FYR_CLUSTER_49"
+        }
+        spawn_system = {
+            min_distance >= 95.662
+            max_distance <= 95.662
+            min_orientation_angle = 185.635
+            max_orientation_angle = 185.635
+            initializer = f7_field_ocean
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n50
+            set_name = "NAME_FYR_CLUSTER_50"
+        }
+        spawn_system = {
+            min_distance >= 163.651
+            max_distance <= 163.651
+            min_orientation_angle = 145.688
+            max_orientation_angle = 145.688
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n51
+            set_name = "NAME_FYR_CLUSTER_51"
+        }
+        spawn_system = {
+            min_distance >= 136.259
+            max_distance <= 136.259
+            min_orientation_angle = 294.335
+            max_orientation_angle = 294.335
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n52
+            set_name = "NAME_FYR_CLUSTER_52"
+        }
+        spawn_system = {
+            min_distance >= 101.310
+            max_distance <= 101.310
+            min_orientation_angle = 356.516
+            max_orientation_angle = 356.516
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n53
+            set_name = "NAME_FYR_CLUSTER_53"
+        }
+        spawn_system = {
+            min_distance >= 65.217
+            max_distance <= 65.217
+            min_orientation_angle = 257.315
+            max_orientation_angle = 257.315
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n54
+            set_name = "NAME_FYR_CLUSTER_54"
+        }
+        spawn_system = {
+            min_distance >= 99.460
+            max_distance <= 99.460
+            min_orientation_angle = 173.391
+            max_orientation_angle = 173.391
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n55
+            set_name = "NAME_FYR_CLUSTER_55"
+        }
+        spawn_system = {
+            min_distance >= 127.314
+            max_distance <= 127.314
+            min_orientation_angle = 207.868
+            max_orientation_angle = 207.868
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n56
+            set_name = "NAME_FYR_CLUSTER_56"
+        }
+        spawn_system = {
+            min_distance >= 137.038
+            max_distance <= 137.038
+            min_orientation_angle = 139.195
+            max_orientation_angle = 139.195
+            initializer = f7_field
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n57
+            set_name = "NAME_FYR_CLUSTER_57"
+        }
+        spawn_system = {
+            min_distance >= 149.210
+            max_distance <= 149.210
+            min_orientation_angle = 220.995
+            max_orientation_angle = 220.995
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n58
+            set_name = "NAME_FYR_CLUSTER_58"
+        }
+        spawn_system = {
+            min_distance >= 110.122
+            max_distance <= 110.122
+            min_orientation_angle = 110.417
+            max_orientation_angle = 110.417
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n59
+            set_name = "NAME_FYR_CLUSTER_59"
+        }
+        spawn_system = {
+            min_distance >= 76.766
+            max_distance <= 76.766
+            min_orientation_angle = 127.668
+            max_orientation_angle = 127.668
+            initializer = f7_field_gaia
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n60
+            set_name = "NAME_FYR_CLUSTER_60"
+        }
+        spawn_system = {
+            min_distance >= 99.876
+            max_distance <= 99.876
+            min_orientation_angle = 299.269
+            max_orientation_angle = 299.269
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n61
+            set_name = "NAME_FYR_CLUSTER_61"
+        }
+        spawn_system = {
+            min_distance >= 81.964
+            max_distance <= 81.964
+            min_orientation_angle = 160.905
+            max_orientation_angle = 160.905
+            initializer = f7_field_tropical
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n62
+            set_name = "NAME_FYR_CLUSTER_62"
+        }
+        spawn_system = {
+            min_distance >= 125.057
+            max_distance <= 125.057
+            min_orientation_angle = 222.022
+            max_orientation_angle = 222.022
+            initializer = f7_field_tropical
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n63
+            set_name = "NAME_FYR_CLUSTER_63"
+        }
+        spawn_system = {
+            min_distance >= 127.894
+            max_distance <= 127.894
+            min_orientation_angle = 8.708
+            max_orientation_angle = 8.708
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n64
+            set_name = "NAME_FYR_CLUSTER_64"
+        }
+        spawn_system = {
+            min_distance >= 87.796
+            max_distance <= 87.796
+            min_orientation_angle = 340.850
+            max_orientation_angle = 340.850
+            initializer = f7_field_gaia
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n65
+            set_name = "NAME_FYR_CLUSTER_65"
+        }
+        spawn_system = {
+            min_distance >= 116.103
+            max_distance <= 116.103
+            min_orientation_angle = 236.515
+            max_orientation_angle = 236.515
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n66
+            set_name = "NAME_FYR_CLUSTER_66"
+        }
+        spawn_system = {
+            min_distance >= 59.301
+            max_distance <= 59.301
+            min_orientation_angle = 326.604
+            max_orientation_angle = 326.604
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n67
+            set_name = "NAME_FYR_CLUSTER_67"
+        }
+        spawn_system = {
+            min_distance >= 28.720
+            max_distance <= 28.720
+            min_orientation_angle = 229.768
+            max_orientation_angle = 229.768
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n68
+            set_name = "NAME_FYR_CLUSTER_68"
+        }
+        spawn_system = {
+            min_distance >= 127.542
+            max_distance <= 127.542
+            min_orientation_angle = 99.855
+            max_orientation_angle = 99.855
+            initializer = f7_march
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n69
+            set_name = "NAME_FYR_CLUSTER_69"
+        }
+        spawn_system = {
+            min_distance >= 120.142
+            max_distance <= 120.142
+            min_orientation_angle = 343.971
+            max_orientation_angle = 343.971
+            initializer = f7_pasture
+            hyperlane = no
+        }
+        last_created_system = {
+            save_event_target_as = f7_n70
+            set_name = "NAME_FYR_CLUSTER_70"
+        }
+    }
+
+    # Natural, non-crossing lanes: relative-neighborhood graph on the fixed
+    # irregular positions. No concentric rings, no symmetrical spokes.
+    # 70 nodes, 92 edges; every edge joins mutually-near constellations.
+    event_target:f7_n1 = { add_hyperlane = { from = event_target:f7_n1 to = event_target:f7_n13 } }
+    event_target:f7_n1 = { add_hyperlane = { from = event_target:f7_n1 to = event_target:f7_n18 } }
+    event_target:f7_n1 = { add_hyperlane = { from = event_target:f7_n1 to = event_target:f7_n22 } }
+    event_target:f7_n1 = { add_hyperlane = { from = event_target:f7_n1 to = event_target:f7_n28 } }
+    event_target:f7_n2 = { add_hyperlane = { from = event_target:f7_n2 to = event_target:f7_n21 } }
+    event_target:f7_n2 = { add_hyperlane = { from = event_target:f7_n2 to = event_target:f7_n41 } }
+    event_target:f7_n2 = { add_hyperlane = { from = event_target:f7_n2 to = event_target:f7_n61 } }
+    event_target:f7_n3 = { add_hyperlane = { from = event_target:f7_n3 to = event_target:f7_n32 } }
+    event_target:f7_n3 = { add_hyperlane = { from = event_target:f7_n3 to = event_target:f7_n69 } }
+    event_target:f7_n4 = { add_hyperlane = { from = event_target:f7_n4 to = event_target:f7_n6 } }
+    event_target:f7_n4 = { add_hyperlane = { from = event_target:f7_n4 to = event_target:f7_n11 } }
+    event_target:f7_n4 = { add_hyperlane = { from = event_target:f7_n4 to = event_target:f7_n48 } }
+    event_target:f7_n5 = { add_hyperlane = { from = event_target:f7_n5 to = event_target:f7_n12 } }
+    event_target:f7_n5 = { add_hyperlane = { from = event_target:f7_n5 to = event_target:f7_n38 } }
+    event_target:f7_n5 = { add_hyperlane = { from = event_target:f7_n5 to = event_target:f7_n50 } }
+    event_target:f7_n5 = { add_hyperlane = { from = event_target:f7_n5 to = event_target:f7_n56 } }
+    event_target:f7_n6 = { add_hyperlane = { from = event_target:f7_n6 to = event_target:f7_n9 } }
+    event_target:f7_n6 = { add_hyperlane = { from = event_target:f7_n6 to = event_target:f7_n33 } }
+    event_target:f7_n7 = { add_hyperlane = { from = event_target:f7_n7 to = event_target:f7_n20 } }
+    event_target:f7_n8 = { add_hyperlane = { from = event_target:f7_n8 to = event_target:f7_n64 } }
+    event_target:f7_n9 = { add_hyperlane = { from = event_target:f7_n9 to = event_target:f7_n14 } }
+    event_target:f7_n10 = { add_hyperlane = { from = event_target:f7_n10 to = event_target:f7_n13 } }
+    event_target:f7_n10 = { add_hyperlane = { from = event_target:f7_n10 to = event_target:f7_n14 } }
+    event_target:f7_n10 = { add_hyperlane = { from = event_target:f7_n10 to = event_target:f7_n48 } }
+    event_target:f7_n11 = { add_hyperlane = { from = event_target:f7_n11 to = event_target:f7_n25 } }
+    event_target:f7_n11 = { add_hyperlane = { from = event_target:f7_n11 to = event_target:f7_n33 } }
+    event_target:f7_n12 = { add_hyperlane = { from = event_target:f7_n12 to = event_target:f7_n22 } }
+    event_target:f7_n12 = { add_hyperlane = { from = event_target:f7_n12 to = event_target:f7_n36 } }
+    event_target:f7_n13 = { add_hyperlane = { from = event_target:f7_n13 to = event_target:f7_n27 } }
+    event_target:f7_n13 = { add_hyperlane = { from = event_target:f7_n13 to = event_target:f7_n31 } }
+    event_target:f7_n14 = { add_hyperlane = { from = event_target:f7_n14 to = event_target:f7_n32 } }
+    event_target:f7_n15 = { add_hyperlane = { from = event_target:f7_n15 to = event_target:f7_n20 } }
+    event_target:f7_n15 = { add_hyperlane = { from = event_target:f7_n15 to = event_target:f7_n30 } }
+    event_target:f7_n16 = { add_hyperlane = { from = event_target:f7_n16 to = event_target:f7_n64 } }
+    event_target:f7_n16 = { add_hyperlane = { from = event_target:f7_n16 to = event_target:f7_n70 } }
+    event_target:f7_n17 = { add_hyperlane = { from = event_target:f7_n17 to = event_target:f7_n44 } }
+    event_target:f7_n17 = { add_hyperlane = { from = event_target:f7_n17 to = event_target:f7_n46 } }
+    event_target:f7_n18 = { add_hyperlane = { from = event_target:f7_n18 to = event_target:f7_n29 } }
+    event_target:f7_n18 = { add_hyperlane = { from = event_target:f7_n18 to = event_target:f7_n37 } }
+    event_target:f7_n19 = { add_hyperlane = { from = event_target:f7_n19 to = event_target:f7_n42 } }
+    event_target:f7_n19 = { add_hyperlane = { from = event_target:f7_n19 to = event_target:f7_n52 } }
+    event_target:f7_n20 = { add_hyperlane = { from = event_target:f7_n20 to = event_target:f7_n55 } }
+    event_target:f7_n21 = { add_hyperlane = { from = event_target:f7_n21 to = event_target:f7_n46 } }
+    event_target:f7_n22 = { add_hyperlane = { from = event_target:f7_n22 to = event_target:f7_n27 } }
+    event_target:f7_n22 = { add_hyperlane = { from = event_target:f7_n22 to = event_target:f7_n68 } }
+    event_target:f7_n23 = { add_hyperlane = { from = event_target:f7_n23 to = event_target:f7_n34 } }
+    event_target:f7_n23 = { add_hyperlane = { from = event_target:f7_n23 to = event_target:f7_n43 } }
+    event_target:f7_n24 = { add_hyperlane = { from = event_target:f7_n24 to = event_target:f7_n42 } }
+    event_target:f7_n24 = { add_hyperlane = { from = event_target:f7_n24 to = event_target:f7_n45 } }
+    event_target:f7_n24 = { add_hyperlane = { from = event_target:f7_n24 to = event_target:f7_n65 } }
+    event_target:f7_n25 = { add_hyperlane = { from = event_target:f7_n25 to = event_target:f7_n64 } }
+    event_target:f7_n26 = { add_hyperlane = { from = event_target:f7_n26 to = event_target:f7_n54 } }
+    event_target:f7_n26 = { add_hyperlane = { from = event_target:f7_n26 to = event_target:f7_n68 } }
+    event_target:f7_n27 = { add_hyperlane = { from = event_target:f7_n27 to = event_target:f7_n60 } }
+    event_target:f7_n28 = { add_hyperlane = { from = event_target:f7_n28 to = event_target:f7_n37 } }
+    event_target:f7_n28 = { add_hyperlane = { from = event_target:f7_n28 to = event_target:f7_n68 } }
+    event_target:f7_n29 = { add_hyperlane = { from = event_target:f7_n29 to = event_target:f7_n31 } }
+    event_target:f7_n30 = { add_hyperlane = { from = event_target:f7_n30 to = event_target:f7_n57 } }
+    event_target:f7_n30 = { add_hyperlane = { from = event_target:f7_n30 to = event_target:f7_n60 } }
+    event_target:f7_n31 = { add_hyperlane = { from = event_target:f7_n31 to = event_target:f7_n48 } }
+    event_target:f7_n32 = { add_hyperlane = { from = event_target:f7_n32 to = event_target:f7_n39 } }
+    event_target:f7_n34 = { add_hyperlane = { from = event_target:f7_n34 to = event_target:f7_n51 } }
+    event_target:f7_n34 = { add_hyperlane = { from = event_target:f7_n34 to = event_target:f7_n57 } }
+    event_target:f7_n35 = { add_hyperlane = { from = event_target:f7_n35 to = event_target:f7_n40 } }
+    event_target:f7_n35 = { add_hyperlane = { from = event_target:f7_n35 to = event_target:f7_n46 } }
+    event_target:f7_n35 = { add_hyperlane = { from = event_target:f7_n35 to = event_target:f7_n47 } }
+    event_target:f7_n36 = { add_hyperlane = { from = event_target:f7_n36 to = event_target:f7_n50 } }
+    event_target:f7_n36 = { add_hyperlane = { from = event_target:f7_n36 to = event_target:f7_n62 } }
+    event_target:f7_n37 = { add_hyperlane = { from = event_target:f7_n37 to = event_target:f7_n41 } }
+    event_target:f7_n37 = { add_hyperlane = { from = event_target:f7_n37 to = event_target:f7_n67 } }
+    event_target:f7_n38 = { add_hyperlane = { from = event_target:f7_n38 to = event_target:f7_n66 } }
+    event_target:f7_n39 = { add_hyperlane = { from = event_target:f7_n39 to = event_target:f7_n59 } }
+    event_target:f7_n39 = { add_hyperlane = { from = event_target:f7_n39 to = event_target:f7_n60 } }
+    event_target:f7_n40 = { add_hyperlane = { from = event_target:f7_n40 to = event_target:f7_n66 } }
+    event_target:f7_n41 = { add_hyperlane = { from = event_target:f7_n41 to = event_target:f7_n54 } }
+    event_target:f7_n42 = { add_hyperlane = { from = event_target:f7_n42 to = event_target:f7_n61 } }
+    event_target:f7_n43 = { add_hyperlane = { from = event_target:f7_n43 to = event_target:f7_n59 } }
+    event_target:f7_n44 = { add_hyperlane = { from = event_target:f7_n44 to = event_target:f7_n52 } }
+    event_target:f7_n45 = { add_hyperlane = { from = event_target:f7_n45 to = event_target:f7_n61 } }
+    event_target:f7_n45 = { add_hyperlane = { from = event_target:f7_n45 to = event_target:f7_n67 } }
+    event_target:f7_n47 = { add_hyperlane = { from = event_target:f7_n47 to = event_target:f7_n54 } }
+    event_target:f7_n49 = { add_hyperlane = { from = event_target:f7_n49 to = event_target:f7_n63 } }
+    event_target:f7_n49 = { add_hyperlane = { from = event_target:f7_n49 to = event_target:f7_n66 } }
+    event_target:f7_n50 = { add_hyperlane = { from = event_target:f7_n50 to = event_target:f7_n55 } }
+    event_target:f7_n53 = { add_hyperlane = { from = event_target:f7_n53 to = event_target:f7_n65 } }
+    event_target:f7_n53 = { add_hyperlane = { from = event_target:f7_n53 to = event_target:f7_n70 } }
+    event_target:f7_n55 = { add_hyperlane = { from = event_target:f7_n55 to = event_target:f7_n62 } }
+    event_target:f7_n56 = { add_hyperlane = { from = event_target:f7_n56 to = event_target:f7_n63 } }
+    event_target:f7_n58 = { add_hyperlane = { from = event_target:f7_n58 to = event_target:f7_n63 } }
+    event_target:f7_n59 = { add_hyperlane = { from = event_target:f7_n59 to = event_target:f7_n69 } }
+    event_target:f7_n60 = { add_hyperlane = { from = event_target:f7_n60 to = event_target:f7_n62 } }
+    event_target:f7_n65 = { add_hyperlane = { from = event_target:f7_n65 to = event_target:f7_n67 } }
+
+    # Qiongsang n33 sits at the galaxy-facing boundary and links to the NEAREST rim star.
+    # ordered_rim_system orders by Euclidean distance to n33 (Qiongsang); inverse=yes picks position 0.
+    ordered_rim_system = {
+        limit = {
+            is_rim_system = yes
+            NOT = { is_same_value = event_target:f7_n33 }
+            NOR = {
+                has_star_flag = f7_territory
+                has_star_flag = f7_sky
+                has_star_flag = f7_pass
+                has_star_flag = f7_ark
+            }
+        }
+        position = 0
+        order_by = value:f7_distance_to_n33
+        inverse = yes
+        save_event_target_as = f7_edge
+    }
+    if = {
+        limit = { exists = event_target:f7_edge }
+        event_target:f7_n33 = {
+            if = {
+                limit = { NOT = { has_hyperlane_to = event_target:f7_edge } }
+                add_hyperlane = { from = this to = event_target:f7_edge }
+            }
+        }
+    }
+
+    set_spawn_system_batch = end
+    f7_modu_wormholes = yes
+    set_global_flag = fyrlane_done
+    log = "FYR12: fixed 70-system irregular constellation built; gateway Qiongsang n33; 92 natural lanes"
+}
+
+f7_nations = {
+    create_species = {
+        name = "NAME_f7_wing" plural = "NAME_f7_wing" class = AVI portrait = random traits = { ideal_planet_class = pc_continental }
+    }
+    create_country = {
+        name = "NAME_f7_wing" species = last_created type = f7_wing graphical_culture = avian_01 flag = random auto_delete = no default_ships = no ignore_initial_colony_error = yes
+    }
+    last_created_country = {
+        save_global_event_target_as = f7_wing
+        create_ship_design = { design = "NAME_f7_lift_wing" }
+        add_ship_design = last_created_design
+        create_ship_design = { design = "NAME_f7_qiongsang_station" }
+        add_ship_design = last_created_design
+    }
+    create_species = {
+        name = "NAME_f7_pack" plural = "NAME_f7_pack" class = MAM portrait = random traits = { ideal_planet_class = pc_continental }
+    }
+    create_country = {
+        name = "NAME_f7_pack" species = last_created type = f7_pack name_list = "FYR7_BULI" graphical_culture = swarm_01 flag = random auto_delete = no default_ships = no ignore_initial_colony_error = yes
+    }
+    last_created_country = {
+        save_global_event_target_as = f7_pack
+        create_ship_design = { design = "NAME_f7_lift_pack" }
+        add_ship_design = last_created_design
+        create_ship_design = { design = "NAME_f7_nest" }
+        add_ship_design = last_created_design
+            add_ship_design = last_created_design
+            add_ship_design = last_created_design
+    }
+    create_species = {
+        name = "NAME_f7_beast" plural = "NAME_f7_beast" class = MOL portrait = random traits = { ideal_planet_class = pc_continental }
+    }
+    create_country = {
+        name = "NAME_f7_beast" species = last_created type = f7_beast graphical_culture = avian_01 flag = random auto_delete = no default_ships = no ignore_initial_colony_error = yes
+    }
+    last_created_country = {
+        save_global_event_target_as = f7_beast
+    }
+    event_target:f7_wing = {
+        establish_communications_no_message = event_target:f7_pack
+        set_faction_hostility = { target = event_target:f7_pack set_hostile = no set_neutral = no set_friendly = yes }
+        establish_communications_no_message = event_target:f7_beast
+        set_faction_hostility = { target = event_target:f7_beast set_hostile = no set_neutral = no set_friendly = yes }
+    }
+    event_target:f7_pack = {
+        establish_communications_no_message = event_target:f7_wing
+        set_faction_hostility = { target = event_target:f7_wing set_hostile = no set_neutral = no set_friendly = yes }
+        establish_communications_no_message = event_target:f7_beast
+        set_faction_hostility = { target = event_target:f7_beast set_hostile = no set_neutral = no set_friendly = yes }
+    }
+    event_target:f7_beast = {
+        establish_communications_no_message = event_target:f7_wing
+        set_faction_hostility = { target = event_target:f7_wing set_hostile = no set_neutral = no set_friendly = yes }
+        establish_communications_no_message = event_target:f7_pack
+        set_faction_hostility = { target = event_target:f7_pack set_hostile = no set_neutral = no set_friendly = yes }
+    }
+    # 步离王庭：龙庭中央星系的草原星球，驻守10慧骃、20云君(造翼者)、30步离狼寇。
+    # 全部复用现有的丰饶陆军类型，不新增army_type；不写 f7_seed/f7_pen，不算牧场。
+    # Permanent elite-start modifier; must still be present when the army is initialized.
+    event_target:f7_pack = {
+        add_modifier = { modifier = fyr7_court_veterans }
+    }
+    event_target:f7_n1 = {
+        every_system_planet = {
+            limit = { has_planet_flag = f7_court }
+            create_colony = { owner = event_target:f7_pack species = event_target:f7_pack.species }
+            create_pop_group = { species = event_target:f7_pack.species size = 1000 }
+            set_name = "NAME_f7_court"
+            save_global_event_target_as = f7_court
+            # fyr7_court_veterans provides persistent army_starting_experience_add = 120000 at creation.
+            while = {
+                count = 10
+                create_army = { name = "NAME_f7_steed" owner = event_target:f7_pack species = event_target:f7_pack.species type = f7_steed }
+            }
+            while = {
+                count = 20
+                create_army = { name = "NAME_f7_feather" owner = event_target:f7_pack species = event_target:f7_pack.species type = f7_feather }
+            }
+            while = {
+                count = 30
+                create_army = { name = "NAME_f7_wolf" owner = event_target:f7_pack species = event_target:f7_pack.species type = f7_wolf }
+            }
+        }
+    }
+    # Do NOT remove fyr7_court_veterans: starting experience is applied when a created army initializes.
+    every_system = {
+        limit = { OR = { has_star_flag = f7_territory has_star_flag = f7_pass } }
+        create_starbase = { owner = event_target:f7_pack size = f7_nest }
+        every_system_planet = {
+            limit = { has_planet_flag = f7_seed }
+            random_list = {
+                1 = {
+                    change_pc = pc_tropical
+                }
+                1 = {
+                    change_pc = pc_continental
+                }
+                1 = {
+                    change_pc = pc_ocean
+                }
+                1 = {
+                    change_pc = pc_gaia
+                }
+            }
+            create_colony = { owner = event_target:f7_pack species = event_target:f7_pack.species }
+            create_pop_group = { species = event_target:f7_pack.species size = 1000 }
+            set_planet_flag = f7_pen
+            add_modifier = { modifier = f7_pen days = -1 }
+            set_name = "NAME_f7_pen"
+        }
+    }
+}
+# Fleet scope, called once at the end of each Buli/Wing fleet creation effect.
+# Keeps the requested scales without a recurring monthly country-wide pass.
+f7_apply_creation_formation_scale = {
+    if = {
+        limit = { has_fleet_flag = f7_fang }
+        set_formation_scale = 8.0
+    }
+    else_if = {
+        limit = { owner = { is_country_type = f7_wing } }
+        set_formation_scale = 4.0
+    }
+    else_if = {
+        limit = { owner = { is_country_type = f7_pack } }
+        set_formation_scale = 4.0
+    }
+}
+
+f7_initial = {
+    event_target:f7_sky = {
+        create_starbase = {
+            owner = event_target:f7_wing
+            size = fyr_qiongsang_station
+            effect = {
+                set_starbase_flag = f7_qiongsang
+                save_global_event_target_as = f7_tree
+            }
+        }
+    }
+    create_fleet = {
+        name = "NAME_f7_escort"
+        effect = {
+            set_owner = event_target:f7_wing
+            set_fleet_flag = f7_escort
+            while = {
+                count = 2
+                create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+            }
+            set_location = { target = event_target:f7_sky distance = 30 angle = 16 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            set_fleet_stance = passive
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        name = "NAME_f7_spear"
+        effect = {
+            set_owner = event_target:f7_wing
+            set_fleet_flag = f7_spear
+            while = {
+                count = 2
+                create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+            }
+            while = {
+                count = 30
+                create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+            }
+            set_location = { target = event_target:f7_sky distance = 30 angle = 153 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        name = "NAME_f7_raid"
+        effect = {
+            set_owner = event_target:f7_wing
+            set_fleet_flag = f7_raid
+            # Windchaser Raiders: 10 Instrument Beasts, 30 Warships, 20 Cloudskiffs.
+            while = {
+                count = 10
+                create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+            }
+            while = {
+                count = 30
+                create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+            }
+            while = {
+                count = 20
+                create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+            }
+            set_location = { target = event_target:f7_sky distance = 30 angle = 290 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        name = "NAME_f7_reserve"
+        effect = {
+            set_owner = event_target:f7_wing
+            set_fleet_flag = f7_reserve
+            while = {
+                count = 90
+                create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+            }
+            set_location = { target = event_target:f7_sky distance = 30 angle = 67 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_fang
+            set_formation_scale = 8.0
+            create_ship = { design = "NAME_fyr_taowu" name = "NAME_fyr_taowu" }
+            while = {
+                count = 10
+                create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+            }
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+            }
+            # Bu-Li standing stations: five well-separated anchors on a radius-200
+            # ring around the court planet, so the huge Taowu models do not stack.
+            set_location = { target = event_target:f7_court distance = 200 angle = 204 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_fang
+            set_formation_scale = 8.0
+            create_ship = { design = "NAME_fyr_taowu" name = "NAME_fyr_taowu" }
+            while = {
+                count = 10
+                create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+            }
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+            }
+            # Taowu are raised only at the Borisin Royal Court in Longting.
+            set_location = { target = event_target:f7_court distance = 200 angle = 24 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_claw
+            while = {
+                count = 5
+                create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+            }
+            while = {
+                count = 25
+                create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+            }
+            set_location = { target = event_target:f7_n3 distance = 30 angle = 118 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_claw
+            while = {
+                count = 5
+                create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+            }
+            while = {
+                count = 25
+                create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+            }
+            set_location = { target = event_target:f7_n4 distance = 30 angle = 255 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_hunt
+            while = {
+                count = 25
+                create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+            }
+            set_location = { target = event_target:f7_n5 distance = 30 angle = 32 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_hunt
+            while = {
+                count = 25
+                create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+            }
+            set_location = { target = event_target:f7_n6 distance = 30 angle = 169 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_meat
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+            }
+            set_location = { target = event_target:f7_n7 distance = 30 angle = 306 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_meat
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+            }
+            set_location = { target = event_target:f7_n8 distance = 30 angle = 83 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_meat
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+            }
+            set_location = { target = event_target:f7_n9 distance = 30 angle = 220 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_meat
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+            }
+            set_location = { target = event_target:f7_n10 distance = 30 angle = 357 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_meat
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+            }
+            set_location = { target = event_target:f7_n11 distance = 30 angle = 134 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_meat
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+            }
+            set_location = { target = event_target:f7_n12 distance = 30 angle = 271 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_meat
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+            }
+            set_location = { target = event_target:f7_n13 distance = 30 angle = 48 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    create_fleet = {
+        effect = {
+            set_owner = event_target:f7_pack
+            set_fleet_flag = f7_meat
+            while = {
+                count = 50
+                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+            }
+            set_location = { target = event_target:f7_n14 distance = 30 angle = 185 }
+            set_fleet_stance = passive
+            set_aggro_range = 150
+            f7_apply_creation_formation_scale = yes
+        }
+    }
+    random_list = {
+        1 = {
+            while = {
+                count = 5
+                random_list = {
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road1 distance = 50 angle = 322 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road2 distance = 50 angle = 99 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        1 = {
+            while = {
+                count = 6
+                random_list = {
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road1 distance = 50 angle = 236 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road2 distance = 50 angle = 13 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        1 = {
+            while = {
+                count = 7
+                random_list = {
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road1 distance = 50 angle = 150 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road2 distance = 50 angle = 287 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        1 = {
+            while = {
+                count = 8
+                random_list = {
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road1 distance = 50 angle = 64 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road2 distance = 50 angle = 201 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        1 = {
+            while = {
+                count = 9
+                random_list = {
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road1 distance = 50 angle = 338 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road2 distance = 50 angle = 115 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        1 = {
+            while = {
+                count = 10
+                random_list = {
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road1 distance = 50 angle = 252 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                    1 = {
+                        create_fleet = {
+                            name = "NAME_f7_wild"
+                            effect = {
+                                set_owner = event_target:f7_beast
+                                set_fleet_flag = f7_wild
+                                while = {
+                                    count = 5
+                                    create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                }
+                                set_location = { target = event_target:f7_road2 distance = 50 angle = 29 }
+                                set_fleet_stance = aggressive
+                                set_aggro_range = 150
+                                f7_apply_creation_formation_scale = yes
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    # Initial Qiongsang fleets begin patrolling the three outer stars immediately.
+    f7_qiongsang_patrol_maintain = yes
+}
+f7_aura = {
+    every_owned_fleet = {
+        limit = { always = yes }
+        if = {
+            limit = { exists = event_target:f7_tree }
+            if = {
+                limit = { NOT = { has_modifier = f7_jump } }
+                add_modifier = { modifier = f7_jump days = -1 }
+            }
+        }
+        else_if = {
+            limit = { has_modifier = f7_jump }
+            remove_modifier = f7_jump
+        }
+    }
+}
+f7_invade = {
+    # Persistent war-phase marker. The per-wave cooldown remains the timed f7_invade flag.
+    set_global_flag = f7_total_invasion
+    set_timed_global_flag = { flag = f7_invade days = 360 }
+    random_system = {
+        limit = {
+            has_owner = no NOT = { exists = starbase }
+            NOR = { has_star_flag = f7_pass has_star_flag = f7_sky has_star_flag = lcluster has_star_flag = guardian any_system_planet = { is_colony = yes } }
+            any_neighbor_system = { f9_home = yes }
+        }
+        create_starbase = { owner = event_target:f7_pack size = f7_nest }
+    }
+    if = {
+        limit = { any_system = { any_neighbor_system = { f9_home = yes } any_system_planet = { is_colony = yes is_occupied_flag = no exists = owner owner = { f7_normal = yes } } } }
+        random_system = {
+            limit = { any_neighbor_system = { f9_home = yes } any_system_planet = { is_colony = yes is_occupied_flag = no exists = owner owner = { f7_normal = yes } } }
+            random_system_planet = {
+                limit = { is_colony = yes is_occupied_flag = no exists = owner owner = { f7_normal = yes } }
+                save_event_target_as = f7_prey
+                event_target:f7_pack = {
+                    random_owned_fleet = {
+                        limit = { f7_free = yes OR = { has_fleet_flag = f7_hunt has_fleet_flag = f7_claw } }
+                        remove_auto_move_target = yes
+                        clear_orders = yes
+                        set_fleet_flag = f7_mission
+                        set_timed_fleet_flag = { flag = f7_busy days = 329 }
+                        fleet_event = { id = fzwar.8 days = 330 }
+                        # normal hyperlane travel; no teleport
+                        set_fleet_stance = aggressive
+                        set_fleet_bombardment_stance = indiscriminate
+                        auto_move_to_planet = { target = event_target:f7_prey clear_auto_move_on_arrival = no }
+                        owner = {
+                            every_owned_fleet = {
+                                limit = { has_fleet_flag = f7_lift f7_free = yes }
+                                remove_auto_move_target = yes
+                                clear_orders = yes
+                                set_fleet_flag = f7_mission
+                                set_timed_fleet_flag = { flag = f7_busy days = 309 }
+                                fleet_event = { id = fzwar.8 days = 310 }
+                                # normal hyperlane travel; no teleport
+                                set_fleet_stance = passive
+                                set_fleet_stance = aggressive
+                                auto_move_to_planet = { target = event_target:f7_prey clear_auto_move_on_arrival = yes }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    else = {
+        random_country = {
+            limit = { f7_normal = yes any_owned_colony = { carrier = { is_scope_type = planet is_occupied_flag = no } } }
+            random_owned_colony = {
+                limit = { carrier = { is_scope_type = planet is_occupied_flag = no } }
+                carrier = {
+                    save_event_target_as = f7_prey
+                    event_target:f7_pack = {
+                        random_owned_fleet = {
+                            limit = { f7_free = yes OR = { has_fleet_flag = f7_hunt has_fleet_flag = f7_claw } }
+                            remove_auto_move_target = yes
+                            clear_orders = yes
+                            set_fleet_flag = f7_mission
+                            set_timed_fleet_flag = { flag = f7_busy days = 329 }
+                            fleet_event = { id = fzwar.8 days = 330 }
+                            # normal hyperlane travel; no teleport
+                            set_fleet_stance = aggressive
+                            set_fleet_bombardment_stance = indiscriminate
+                            auto_move_to_planet = { target = event_target:f7_prey clear_auto_move_on_arrival = no }
+                            owner = {
+                                every_owned_fleet = {
+                                    limit = { has_fleet_flag = f7_lift f7_free = yes }
+                                    remove_auto_move_target = yes
+                                    clear_orders = yes
+                                    set_fleet_flag = f7_mission
+                                    set_timed_fleet_flag = { flag = f7_busy days = 309 }
+                                    fleet_event = { id = fzwar.8 days = 310 }
+                                    # normal hyperlane travel; no teleport
+                                    set_fleet_stance = passive
+                                    set_fleet_stance = aggressive
+                                    auto_move_to_planet = { target = event_target:f7_prey clear_auto_move_on_arrival = yes }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+f7_feather_fill = {
+    if = {
+        limit = { count_owned_army = { count < 10 limit = { army_type = f7_feather } } }
+        create_fleet = {
+            name = "NAME_f7_feather_lift"
+            effect = {
+                set_owner = event_target:f7_wing
+                set_fleet_flag = f7_lift
+                set_fleet_flag = f7_feather
+                while = {
+                    count = 5
+                    if = {
+                        limit = { owner = {
+                                count_owned_army = { count < 10 limit = { army_type = f7_feather } }
+                            }
+                        }
+                        create_army_transport = {
+                            ship_name = "NAME_f7_feather_lift" army_name = "NAME_f7_feather" army_type = f7_feather graphical_culture = swarm_01 species = event_target:f7_wing.species
+                        }
+                    }
+                }
+                set_location = { target = event_target:f7_sky distance = 25 angle = 354 }
+                set_fleet_stance = passive
+                f7_apply_creation_formation_scale = yes
+            }
+        }
+    }
+}
+f7_wolf_fill = {
+    if = {
+        limit = { count_owned_army = { count < 10 limit = { army_type = f7_wolf } } }
+        create_fleet = {
+            name = "NAME_f7_wolf_lift"
+            effect = {
+                set_owner = event_target:f7_pack
+                set_fleet_flag = f7_lift
+                set_fleet_flag = f7_wolf
+                while = {
+                    count = 5
+                    if = {
+                        limit = { owner = {
+                                count_owned_army = { count < 10 limit = { army_type = f7_wolf } }
+                            }
+                        }
+                        create_army_transport = {
+                            ship_name = "NAME_f7_wolf_lift" army_name = "NAME_f7_wolf" army_type = f7_wolf graphical_culture = swarm_01 species = event_target:f7_pack.species
+                        }
+                    }
+                }
+                set_location = { target = event_target:f7_spawn distance = 25 angle = 131 }
+                set_fleet_stance = passive
+                f7_apply_creation_formation_scale = yes
+            }
+        }
+    }
+}
+f7_steed_fill = {
+    if = {
+        limit = { count_owned_army = { count < 10 limit = { army_type = f7_steed } } }
+        create_fleet = {
+            name = "NAME_f7_steed_lift"
+            effect = {
+                set_owner = event_target:f7_pack
+                set_fleet_flag = f7_lift
+                set_fleet_flag = f7_steed
+                while = {
+                    count = 5
+                    if = {
+                        limit = { owner = {
+                                count_owned_army = { count < 10 limit = { army_type = f7_steed } }
+                            }
+                        }
+                        create_army_transport = {
+                            ship_name = "NAME_f7_steed_lift" army_name = "NAME_f7_steed" army_type = f7_steed graphical_culture = swarm_01 species = event_target:f7_pack.species
+                        }
+                    }
+                }
+                set_location = { target = event_target:f7_spawn distance = 25 angle = 268 }
+                set_fleet_stance = passive
+                f7_apply_creation_formation_scale = yes
+            }
+        }
+    }
+}
+# Any non-Fengrao colony inside the Fengrao cluster is reclaimed by whichever Fengrao
+# countries still exist. Wingweaver and Buli Pack are each processed in their own scope,
+# so destruction of one does not disable the other. If both survive both contribute.
+f7_reclaim_cluster_colonies = {
+    if = {
+        limit = {
+            OR = { exists = event_target:f7_pack exists = event_target:f7_wing }
+            any_system = { f7_cluster_system = yes any_system_planet = { f7_reclaim_target_planet = yes } }
+        }
+        set_global_flag = f7_reclaim_pending
+        random_system = {
+            limit = { f7_cluster_system = yes any_system_planet = { f7_reclaim_target_planet = yes } }
+            random_system_planet = {
+                limit = { f7_reclaim_target_planet = yes }
+                save_event_target_as = f7_reclaim_planet
+                owner = { save_event_target_as = f7_reclaim_owner }
+            }
+        }
+        if = {
+            limit = { exists = event_target:f7_reclaim_planet exists = event_target:f7_reclaim_owner }
+            # Each surviving Fengrao country acts on its own. If one country is gone its
+            # every_country iteration simply never happens; the other still has its own.
+            every_country = {
+                limit = { f7_side = yes }
+                save_event_target_as = f7_reclaim_actor
+                set_faction_hostility = { target = event_target:f7_reclaim_owner set_hostile = yes set_neutral = no set_friendly = no }
+                event_target:f7_reclaim_owner = {
+                    set_faction_hostility = { target = event_target:f7_reclaim_actor set_hostile = yes set_neutral = no set_friendly = no }
+                }
+                # One available orbital-bombardment fleet from this country. Preserve the
+                # dedicated raid fleet, transports, coalition forces and defenders on mission.
+                random_owned_fleet = {
+                    limit = {
+                        is_mobile = yes
+                        is_in_combat = no
+                        exists = solar_system
+                        any_owned_ship = { f7_response_ship = yes }
+                        NOR = {
+                            has_fleet_flag = f7_lift
+                            has_fleet_flag = f7_raid
+                            has_fleet_flag = f9_sortie
+                            has_fleet_flag = fyrcoal_joined
+                            has_fleet_flag = f7_mission
+                            has_fleet_flag = f7_busy
+                        }
+                    }
+                    remove_auto_move_target = yes
+                    clear_orders = yes
+                    remove_fleet_flag = f7_qiongsang_patrol
+                    remove_fleet_flag = f7_defend
+                    set_fleet_flag = f7_reclaim_force
+                    set_fleet_flag = f7_mission
+                    set_timed_fleet_flag = { flag = f7_busy days = 329 }
+                    fleet_event = { id = fzwar.8 days = 330 }
+                    # Normal hyperlane travel. Never teleport the home fleet to the colony.
+                    set_fleet_stance = aggressive
+                    set_fleet_bombardment_stance = indiscriminate
+                    auto_move_to_planet = { target = event_target:f7_reclaim_planet clear_auto_move_on_arrival = no }
+                }
+                # Every free army transport of this country lands on the same colony.
+                every_owned_fleet = {
+                    limit = {
+                        has_fleet_flag = f7_lift
+                        is_mobile = yes
+                        is_in_combat = no
+                        f7_free = yes
+                    }
+                    remove_auto_move_target = yes
+                    clear_orders = yes
+                    remove_fleet_flag = f7_defend
+                    set_fleet_flag = f7_reclaim_force
+                    set_fleet_flag = f7_mission
+                    set_timed_fleet_flag = { flag = f7_busy days = 309 }
+                    fleet_event = { id = fzwar.8 days = 310 }
+                    # Normal travel to the colony; no set_location teleport.
+                    set_fleet_stance = aggressive
+                    auto_move_to_planet = { target = event_target:f7_reclaim_planet clear_auto_move_on_arrival = yes }
+                }
+            }
+        }
+    }
+    else = { remove_global_flag = f7_reclaim_pending }
+}
+
+f7_take = {
+    # Normally the ranch goes to Buli Pack. If Buli Pack is gone, the surviving Wingweaver
+    # nation owns it instead; conquest by Wingweaver still transfers to Pack when Pack lives.
+    if = {
+        limit = { exists = event_target:f7_pack NOT = { is_owned_by = event_target:f7_pack } }
+        set_owner = event_target:f7_pack
+    }
+    else_if = {
+        limit = { NOT = { exists = event_target:f7_pack } NOT = { owner = { f7_side = yes } } exists = event_target:f7_wing }
+        set_owner = event_target:f7_wing
+    }
+    if = {
+        limit = { has_planet_flag = f7_court }
+        # The royal court stays the royal court when retaken; it is never
+        # converted into or counted as an Instrument Beast Ranch.
+        set_name = "NAME_f7_court"
+    }
+    else_if = {
+        limit = { NOT = { has_planet_flag = f7_pen } }
+        set_planet_flag = f7_pen
+        add_modifier = { modifier = f7_pen days = -1 }
+        set_name = "NAME_f7_pen"
+    }
+    solar_system = {
+        if = {
+            limit = { NOT = { exists = starbase } }
+            if = {
+                limit = { exists = event_target:f7_pack }
+                create_starbase = { owner = event_target:f7_pack size = f7_nest }
+            }
+            else_if = {
+                limit = { exists = event_target:f7_wing }
+                create_starbase = { owner = event_target:f7_wing size = f7_nest }
+            }
+        }
+    }
+}
+f7_rules = {
+    save_event_target_as = f7_civil
+    if = {
+        limit = { exists = event_target:f7_pack }
+        event_target:f7_pack = {
+            if = {
+                limit = { years_passed < 30 }
+                set_faction_hostility = { target = event_target:f7_civil set_hostile = no set_neutral = yes set_friendly = no }
+            }
+            else = {
+                set_faction_hostility = { target = event_target:f7_civil set_hostile = yes set_neutral = no set_friendly = no }
+            }
+        }
+    }
+}
+f9_return = {
+    remove_fleet_flag = f9_sortie
+    remove_fleet_flag = f7_raid_move_stalled
+    remove_fleet_flag = f7_reclaim_force
+    remove_fleet_flag = f7_qiongsang_patrol
+    remove_fleet_flag = f7_defend
+    remove_fleet_flag = f7_mission
+    remove_fleet_flag = f7_busy
+    remove_modifier = f7_raid_horn_haste
+    remove_auto_move_target = yes
+    clear_orders = yes
+    set_fleet_stance = passive
+    # Return by ordinary engine movement to a planet/star in the home system. Never set_location.
+    if = {
+        limit = { owner = { is_country_type = f7_wing } }
+        event_target:f7_sky = {
+            random_system_planet = { save_event_target_as = f9_ret }
+        }
+    }
+    else = {
+        random_system = {
+            limit = { f9_home = yes }
+            random_system_planet = { save_event_target_as = f9_ret }
+        }
+    }
+    if = {
+        limit = { exists = event_target:f9_ret }
+        auto_move_to_planet = { target = event_target:f9_ret clear_auto_move_on_arrival = yes }
+    }
+    # Returning Wingweaver combat fleets resume the Qiongsang outer-star patrol immediately.
+    if = { limit = { owner = { is_country_type = f7_wing } } f7_qiongsang_patrol_step = yes }
+}
+f9_guard = {
+    if = {
+        limit = {
+            is_mobile = yes exists = solar_system
+            NOR = { has_fleet_flag = f9_sortie has_fleet_flag = f7_mission has_fleet_flag = fyrcoal_joined }
+        }
+        if = {
+            limit = { owner = { is_country_type = f7_wing } }
+            if = { limit = { NOT = { f9_war = yes } solar_system = { NOT = { has_star_flag = f7_sky } } } f9_return = yes }
+        }
+        else_if = {
+            limit = { owner = { is_country_type = f7_pack } solar_system = { f9_home = no } }
+            f9_return = yes
+        }
+    }
+}
+f9_tree_check = {
+    # Qiongsang is now a fixed starbase, not a mobile flagship fleet.
+    # Kept as a no-op for the existing event call sites.
+    if = {
+        limit = { always = no }
+        log = "FYR7: old mobile flagship recall should be unreachable"
+    }
+}
+f9_war_begin = {
+    set_global_flag = f9_abundance_war
+    if = { limit = { exists = event_target:f7_wing }
+        event_target:f7_sky = { random_system_planet = { save_event_target_as = f9_war_home } }
+        event_target:f7_wing = { every_owned_fleet = {
+                limit = { has_fleet_flag = f7_escort }
+                set_fleet_stance = passive
+                if = { limit = { exists = event_target:f9_war_home } auto_move_to_planet = { target = event_target:f9_war_home clear_auto_move_on_arrival = yes } }
+            } }
+    }
+}
+f9_war_end = {
+    remove_global_flag = f9_abundance_war
+    if = { limit = { exists = event_target:f7_wing } event_target:f7_wing = { f9_tree_check = yes every_owned_fleet = { limit = { has_fleet_flag = f7_escort } f9_return = yes } every_owned_fleet = { f9_guard = yes } } }
+}
+# Buli hunting-pack fleets regenerate while in a system containing an owned, operational
+# Buli Beast Lair (f7_nest). Refresh clears the buff before recomputing, so it cannot linger
+# indefinitely after leaving; the 35-day duration bridges the monthly pulses. This is an
+# ongoing repair aura, not an old-save retrofit, so its monthly refresh remains.
+f7_nest_repair_refresh = {
+    every_country = {
+        limit = { is_country_type = f7_pack }
+        every_owned_fleet = {
+            limit = { exists = solar_system }
+            remove_modifier = f7_nest_ship_repairs
+            if = {
+                limit = {
+                    solar_system = {
+                        any_starbase_in_system = {
+                            exists = owner
+                            owner = { is_country_type = f7_pack }
+                            is_controlled_by = event_target:f7_pack
+                            has_starbase_size = f7_nest
+                        }
+                    }
+                }
+                add_modifier = { modifier = f7_nest_ship_repairs days = 35 }
+            }
+        }
+    }
+}
+f7_rebuild_nests = {
+    # Borisin nests rebuild after three consecutive monthly checks with:
+    #  - no starbase in the f7_territory system,
+    #  - the system still ours or unowned (not under another owner),
+    #  - f7_pack still alive, and no hostile ship present.
+    if = {
+        limit = { exists = event_target:f7_pack }
+        every_system = {
+            limit = { OR = { has_star_flag = f7_territory has_star_flag = f7_pass } }
+            if = {
+                limit = {
+                    NOT = { exists = starbase }
+                    OR = { is_owned_by = event_target:f7_pack has_owner = no }
+                    NOT = { any_ship_in_system = { exists = owner owner = { is_hostile = event_target:f7_pack } } }
+                }
+                if = {
+                    limit = { NOT = { is_variable_set = f7_rebuild_nest_months } }
+                    set_variable = { which = f7_rebuild_nest_months value = 0 }
+                }
+                change_variable = { which = f7_rebuild_nest_months value = 1 }
+                if = {
+                    limit = { check_variable = { which = f7_rebuild_nest_months value >= 3 } }
+                    create_starbase = { owner = event_target:f7_pack size = f7_nest }
+                    set_variable = { which = f7_rebuild_nest_months value = 0 }
+                    log = "FYR7: rebuilt Borisin nest after three clear months"
+                }
+            }
+            else = {
+                set_variable = { which = f7_rebuild_nest_months value = 0 }
+            }
+        }
+    }
+}
+
+f7_announce_wing_fall = {
+    # Present the Wingweaver-destruction event to human Xianzhou players once.
+    if = {
+        limit = { NOT = { has_global_flag = f7_wing_fall_announced } }
+        set_global_flag = f7_wing_fall_announced
+        every_playable_country = {
+            limit = { is_ai = no has_origin = origin_xz_abundance_war }
+            country_event = { id = fzwar.29 }
+        }
+    }
+}
+f7_announce_pack_fall = {
+    # Present the Borisin-destruction event to human Xianzhou players once.
+    if = {
+        limit = { NOT = { has_global_flag = f7_pack_fall_announced } }
+        set_global_flag = f7_pack_fall_announced
+        every_playable_country = {
+            limit = { is_ai = no has_origin = origin_xz_abundance_war }
+            country_event = { id = fzwar.30 }
+        }
+    }
+}
+
+
+# Monthly Nayun fill: fzwar.9 calls this four times (up to four Nayun/month).
+# Yunzhou is handled separately by f7_yunzhou_fill below.
+f7_wing_fill = {
+    if = {
+        limit = { count_owned_ship = { count < 6 limit = { is_ship_size = fyr_nayun } } }
+        if = {
+            limit = { count_owned_ship = { count < 6 limit = { is_ship_size = fyr_nayun } } }
+            if = {
+                limit = { any_owned_fleet = { has_fleet_flag = f7_escort exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 4 limit = { is_ship_size = fyr_nayun } } } }
+                random_owned_fleet = {
+                    limit = { has_fleet_flag = f7_escort exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 4 limit = { is_ship_size = fyr_nayun } } }
+                    create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+                }
+            }
+            else_if = {
+                limit = { NOT = { any_owned_fleet = { has_fleet_flag = f7_escort } } }
+                create_fleet = {
+                    name = "NAME_f7_escort"
+                    effect = {
+                        set_owner = event_target:f7_wing
+                        set_fleet_flag = f7_escort
+                        create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+                        set_location = { target = event_target:f7_sky distance = 40 angle = 319 }
+                        set_fleet_stance = passive
+                        set_aggro_range = 150
+                        f7_apply_creation_formation_scale = yes
+                    }
+                }
+            }
+            else_if = {
+                limit = { any_owned_fleet = { has_fleet_flag = f7_spear exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 4 limit = { is_ship_size = fyr_nayun } } } }
+                random_owned_fleet = {
+                    limit = { has_fleet_flag = f7_spear exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 4 limit = { is_ship_size = fyr_nayun } } }
+                    create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+                }
+            }
+            else_if = {
+                limit = { NOT = { any_owned_fleet = { has_fleet_flag = f7_spear } } }
+                create_fleet = {
+                    name = "NAME_f7_spear"
+                    effect = {
+                        set_owner = event_target:f7_wing
+                        set_fleet_flag = f7_spear
+                        create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+                        set_location = { target = event_target:f7_sky distance = 40 angle = 96 }
+                        set_fleet_stance = passive
+                        set_aggro_range = 150
+                        f7_apply_creation_formation_scale = yes
+                    }
+                }
+            }
+            else_if = {
+                limit = { any_owned_fleet = { has_fleet_flag = f7_reserve exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 6 limit = { is_ship_size = fyr_nayun } } } }
+                random_owned_fleet = {
+                    limit = { has_fleet_flag = f7_reserve exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 6 limit = { is_ship_size = fyr_nayun } } }
+                    create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+                }
+            }
+            else = {
+                create_fleet = {
+                    name = "NAME_f7_reserve"
+                    effect = {
+                        set_owner = event_target:f7_wing
+                        set_fleet_flag = f7_reserve
+                        create_ship = { design = "NAME_f7_nayun" name = "NAME_f7_nayun" }
+                        set_location = { target = event_target:f7_sky distance = 40 angle = 233 }
+                        set_fleet_stance = passive
+                        set_aggro_range = 150
+                        f7_apply_creation_formation_scale = yes
+                    }
+                }
+            }
+        }
+    }
+
+}
+# Monthly dedicated raid-fleet refill. The Windchaser Raiders belong to f7_wing and are
+# maintained separately from ordinary Yunzhou production. While idle at the Fengrao
+# cluster they are topped back up to 10 Instrument Beasts, 30 Warships and 20 Cloudskiffs.
+# If the whole fleet has been lost, it is rebuilt at full strength in the cluster unless
+# a raid is still in progress. Sortied fleets are never reinforced or recreated mid-raid.
+f7_raid_fill = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = f9_attack }
+            any_owned_fleet = {
+                has_fleet_flag = f7_raid
+                exists = solar_system
+                solar_system = { is_same_value = event_target:f7_sky }
+                NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie }
+            }
+        }
+        random_owned_fleet = {
+            limit = {
+                has_fleet_flag = f7_raid
+                exists = solar_system
+                solar_system = { is_same_value = event_target:f7_sky }
+                NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie }
+            }
+            while = {
+                count = 10
+                if = {
+                    limit = { count_owned_ship = { count < 10 limit = { is_ship_size = fyr_qishou } } }
+                    create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+                }
+            }
+            while = {
+                count = 30
+                if = {
+                    limit = { count_owned_ship = { count < 30 limit = { is_ship_size = fyr_zhandou } } }
+                    create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+                }
+            }
+            while = {
+                count = 20
+                if = {
+                    limit = { count_owned_ship = { count < 20 limit = { is_ship_size = fyr_yunzhou } } }
+                    create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+                }
+            }
+        }
+    }
+    else_if = {
+        limit = {
+            NOT = { has_global_flag = f9_attack }
+            NOT = { any_owned_fleet = { has_fleet_flag = f7_raid } }
+        }
+        create_fleet = {
+            name = "NAME_f7_raid"
+            effect = {
+                set_owner = event_target:f7_wing
+                set_fleet_flag = f7_raid
+                while = { count = 10 create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" } }
+                while = { count = 30 create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" } }
+                while = { count = 20 create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" } }
+                set_location = { target = event_target:f7_sky distance = 30 angle = 290 }
+                set_fleet_stance = passive
+                set_aggro_range = 150
+                f7_apply_creation_formation_scale = yes
+            }
+        }
+    }
+}
+
+# Monthly Yunzhou fill: called once per monthly pulse; up to 50 per month.
+f7_yunzhou_fill = {
+    if = {
+        limit = { count_owned_ship = { count < 300 limit = { is_ship_size = fyr_yunzhou } } }
+        while = {
+            count = 50
+            if = {
+                limit = { count_owned_ship = { count < 300 limit = { is_ship_size = fyr_yunzhou } } }
+                if = {
+                    limit = { any_owned_fleet = { has_fleet_flag = f7_spear exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 60 limit = { is_ship_size = fyr_yunzhou } } } }
+                    random_owned_fleet = {
+                        limit = { has_fleet_flag = f7_spear exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 60 limit = { is_ship_size = fyr_yunzhou } } }
+                        create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+                    }
+                }
+                else_if = {
+                    limit = { NOT = { any_owned_fleet = { has_fleet_flag = f7_spear } } }
+                    create_fleet = {
+                        name = "NAME_f7_spear"
+                        effect = {
+                            set_owner = event_target:f7_wing
+                            set_fleet_flag = f7_spear
+                            create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+                            set_location = { target = event_target:f7_sky distance = 40 angle = 10 }
+                            set_fleet_stance = passive
+                            set_aggro_range = 150
+                            f7_apply_creation_formation_scale = yes
+                        }
+                    }
+                }
+                else_if = {
+                    limit = { any_owned_fleet = { has_fleet_flag = f7_reserve exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 300 limit = { is_ship_size = fyr_yunzhou } } } }
+                    random_owned_fleet = {
+                        limit = { has_fleet_flag = f7_reserve exists = solar_system solar_system = { is_same_value = event_target:f7_sky } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 300 limit = { is_ship_size = fyr_yunzhou } } }
+                        create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+                    }
+                }
+                else = {
+                    create_fleet = {
+                        name = "NAME_f7_reserve"
+                        effect = {
+                            set_owner = event_target:f7_wing
+                            set_fleet_flag = f7_reserve
+                            create_ship = { design = "NAME_f7_yunzhou" name = "NAME_f7_yunzhou" }
+                            set_location = { target = event_target:f7_sky distance = 40 angle = 284 }
+                            set_fleet_stance = passive
+                            set_aggro_range = 150
+                            f7_apply_creation_formation_scale = yes
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+f7_pack_fill = {
+    # Each monthly reinforcement wave chooses a random active Instrument-Beast ranch planet
+    # (f7_active = f7_pen colony), and all ships spawned by this call appear there.
+    random_system = {
+        limit = { any_system_planet = { f7_active = yes } }
+        save_event_target_as = f7_spawn
+        random_system_planet = {
+            limit = { f7_active = yes }
+            save_event_target_as = f7_spawn_planet
+        }
+        event_target:f7_pack = {
+            # Instrument Beasts breed in only two waves per month. Later calls still
+            # reinforce Warships and Stepwraiths but skip the Qishou block.
+            if = {
+                limit = {
+                    NOT = { check_variable = { which = f7_qishou_waves value >= 2 } }
+                    count_owned_ship = { count < 100 limit = { is_ship_size = fyr_qishou } }
+                }
+                every_owned_colony = {
+                    limit = { f7_active = yes }
+                    event_target:f7_pack = {
+                        if = {
+                            limit = { count_owned_ship = { count < 100 limit = { is_ship_size = fyr_qishou } } }
+                            if = {
+                                limit = { count_owned_ship = { count < 100 limit = { is_ship_size = fyr_qishou } } }
+                                if = {
+                                    limit = { any_owned_fleet = { has_fleet_flag = f7_hunt exists = solar_system solar_system = { is_same_value = event_target:f7_spawn } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 120 limit = { is_ship_size = fyr_qishou } } } }
+                                    random_owned_fleet = {
+                                        limit = { has_fleet_flag = f7_hunt exists = solar_system solar_system = { is_same_value = event_target:f7_spawn } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 120 limit = { is_ship_size = fyr_qishou } } }
+                                        create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+                                    }
+                                }
+                                else = {
+                                    create_fleet = {
+                                        effect = {
+                                            set_owner = event_target:f7_pack
+                                            set_fleet_flag = f7_hunt
+                                            create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+                                            set_location = { target = event_target:f7_spawn_planet distance = 40 angle = 61 }
+                                            set_fleet_stance = passive
+                                            set_aggro_range = 150
+                                            f7_apply_creation_formation_scale = yes
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            change_variable = { which = f7_qishou_waves value = 1 }
+            if = {
+                limit = { count_owned_ship = { count < 1200 limit = { is_ship_size = fyr_zhandou } } }
+                if = {
+                    limit = { count_owned_ship = { count < 1200 limit = { is_ship_size = fyr_zhandou } } }
+                    while = {
+                        count = 5
+                        if = {
+                            limit = { count_owned_ship = { count < 1200 limit = { is_ship_size = fyr_zhandou } } }
+                            if = {
+                                limit = { any_owned_fleet = { has_fleet_flag = f7_hunt exists = solar_system solar_system = { is_same_value = event_target:f7_spawn } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 240 limit = { is_ship_size = fyr_zhandou } } } }
+                                random_owned_fleet = {
+                                    limit = { has_fleet_flag = f7_hunt exists = solar_system solar_system = { is_same_value = event_target:f7_spawn } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 240 limit = { is_ship_size = fyr_zhandou } } }
+                                    create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+                                }
+                            }
+                            else = {
+                                create_fleet = {
+                                    effect = {
+                                        set_owner = event_target:f7_pack
+                                        set_fleet_flag = f7_hunt
+                                        create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+                                        set_location = { target = event_target:f7_spawn_planet distance = 40 angle = 198 }
+                                        set_fleet_stance = passive
+                                        set_aggro_range = 150
+                                        f7_apply_creation_formation_scale = yes
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                every_owned_colony = {
+                    limit = { f7_active = yes }
+                    event_target:f7_pack = {
+                        if = {
+                            limit = { count_owned_ship = { count < 1200 limit = { is_ship_size = fyr_zhandou } } }
+                            while = {
+                                count = 5
+                                if = {
+                                    limit = { count_owned_ship = { count < 1200 limit = { is_ship_size = fyr_zhandou } } }
+                                    if = {
+                                        limit = { any_owned_fleet = { has_fleet_flag = f7_hunt exists = solar_system solar_system = { is_same_value = event_target:f7_spawn } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 240 limit = { is_ship_size = fyr_zhandou } } } }
+                                        random_owned_fleet = {
+                                            limit = { has_fleet_flag = f7_hunt exists = solar_system solar_system = { is_same_value = event_target:f7_spawn } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 240 limit = { is_ship_size = fyr_zhandou } } }
+                                            create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+                                        }
+                                    }
+                                    else = {
+                                        create_fleet = {
+                                            effect = {
+                                                set_owner = event_target:f7_pack
+                                                set_fleet_flag = f7_hunt
+                                                create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+                                                set_location = { target = event_target:f7_spawn_planet distance = 40 angle = 335 }
+                                                set_fleet_stance = passive
+                                                set_aggro_range = 150
+                                                f7_apply_creation_formation_scale = yes
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = { count_owned_ship = { count < 1600 limit = { is_ship_size = fyr_shirou } } }
+                every_owned_colony = {
+                    limit = { f7_active = yes }
+                    event_target:f7_pack = {
+                        if = {
+                            limit = { count_owned_ship = { count < 1600 limit = { is_ship_size = fyr_shirou } } }
+                            while = {
+                                count = 10
+                                if = {
+                                    limit = { count_owned_ship = { count < 1600 limit = { is_ship_size = fyr_shirou } } }
+                                    if = {
+                                        limit = { any_owned_fleet = { has_fleet_flag = f7_hunt exists = solar_system solar_system = { is_same_value = event_target:f7_spawn } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 120 limit = { is_ship_size = fyr_shirou } } } }
+                                        random_owned_fleet = {
+                                            limit = { has_fleet_flag = f7_hunt exists = solar_system solar_system = { is_same_value = event_target:f7_spawn } NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie } count_owned_ship = { count < 120 limit = { is_ship_size = fyr_shirou } } }
+                                            create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                        }
+                                    }
+                                    else = {
+                                        create_fleet = {
+                                            effect = {
+                                                set_owner = event_target:f7_pack
+                                                set_fleet_flag = f7_hunt
+                                                create_ship = { design = "NAME_fyr_shirou" name = "NAME_fyr_shirou" }
+                                                set_location = { target = event_target:f7_spawn_planet distance = 40 angle = 112 }
+                                                set_fleet_stance = passive
+                                                set_aggro_range = 150
+                                                f7_apply_creation_formation_scale = yes
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+f7_yearly_taowu_fill = {
+    # Once per year: if every Abundance Cluster system is clear of hostile
+    # fleets AND the Buli Royal Court in Longting is still held and unoccupied,
+    # add up to two separate Taowu support fleets at Longting only, respecting
+    # the country-wide cap of eight. Each yearly fleet is one Taowu escorted by
+    # 20 Qishou and 20 combat ships. Two initial mixed fleets plus two new
+    # fleets in each of the first three years gives eight fleets / eight Taowu,
+    # with at most one Taowu per fleet.
+    if = {
+        limit = {
+            exists = event_target:f7_pack
+            event_target:f7_pack = {
+                count_owned_ship = { count < 8 limit = { is_ship_size = fyr_taowu } }
+            }
+            exists = event_target:f7_court
+            event_target:f7_court = {
+                is_owned_by = event_target:f7_pack
+                is_occupied_flag = no
+            }
+            NOT = {
+                any_system = {
+                    OR = {
+                        has_star_flag = f7_territory
+                        has_star_flag = f7_pass
+                        has_star_flag = f7_sky
+                    }
+                    any_fleet_in_system = { exists = owner owner = { is_hostile = event_target:f7_pack } }
+                }
+            }
+        }
+        event_target:f7_pack = {
+            # Up to two separate support fleets per year. Each newly created
+            # fleet contains one Taowu plus 20 Qishou and 20 combat ships;
+            # stop at the country-wide cap of eight Taowu.
+            while = {
+                count = 2
+                if = {
+                    limit = { count_owned_ship = { count < 8 limit = { is_ship_size = fyr_taowu } } }
+                create_fleet = {
+                    effect = {
+                        set_owner = event_target:f7_pack
+                        set_fleet_flag = f7_fang
+                        set_formation_scale = 8.0
+                        create_ship = { design = "NAME_fyr_taowu" name = "NAME_fyr_taowu" }
+                        while = {
+                            count = 20
+                            create_ship = { design = "NAME_fyr_qishou" name = "NAME_fyr_qishou" }
+                        }
+                        while = {
+                            count = 20
+                            create_ship = { design = "NAME_fyr_zhandou" name = "NAME_fyr_zhandou" }
+                        }
+                        # Give each yearly one-Taowu fleet its own permanent station around
+                        # the court. Six slots support six yearly fleets (2 initial + 6 = 8).
+                        # Slots are freed automatically when that fleet is destroyed.
+                        if = {
+                            limit = { owner = { NOT = { any_owned_fleet = { has_fleet_flag = f7_taowu_stand_1 } } } }
+                            set_fleet_flag = f7_taowu_stand_1
+                            set_location = { target = event_target:f7_court distance = 200 angle = 96 }
+                        }
+                        else_if = {
+                            limit = { owner = { NOT = { any_owned_fleet = { has_fleet_flag = f7_taowu_stand_2 } } } }
+                            set_fleet_flag = f7_taowu_stand_2
+                            set_location = { target = event_target:f7_court distance = 200 angle = 156 }
+                        }
+                        else = {
+                            if = {
+                                limit = { owner = { NOT = { any_owned_fleet = { has_fleet_flag = f7_taowu_stand_3 } } } }
+                                set_fleet_flag = f7_taowu_stand_3
+                                set_location = { target = event_target:f7_court distance = 200 angle = 300 }
+                            }
+                            else_if = {
+                                limit = { owner = { NOT = { any_owned_fleet = { has_fleet_flag = f7_taowu_stand_4 } } } }
+                                set_fleet_flag = f7_taowu_stand_4
+                                set_location = { target = event_target:f7_court distance = 200 angle = 252 }
+                            }
+                            else_if = {
+                                limit = { owner = { NOT = { any_owned_fleet = { has_fleet_flag = f7_taowu_stand_5 } } } }
+                                set_fleet_flag = f7_taowu_stand_5
+                                set_location = { target = event_target:f7_court distance = 200 angle = 342 }
+                            }
+                            else = {
+                                set_fleet_flag = f7_taowu_stand_6
+                                set_location = { target = event_target:f7_court distance = 200 angle = 60 }
+                            }
+                        }
+                        set_fleet_stance = passive
+                        set_aggro_range = 150
+                        f7_apply_creation_formation_scale = yes
+                    }
+                }
+                }
+            }
+        }
+    }
+}
+
+# One combat fleet accepts a new cluster-defense order. Fleet scope.
+f7_fleet_respond = {
+    remove_auto_move_target = yes
+    clear_orders = yes
+    remove_fleet_flag = f7_qiongsang_patrol
+    remove_fleet_flag = f7_busy
+    set_fleet_flag = f7_defend
+    set_fleet_flag = f7_mission
+    set_aggro_range = 500
+    if = {
+        limit = { has_global_flag = f7_longting_alert }
+        # Wingweaver rally while Wing still exists: travel into Longting and patrol among its planets.
+        set_fleet_stance = aggressive
+        if = {
+            limit = { exists = event_target:f7_longting_system }
+            event_target:f7_longting_system = {
+                random_system_planet = { save_event_target_as = f7_longting_roam_target }
+            }
+            if = {
+                limit = { exists = event_target:f7_longting_roam_target }
+                auto_move_to_planet = { target = event_target:f7_longting_roam_target clear_auto_move_on_arrival = no }
+            }
+        }
+    }
+    else_if = {
+        limit = {
+            exists = event_target:f7_threat_fleet
+            event_target:f7_threat_fleet = { exists = owner owner = { is_hostile = event_target:f7_pack } }
+        }
+        # Normal hyperlane travel to the hostile fleet or hostile starbase's fleet, then attack.
+        set_fleet_stance = aggressive
+        # Ordinary engine movement and attack order only. Do not relocate defenders by script.
+        auto_follow_fleet = { target = event_target:f7_threat_fleet attack_fleet = yes }
+    }
+}
+
+# Automatic Abundance-cluster defense. Country scope (f7_pack).
+# Rally one non-combat Buli Hunting Pack fleet to the STAR of Longting system.
+f7_fleet_rally_longting = {
+    remove_auto_move_target = yes
+    clear_orders = yes
+    remove_fleet_flag = f7_busy
+    set_fleet_flag = f7_defend
+    set_fleet_flag = f7_mission
+    set_aggro_range = 500
+    if = {
+        limit = { any_owned_ship = { f7_response_ship = yes } }
+        set_fleet_stance = aggressive
+    }
+    else = { set_fleet_stance = evasive }
+    # Highest-priority rally: ALL non-fighting Buli Pack fleets enter Longting and head
+    # for a random planet inside that system. Arrival (fzwar.33) chains another random
+    # Longting planet, so supporting fleets keep prowling the system instead of parking
+    # in the star's orbit. They never receive a destination outside Longting while alert.
+    if = {
+        limit = { exists = event_target:f7_longting_system }
+        event_target:f7_longting_system = {
+            random_system_planet = { save_event_target_as = f7_longting_roam_target }
+        }
+        if = {
+            limit = { exists = event_target:f7_longting_roam_target }
+            auto_move_to_planet = { target = event_target:f7_longting_roam_target clear_auto_move_on_arrival = no }
+        }
+    }
+}
+
+# A Wingweaver combat fleet on normal Qiongsang duty patrols the three outer-ring stars.
+# The fourth, central G star is only the starbase anchor and is deliberately not a waypoint.
+# Deterministic cycle: outer B -> outer A -> outer F -> outer B. Fleet scope.
+f7_qiongsang_patrol_step = {
+    if = {
+        limit = {
+            owner = { is_country_type = f7_wing }
+            exists = solar_system
+            solar_system = { is_same_value = event_target:f7_sky }
+            is_mobile = yes
+            is_in_combat = no
+            NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie has_fleet_flag = f7_defend has_fleet_flag = f7_busy }
+            any_owned_ship = { f7_response_ship = yes }
+        }
+        if = {
+            limit = { orbit = { is_planet_class = pc_b_star } }
+            event_target:f7_sky = { random_system_planet = { limit = { is_planet_class = pc_a_star } save_event_target_as = f7_qiongsang_patrol_dest } }
+        }
+        else_if = {
+            limit = { orbit = { is_planet_class = pc_a_star } }
+            event_target:f7_sky = { random_system_planet = { limit = { is_planet_class = pc_f_star } save_event_target_as = f7_qiongsang_patrol_dest } }
+        }
+        else_if = {
+            limit = { orbit = { is_planet_class = pc_f_star } }
+            event_target:f7_sky = { random_system_planet = { limit = { is_planet_class = pc_b_star } save_event_target_as = f7_qiongsang_patrol_dest } }
+        }
+        else = {
+            event_target:f7_sky = { random_system_planet = { limit = { is_planet_class = pc_b_star } save_event_target_as = f7_qiongsang_patrol_dest } }
+        }
+        if = {
+            limit = { exists = event_target:f7_qiongsang_patrol_dest }
+            set_fleet_flag = f7_qiongsang_patrol
+            auto_move_to_planet = { target = event_target:f7_qiongsang_patrol_dest clear_auto_move_on_arrival = no }
+        }
+    }
+}
+
+# Global/country scope monthly maintenance + initial launch for all eligible Wingweaver fleets.
+# Patrol is only for combat-capable fleets actually in Qiongsang; mission/sortie/defense fleets
+# keep their assigned orders, and transports do not participate.
+f7_qiongsang_patrol_maintain = {
+    every_country = {
+        limit = { is_country_type = f7_wing }
+        every_owned_fleet = {
+            limit = {
+                any_owned_ship = { f7_response_ship = yes }
+                is_mobile = yes
+                is_in_combat = no
+                is_fleet_idle = yes
+                exists = solar_system
+                solar_system = { is_same_value = event_target:f7_sky }
+                NOR = { has_fleet_flag = f7_mission has_fleet_flag = f9_sortie has_fleet_flag = f7_defend has_fleet_flag = f7_busy }
+            }
+            f7_qiongsang_patrol_step = yes
+        }
+    }
+}
+
+# Ranch shirou swarms are replenishment garrisons, not line fleets. Older saves
+# mistakenly gave them f7_defend/f7_mission and sent them chasing the threat.
+# Release only pure-shirou fleets that carry both of those defense flags.
+f7_release_pack_swarm_guardians = {
+    every_owned_fleet = {
+        limit = {
+            has_fleet_flag = f7_defend
+            has_fleet_flag = f7_mission
+            NOT = { any_owned_ship = { NOT = { is_ship_size = fyr_shirou } } }
+        }
+        remove_auto_move_target = yes
+        clear_orders = yes
+        remove_fleet_flag = f7_defend
+        remove_fleet_flag = f7_mission
+        set_fleet_stance = passive
+    }
+}
+
+f7_cluster_defense = {
+    # Keep only the ongoing guard-release rule here. Formation scale is set at
+    # fleet creation and by ship lifecycle events, not reapplied every month.
+    if = {
+        limit = { exists = event_target:f7_pack }
+        event_target:f7_pack = {
+            f7_release_pack_swarm_guardians = yes
+        }
+    }
+    # Any ordinary AI country that parks a fleet or starbase in the Fengrao defence zone
+    # is treated as an intruder regardless of its previous diplomatic attitude. Make the
+    # hostility relationship functional in both directions so response orders can engage.
+    every_country = {
+        limit = {
+            NOT = { f7_side = yes }
+            OR = {
+                AND = { is_ai = yes f7_normal = yes }
+                has_origin = origin_xz_abundance_war
+                is_nomadic = yes
+            }
+            OR = {
+                any_owned_fleet = { exists = solar_system solar_system = { f7_defense_zone = yes } }
+                any_owned_starbase = { solar_system = { f7_defense_zone = yes } }
+            }
+        }
+        save_event_target_as = f7_ai_intruder_country
+        event_target:f7_pack = {
+            set_faction_hostility = { target = event_target:f7_ai_intruder_country set_hostile = yes set_neutral = no set_friendly = no }
+        }
+        event_target:f7_ai_intruder_country = {
+            set_faction_hostility = { target = event_target:f7_pack set_hostile = yes set_neutral = no set_friendly = no }
+        }
+        log = "F7DEFENSE mark_ai_intruder_hostile"
+    }
+    # Compatibility for saves created before f7_longting_system was persisted:
+    # f7_court is already saved globally, so derive its solar system once.
+    if = {
+        limit = { NOT = { exists = event_target:f7_longting_system } exists = event_target:f7_court }
+        event_target:f7_court = { solar_system = { save_global_event_target_as = f7_longting_system } }
+    }
+    if = {
+        limit = { exists = event_target:f7_pack exists = event_target:f7_longting_system }
+        # HIGHEST PRIORITY: a hostile mobile fleet is within two hyperlane jumps of Longting.
+        # All non-fighting Buli Pack fleets converge on Longting and roam inside it.
+        if = {
+            limit = {
+                any_system = {
+                    distance = { source = event_target:f7_longting_system type = hyperlane min_jumps = 0 max_jumps = 2 }
+                    any_fleet_in_system = { f7_intruder_fleet = yes }
+                }
+            }
+            if = { limit = { NOT = { has_global_flag = f7_longting_alert } } if = { limit = { has_global_flag = f9_attack } f9_stop = yes } }
+            log = "F7DEFENSE rally_to_star"
+            set_global_flag = f7_longting_alert
+            clear_global_event_target = f7_threat_fleet
+            clear_global_event_target = f7_threat_system
+            every_owned_fleet = {
+                limit = {
+                    is_in_combat = no
+                    NOT = { has_fleet_flag = f7_reclaim_force }
+                    any_owned_ship = { f7_response_ship = yes NOT = { is_ship_size = fyr_shirou } }
+                }
+                f7_fleet_rally_longting = yes
+            }
+            if = {
+                limit = { exists = event_target:f7_wing }
+                event_target:f7_wing = {
+                    every_owned_fleet = {
+                        limit = { is_mobile = yes is_in_combat = no NOT = { has_fleet_flag = f7_reclaim_force } any_owned_ship = { f7_response_ship = yes } }
+                        f7_fleet_respond = yes
+                    }
+                }
+            }
+        }
+        # No rally: a hostile fleet has appeared in the Abundance Cluster OR in Buli Pack territory.
+        # Only Buli Pack fleets located in that same defence zone receive pursuit/attack orders.
+        else_if = {
+            limit = {
+                any_system = {
+                    f7_defense_zone = yes
+                    any_fleet_in_system = { f7_intruder_fleet = yes }
+                }
+            }
+            remove_global_flag = f7_longting_alert
+            clear_global_event_target = f7_threat_fleet
+            clear_global_event_target = f7_threat_system
+            log = "F7DEFENSE track_intruder"
+            random_system = {
+                limit = {
+                    f7_defense_zone = yes
+                    any_fleet_in_system = { f7_intruder_fleet = yes }
+                }
+                save_global_event_target_as = f7_threat_system
+                random_fleet_in_system = {
+                    limit = { f7_intruder_fleet = yes }
+                    save_global_event_target_as = f7_threat_fleet
+                }
+            }
+            every_owned_fleet = {
+                limit = {
+                    is_in_combat = no
+                    NOT = { has_fleet_flag = f7_reclaim_force }
+                    any_owned_ship = { f7_response_ship = yes NOT = { is_ship_size = fyr_shirou } }
+                    exists = solar_system
+                    solar_system = { f7_defense_zone = yes }
+                }
+                f7_fleet_respond = yes
+            }
+            if = {
+                limit = { exists = event_target:f7_wing }
+                event_target:f7_wing = {
+                    every_owned_fleet = {
+                        limit = { is_mobile = yes is_in_combat = no NOT = { has_fleet_flag = f7_reclaim_force } any_owned_ship = { f7_response_ship = yes } }
+                        f7_fleet_respond = yes
+                    }
+                }
+            }
+        }
+        # No rally and no hostile mobile fleet in the defence zone: attack hostile starbases in that zone.
+        else_if = {
+            limit = {
+                any_system = {
+                    f7_defense_zone = yes
+                    any_starbase_in_system = {
+                        exists = owner
+                        owner = { f7_attackable_ai_station_owner = yes }
+                    }
+                }
+            }
+            remove_global_flag = f7_longting_alert
+            clear_global_event_target = f7_threat_fleet
+            clear_global_event_target = f7_threat_system
+            random_system = {
+                limit = {
+                    f7_defense_zone = yes
+                    any_starbase_in_system = {
+                        exists = owner
+                        owner = { f7_attackable_ai_station_owner = yes }
+                    }
+                }
+                save_global_event_target_as = f7_threat_system
+            }
+            log = "F7DEFENSE attack_starbase"
+            event_target:f7_threat_system = {
+                random_starbase_in_system = {
+                    limit = { exists = owner owner = { is_hostile = event_target:f7_pack } }
+                    fleet = { save_global_event_target_as = f7_threat_fleet }
+                }
+            }
+            every_owned_fleet = {
+                limit = {
+                    is_in_combat = no
+                    NOT = { has_fleet_flag = f7_reclaim_force }
+                    any_owned_ship = { f7_response_ship = yes NOT = { is_ship_size = fyr_shirou } }
+                    exists = solar_system
+                    solar_system = { f7_defense_zone = yes }
+                }
+                f7_fleet_respond = yes
+            }
+            if = {
+                limit = { exists = event_target:f7_wing }
+                event_target:f7_wing = {
+                    every_owned_fleet = {
+                        limit = { is_mobile = yes is_in_combat = no NOT = { has_fleet_flag = f7_reclaim_force } any_owned_ship = { f7_response_ship = yes } }
+                        f7_fleet_respond = yes
+                    }
+                }
+            }
+        }
+        else = {
+            remove_global_flag = f7_longting_alert
+            clear_global_event_target = f7_threat_fleet
+            clear_global_event_target = f7_threat_system
+            every_owned_fleet = {
+                limit = { has_fleet_flag = f7_defend NOT = { has_fleet_flag = f7_reclaim_force } }
+                remove_fleet_flag = f7_defend
+                f9_return = yes
+            }
+            if = {
+                limit = { exists = event_target:f7_wing }
+                event_target:f7_wing = {
+                    every_owned_fleet = {
+                        limit = { has_fleet_flag = f7_defend NOT = { has_fleet_flag = f7_reclaim_force } }
+                        remove_fleet_flag = f7_defend
+                        f9_return = yes
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+f7_pack_army_fill = {
+    # Keep the original army-refill context: choose one valid f7_home as f7_spawn,
+    # then run the wolf/steed fills on f7_pack exactly once per monthly pulse.
+    random_system = {
+        limit = { f9_home = yes }
+        save_event_target_as = f7_spawn
+        event_target:f7_pack = {
+            f7_wolf_fill = yes
+            f7_steed_fill = yes
+        }
+    }
+}
+
+f9_find = {
+    every_system = { limit = { has_star_flag = f7_territory } set_star_flag = f9_edge set_star_flag = f9_seen }
+    while = {
+        limit = { any_system = { has_star_flag = f9_edge } NOT = { exists = event_target:f9_pick } }
+        random_system = {
+            limit = { has_star_flag = f9_edge any_ship_in_system = { f9_target = yes } }
+            random_ship_in_system = { limit = { f9_target = yes } save_event_target_as = f9_pick }
+        }
+        every_system = {
+            limit = { has_star_flag = f9_edge }
+            remove_star_flag = f9_edge
+            if = {
+                limit = { NOT = { exists = event_target:f9_pick } }
+                every_neighbor_system = {
+                    limit = { NOT = { has_star_flag = f9_seen } }
+                    set_star_flag = f9_seen
+                    set_star_flag = f9_next
+                }
+            }
+        }
+        every_system = { limit = { has_star_flag = f9_next } remove_star_flag = f9_next set_star_flag = f9_edge }
+    }
+    every_system = { limit = { has_star_flag = f9_seen } remove_star_flag = f9_seen }
+}
+# Steer an idle raid fleet to the victim's current orbit using the proven planet auto-move
+# order. auto_follow_fleet did not create an order for the picked Xianzhou ark fleet
+# (station=yes, a mobile planet-carrier), leaving the fleet idle in f7_sky. This helper is
+# also called daily by fzwar.24, so an existing save with a stalled raid resumes and the
+# raiders re-acquire the victim's orbit if it relocates after they arrive.
+f9_raid_advance = {
+    # The rebuilt raid fleet can retain stale rescue/auto-follow state even though its save
+    # shows state=move_idle. Do not gate on has_auto_move_target/has_orders; use the actual
+    # idle state. Keep the destination system as a global target (no ship->fleet chain) and
+    # pick any orbitable body in it as the explicit planet auto-move destination.
+    if = {
+        limit = { exists = event_target:f9_victim }
+        event_target:f9_victim = {
+            solar_system = { save_global_event_target_as = f9_raid_target_system }
+        }
+    }
+    if = {
+        limit = { exists = event_target:f9_raid_target_system }
+        event_target:f9_raid_target_system = {
+            # random_system_planet includes moons. auto_move_to_planet silently ignores a
+            # moon (e.g. Lessim IV, planet 1245, moon_of=1244) and the fleet stays idle.
+            # Only select a real non-moon planet as the auto-move destination.
+            random_system_planet = {
+                limit = { is_moon = no }
+                save_event_target_as = f9_raid_dest
+            }
+        }
+        if = {
+            limit = { exists = event_target:f9_raid_dest }
+            event_target:f7_wing = {
+                every_owned_fleet = {
+                    limit = {
+                        has_fleet_flag = f9_sortie
+                        has_fleet_flag = f7_raid
+                        is_in_combat = no
+                        is_fleet_idle = yes
+                    }
+                    # Normal engine navigation only. Reissue a clean auto-move if still idle;
+                    # never relocate the raid fleet with set_location.
+                    set_fleet_flag = f7_raid_move_stalled
+                    remove_auto_move_target = yes
+                    clear_orders = yes
+                    set_fleet_stance = passive
+                    set_fleet_stance = aggressive
+                    log = "F9RAID reset stance and issue auto_move_to_planet"
+                    auto_move_to_planet = { target = event_target:f9_raid_dest clear_auto_move_on_arrival = yes }
+                }
+            }
+        }
+    }
+}
+f9_go = {
+    remove_fleet_flag = f7_raid_move_stalled
+    remove_fleet_flag = f7_qiongsang_patrol
+    set_fleet_flag = f9_sortie
+    set_fleet_flag = f7_mission
+    remove_auto_move_target = yes
+    clear_orders = yes
+    # The horn hastens only the dedicated raiders while on this sortie.
+    add_modifier = { modifier = f7_raid_horn_haste days = -1 }
+    # Reset from passive so a rebuilt fleet cannot keep its stale aggressive stance order.
+    set_fleet_stance = passive
+    set_fleet_stance = aggressive
+    # Sortie from f7_sky under normal hyperlane navigation toward the victim's orbit.
+    # Do not set_location the fleet onto the target, and do not rely on auto_follow_fleet.
+    f9_raid_advance = yes
+}
+f9_stop = {
+    remove_global_flag = f9_attack
+    if = { limit = { exists = event_target:f9_victim } event_target:f9_victim = { remove_ship_flag = f9_mark } }
+    clear_global_event_target = f9_victim
+    every_country = { limit = { f7_side = yes } every_owned_fleet = { limit = { has_fleet_flag = f9_sortie } f9_return = yes } }
+}
+f9_damage = {
+    export_resource_stockpile_to_variable = { resource = food variable = f9_food }
+    export_resource_stockpile_to_variable = { resource = consumer_goods variable = f9_goods }
+    divide_variable = { which = f9_food value = 7 }
+    divide_variable = { which = f9_goods value = 2 }
+    add_resource = { food = -1 mult = f9_food }
+    add_resource = { consumer_goods = -1 mult = f9_goods }
+    clear_variable = f9_food
+    clear_variable = f9_goods
+}
+f9_loss = {
+    if = {
+        limit = { has_global_flag = f9_attack has_ship_flag = f9_mark is_same_value = event_target:f9_victim }
+        owner = { f9_damage = yes }
+        f9_stop = yes
+    }
+}
+f9_start = {
+    f9_find = yes
+    event_target:f7_wing = {
+        # Only the dedicated Windchaser Raiders sortie. They must be idle at the Fengrao
+        # cluster with the complete 10/30/20 raiding complement; other fleets stay home.
+        random_owned_fleet = {
+            limit = { f7_raid_ready = yes }
+            save_event_target_as = f7_lead_wing
+        }
+    }
+    if = {
+        limit = { exists = event_target:f9_pick exists = event_target:f7_lead_wing }
+        set_global_flag = f9_attack
+        event_target:f9_pick = {
+            save_global_event_target_as = f9_victim
+            set_ship_flag = f9_mark
+            solar_system = { save_global_event_target_as = f9_raid_target_system }
+        }
+        event_target:f7_lead_wing = { f9_go = yes }
+        event_target:f9_victim = { owner = { country_event = { id = fzwar.24 days = 1 } } }
+    }
+}
+f9_prepare = {
+    set_global_flag = f9_initialized
+    if = {
+        limit = { exists = event_target:f7_pack }
+        every_system = {
+            limit = {
+                NOT = { exists = starbase }
+                OR = {
+                    any_system_planet = { f7_active = yes }
+                    AND = { has_star_flag = f7_territory exists = owner owner = { is_country_type = f7_pack } }
+                }
+            }
+            create_starbase = { owner = event_target:f7_pack size = f7_nest }
+        }
+    }
+    every_country = {
+        limit = { f7_side = yes }
+        every_owned_fleet = {
+            limit = { is_mobile = yes NOT = { has_fleet_flag = fyrcoal_joined } }
+            remove_fleet_flag = f7_mission
+            remove_fleet_flag = f7_busy
+            remove_auto_move_target = yes
+            clear_orders = yes
+            set_fleet_stance = passive
+            f9_guard = yes
+        }
+    }
+    every_country = { limit = { f7_normal = yes } f7_rules = yes }
+    if = { limit = { years_passed < 30 } remove_global_flag = f7_war }
+}

@@ -1,0 +1,30 @@
+# Country scope. One unit = +10,000,000 storage capacity to every resource.
+# Every Xianzhou arkship contributes its base unit, and each upgrade adds two
+# more units (+20,000,000): Tier I = 1, Tier II = 1 + 2 = 3, Tier III = 1 + 4 = 5.
+xzaw_arkship_storage_capacity_weight = {
+    base = 0
+    complex_trigger_modifier = {
+        trigger = count_owned_ship
+        parameters = {
+            limit = { is_xz_arkship = yes }
+        }
+        mode = add
+        multiplier = 1
+    }
+    complex_trigger_modifier = {
+        trigger = count_owned_ship
+        parameters = {
+            limit = { is_ship_size = xz_arkship_tier_2 }
+        }
+        mode = add
+        multiplier = 2
+    }
+    complex_trigger_modifier = {
+        trigger = count_owned_ship
+        parameters = {
+            limit = { is_ship_size = xz_arkship_tier_3 }
+        }
+        mode = add
+        multiplier = 4
+    }
+}
